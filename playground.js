@@ -102,24 +102,24 @@ bh_ui_screens_UIScreenBase.widgetSoundKey = function(event) {
 	switch(event._hx_index) {
 	case 0:
 		return "click";
-	case 2:
+	case 3:
 		if(event.over == true) {
 			return "hover";
 		} else {
 			return null;
 		}
 		break;
-	case 3:
-		return "open";
 	case 4:
+		return "open";
+	case 5:
 		return "close";
-	case 6:
+	case 7:
 		var _g = event.pressed;
 		return "toggle";
-	case 7:
+	case 8:
 		var _g = event.value;
 		return "change";
-	case 9:
+	case 10:
 		var _g = event.index;
 		var _g = event.items;
 		return "change";
@@ -286,6 +286,12 @@ bh_ui_screens_UIScreenBase.prototype = {
 	}
 	,onClear: function() {
 	}
+	,onEnterTransition: function(tweens) {
+		return null;
+	}
+	,onExitTransition: function(tweens) {
+		return null;
+	}
 	,dispatchScreenEvent: function(event,source) {
 		this.playWidgetSound(event,source);
 		if(this.autoStatusHelper != null) {
@@ -319,8 +325,9 @@ bh_ui_screens_UIScreenBase.prototype = {
 		}
 		var settings = null;
 		var inner = event;
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var _g = event.id;
+			var _g = event.pointer;
 			var e = event.event;
 			var metadata = event.metadata;
 			inner = e;
@@ -608,138 +615,43 @@ bh_ui_screens_UIScreenBase.prototype = {
 		return Object.prototype.hasOwnProperty.call(settings.h,settingName);
 	}
 	,getSettings: function(settings,settingName,defaultValue) {
-		if(settings == null) {
-			return defaultValue;
-		}
-		var val = settings.h[settingName];
+		var val = settings == null ? null : settings.h[settingName];
 		if(val == null) {
 			return defaultValue;
-		}
-		switch(val._hx_index) {
-		case 0:
-			var s = val.s;
-			return s;
-		case 1:
-			var i = val.i;
-			return "" + i;
-		case 2:
-			var f = val.f;
-			return "" + f;
-		case 3:
-			var b = val.b;
-			if(b) {
-				return "true";
-			} else {
-				return "false";
-			}
-			break;
-		case 4:
-			var c = val.c;
-			return "" + c;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.stringOf(val);
 		}
 	}
 	,getIntSettings: function(settings,settingName,defaultValue) {
-		if(settings == null) {
-			return defaultValue;
-		}
-		var val = settings.h[settingName];
+		var val = settings == null ? null : settings.h[settingName];
 		if(val == null) {
 			return defaultValue;
-		}
-		switch(val._hx_index) {
-		case 0:
-			var s = val.s;
-			var intVal = Std.parseInt(s);
-			if(intVal == null) {
-				throw haxe_Exception.thrown("could not parse setting \"" + s + "\" as integer");
-			}
-			return intVal;
-		case 1:
-			var i = val.i;
-			return i;
-		case 2:
-			var f = val.f;
-			return f | 0;
-		case 3:
-			var b = val.b;
-			if(b) {
-				return 1;
-			} else {
-				return 0;
-			}
-			break;
-		case 4:
-			var c = val.c;
-			return c;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.intOf(settingName,val);
 		}
 	}
 	,getFloatSettings: function(settings,settingName,defaultValue) {
-		if(settings == null) {
-			return defaultValue;
-		}
-		var val = settings.h[settingName];
+		var val = settings == null ? null : settings.h[settingName];
 		if(val == null) {
 			return defaultValue;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.floatOf(settingName,val);
 		}
-		switch(val._hx_index) {
-		case 0:
-			var s = val.s;
-			var floatVal = parseFloat(s);
-			if(isNaN(floatVal)) {
-				throw haxe_Exception.thrown("could not parse setting \"" + s + "\" as float");
-			}
-			return floatVal;
-		case 1:
-			var i = val.i;
-			return i * 1.0;
-		case 2:
-			var f = val.f;
-			return f;
-		case 3:
-			var b = val.b;
-			if(b) {
-				return 1.0;
-			} else {
-				return 0.0;
-			}
-			break;
-		case 4:
-			var c = val.c;
-			return c * 1.0;
+	}
+	,getColorSettings: function(settings,settingName,defaultValue) {
+		var val = settings == null ? null : settings.h[settingName];
+		if(val == null) {
+			return defaultValue;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.colorOf(settingName,val);
 		}
 	}
 	,getBoolSettings: function(settings,settingName,defaultValue) {
-		if(settings == null) {
-			return defaultValue;
-		}
-		var val = settings.h[settingName];
+		var val = settings == null ? null : settings.h[settingName];
 		if(val == null) {
 			return defaultValue;
-		}
-		switch(val._hx_index) {
-		case 0:
-			var s = val.s;
-			switch(s.toLowerCase()) {
-			case "0":case "false":case "no":
-				return false;
-			case "1":case "true":case "yes":
-				return true;
-			default:
-				throw haxe_Exception.thrown("could not parse setting \"" + s + "\" as bool");
-			}
-			break;
-		case 1:
-			var i = val.i;
-			return i != 0;
-		case 2:
-			var f = val.f;
-			return f != 0;
-		case 3:
-			var b = val.b;
-			return b;
-		case 4:
-			var c = val.c;
-			return c != 0;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.boolOf(settingName,val);
 		}
 	}
 	,parseOverlaySettings: function(rootSettings) {
@@ -928,9 +840,9 @@ bh_ui_screens_UIScreenBase.prototype = {
 		var text = this.getSettings(settings,"text",tmp != null ? tmp : "");
 		var placeholderText = this.getSettings(settings,"placeholder","");
 		var fontName = this.getSettings(settings,"font","");
-		var fontColor = this.getIntSettings(settings,"fontColor",16777215);
-		var cursorColor = this.getIntSettings(settings,"cursorColor",16777215);
-		var selectionColor = this.getIntSettings(settings,"selectionColor",3381759);
+		var fontColor = this.getColorSettings(settings,"fontColor",16777215);
+		var cursorColor = this.getColorSettings(settings,"cursorColor",16777215);
+		var selectionColor = this.getColorSettings(settings,"selectionColor",3381759);
 		var split = this.splitSettings(settings,["buildName","text","placeholder","font","fontColor","cursorColor","selectionColor"],["maxLength","multiline","readOnly","disabled","filter","tabIndex","inputWidth"],[],[],"textInput");
 		var extraParams = split.main;
 		if(placeholderText != "") {
@@ -3543,6 +3455,12 @@ bh_audio__$Audio_SoundEntry.prototype = {
 };
 var bh_audio_SoundInstance = function(name,startedAt,volume,fadeOut) {
 	this.onStop = null;
+	this.panDuration = 0.0;
+	this.panTime = 0.0;
+	this.panTo = 0.0;
+	this.panFrom = 0.0;
+	this.pannable = false;
+	this.pan = 0;
 	this.rate = 1;
 	this.gain = 1;
 	this.releasePending = 0;
@@ -3683,12 +3601,48 @@ bh_audio_SoundInstance.prototype = {
 			v.setGain(gain,fade);
 		}
 	}
+	,startPannable: function(pan) {
+		this.pannable = true;
+		this.pan = pan;
+	}
+	,stepPan: function(dt) {
+		if(this.panDuration <= 0) {
+			return;
+		}
+		this.panTime += dt;
+		if(this.panTime >= this.panDuration) {
+			this.panDuration = 0;
+			this.applyPan(this.panTo);
+		} else {
+			this.applyPan(this.panFrom + (this.panTo - this.panFrom) * (this.panTime / this.panDuration));
+		}
+	}
+	,applyPan: function(value) {
+		this.pan = value;
+		var _g = 0;
+		var _g1 = this.voices;
+		while(_g < _g1.length) {
+			var v = _g1[_g];
+			++_g;
+			v.setPan(value);
+		}
+		var _g = 0;
+		var _g1 = this.release;
+		while(_g < _g1.length) {
+			var v = _g1[_g];
+			++_g;
+			v.setPan(value);
+		}
+	}
 	,addVoice: function(voice,isRelease) {
 		if(this.rate != 1) {
 			voice.setPitch(this.rate);
 		}
 		if(this.gain != 1) {
 			voice.setGain(this.gain,0);
+		}
+		if(!this.pannable && this.pan != 0) {
+			voice.setPan(this.pan);
 		}
 		(isRelease ? this.release : this.voices).push(voice);
 	}
@@ -4512,6 +4466,10 @@ bh_audio_Audio.prototype = {
 			starts.push(s);
 		}
 		var instance = new bh_audio_SoundInstance(name,this.time,loudest,def.fadeOut);
+		var panDef = def.pan;
+		if(panDef != null) {
+			instance.startPannable(this.roll(panDef.min,panDef.max));
+		}
 		if(stopLayers) {
 			instance.onStop = function(i) {
 				_gthis.startStopLayers(i,entry,bus);
@@ -4539,9 +4497,15 @@ bh_audio_Audio.prototype = {
 		var delay = this.roll(layer.delayMin,layer.delayMax);
 		return { start : { sound : name, layer : layer.name, path : path, volume : volume, pitch : pitch, bus : bus, priority : def.priority, fadeIn : layer.onStop ? 0 : def.fadeIn, loop : layer.loop}, delay : delay};
 	}
+	,startNow: function(instance,start,isRelease) {
+		if(instance.pannable) {
+			start.pan = instance.pan;
+		}
+		instance.addVoice(this.backend.play(start),isRelease);
+	}
 	,startVoice: function(instance,s,isRelease) {
 		if(s.delay <= 0) {
-			instance.addVoice(this.backend.play(s.start),isRelease);
+			this.startNow(instance,s.start,isRelease);
 			return;
 		}
 		if(isRelease) {
@@ -4586,11 +4550,11 @@ bh_audio_Audio.prototype = {
 			if(p.release) {
 				if(p.instance.releasePending > 0) {
 					p.instance.releasePending--;
-					p.instance.addVoice(this.backend.play(p.start),true);
+					this.startNow(p.instance,p.start,true);
 				}
 			} else if(!p.instance.stopped) {
 				p.instance.pending--;
-				p.instance.addVoice(this.backend.play(p.start),false);
+				this.startNow(p.instance,p.start,false);
 			}
 		}
 		this.pending.length = kept;
@@ -4600,6 +4564,7 @@ bh_audio_Audio.prototype = {
 		while(_g < _g1.length) {
 			var instance = _g1[_g];
 			++_g;
+			instance.stepPan(dt);
 			if(!instance.isDone()) {
 				this.instances[kept++] = instance;
 			}
@@ -4732,6 +4697,7 @@ bh_audio_AudioBackend.prototype = {
 	__class__: bh_audio_AudioBackend
 };
 var bh_audio__$HeapsBackend_HeapsVoice = function(channel,bus,basePitch,baseVolume) {
+	this.placer = null;
 	this.pitchEffect = null;
 	this.ownPitch = 1;
 	this.busPitch = 1;
@@ -4776,6 +4742,33 @@ bh_audio__$HeapsBackend_HeapsVoice.prototype = {
 	}
 	,isPlaying: function() {
 		return !this.channel.isReleased();
+	}
+	,setPan: function(pan) {
+		if(this.channel.isReleased()) {
+			return;
+		}
+		var p = this.placer;
+		if(p == null) {
+			p = this.channel.addEffect(new hxd_snd_effect_Spatialization());
+			this.placer = p;
+		}
+		var angle = pan * Math.PI / 2;
+		var _this = p.position;
+		var x = Math.cos(angle);
+		var y = Math.sin(angle);
+		var z = 0;
+		if(z == null) {
+			z = 0.;
+		}
+		if(y == null) {
+			y = 0.;
+		}
+		if(x == null) {
+			x = 0.;
+		}
+		_this.x = x;
+		_this.y = y;
+		_this.z = z;
 	}
 	,stop: function(fadeOut) {
 		var _gthis = this;
@@ -4830,6 +4823,18 @@ bh_audio_HeapsBackend.prototype = {
 		}
 		return g;
 	}
+	,monoSoundGroup: function(bus) {
+		var tmp = bus;
+		var name = (tmp != null ? tmp : "default") + "#mono";
+		var g = this.soundGroups.h[name];
+		if(g == null) {
+			g = new hxd_snd_SoundGroup(name);
+			g.mono = true;
+			g.maxAudible = this.soundGroup(bus).maxAudible;
+			this.soundGroups.h[name] = g;
+		}
+		return g;
+	}
 	,loopBody: function(path,sound,seconds) {
 		var key = "" + path + "@" + seconds;
 		var data = sound.getData();
@@ -4853,7 +4858,8 @@ bh_audio_HeapsBackend.prototype = {
 		bh_audio_HeapsBackend.gapless(sound);
 		var tmp = start.bus;
 		var name = tmp != null ? tmp : "default";
-		var channel = sound.play(start.loop,start.fadeIn > 0 ? 0 : start.volume,this.group(start.bus),this.soundGroup(start.bus));
+		var startPan = start.pan;
+		var channel = sound.play(start.loop,start.fadeIn > 0 ? 0 : start.volume,this.group(start.bus),startPan != null ? this.monoSoundGroup(start.bus) : this.soundGroup(start.bus));
 		var loopFrom = start.loopFrom;
 		if(start.loop && loopFrom != null && loopFrom > 0) {
 			channel.queueSound(this.loopBody(start.path,sound,loopFrom));
@@ -4867,6 +4873,9 @@ bh_audio_HeapsBackend.prototype = {
 		voice.setBusPitch(state != null ? state.pitch : 1);
 		if(state != null && state.paused) {
 			channel.set_pause(true);
+		}
+		if(startPan != null) {
+			voice.setPan(startPan);
 		}
 		this.voices.push(voice);
 		return voice;
@@ -4886,6 +4895,10 @@ bh_audio_HeapsBackend.prototype = {
 		}
 		var tmp = state.voices > 0 ? state.voices : -1;
 		this.soundGroup(bus).maxAudible = tmp;
+		var mono = this.soundGroups.h[name + "#mono"];
+		if(mono != null) {
+			mono.maxAudible = state.voices > 0 ? state.voices : -1;
+		}
 		if(state.lowpass != null) {
 			var lp = this.lowPasses.h[name];
 			if(lp == null) {
@@ -6817,17 +6830,29 @@ bh_base_IAtlas2.__isInterface__ = true;
 bh_base_IAtlas2.prototype = {
 	__class__: bh_base_IAtlas2
 };
-var bh_base_InlineAtlas2 = function(contents) {
+var bh_base_InlineAtlas2 = function(contents,pagePath) {
 	this.contents = contents;
+	this.pagePath = pagePath;
 };
 $hxClasses["bh.base.InlineAtlas2"] = bh_base_InlineAtlas2;
 bh_base_InlineAtlas2.__name__ = "bh.base.InlineAtlas2";
 bh_base_InlineAtlas2.__interfaces__ = [bh_base_IAtlas2];
 bh_base_InlineAtlas2.toAnimationFrame = function(content) {
-	return new bh_stateanim_AnimationFrame(content.t,0,content.offsetX,content.offsetY,content.width,content.height);
+	return new bh_stateanim_AnimationFrame(content.t,0,content.offsetX,content.offsetY,content.width,content.height,content.framed == true);
 };
 bh_base_InlineAtlas2.prototype = {
-	get: function(name) {
+	pagePathOf: function(tile) {
+		return this.pagePath;
+	}
+	,getEntry: function(name,index) {
+		var c = this.contents.h[name];
+		if(c == null || index < 0 || index >= c.length) {
+			return null;
+		} else {
+			return c[index];
+		}
+	}
+	,get: function(name) {
 		var c = this.contents.h[name];
 		if(c == null) {
 			return null;
@@ -6901,6 +6926,7 @@ hxd_res_Resource.prototype = {
 	,__class__: hxd_res_Resource
 };
 var bh_base_Atlas2 = function(entry) {
+	this.sourcePaths = [];
 	hxd_res_Resource.call(this,entry);
 };
 $hxClasses["bh.base.Atlas2"] = bh_base_Atlas2;
@@ -6911,8 +6937,21 @@ bh_base_Atlas2.toAtlas2 = function(resource) {
 };
 bh_base_Atlas2.__super__ = hxd_res_Resource;
 bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
-	toAnimationFrame: function(content) {
-		return new bh_stateanim_AnimationFrame(content.t,0,content.offsetX,content.offsetY,content.width,content.height);
+	pagePathOf: function(tile) {
+		this.getContents();
+		var texture = tile.innerTex;
+		var _g = 0;
+		var _g1 = this.sourceTiles.length;
+		while(_g < _g1) {
+			var i = _g++;
+			if(this.sourceTiles[i].innerTex == texture) {
+				return this.sourcePaths[i];
+			}
+		}
+		return null;
+	}
+	,toAnimationFrame: function(content) {
+		return new bh_stateanim_AnimationFrame(content.t,0,content.offsetX,content.offsetY,content.width,content.height,content.framed == true);
 	}
 	,getSourceTile: function() {
 		this.getContents();
@@ -6920,6 +6959,14 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 			return this.sourceTiles[0];
 		} else {
 			return null;
+		}
+	}
+	,getEntry: function(name,index) {
+		var c = this.getContents().h[name];
+		if(c == null || index < 0 || index >= c.length) {
+			return null;
+		} else {
+			return c[index];
 		}
 	}
 	,get: function(name) {
@@ -6980,6 +7027,7 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 		}
 		this.contents = new haxe_ds_StringMap();
 		this.sourceTiles = [];
+		this.sourcePaths = [];
 		var lines = this.entry.getText().split("\n");
 		var count = lines.length;
 		var i = 0;
@@ -7001,18 +7049,43 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 				throw haxe_Exception.thrown("Could not load tile " + tileFilename);
 			}
 			this.sourceTiles.push(tileFile);
+			this.sourcePaths.push(tileFilename);
+			var pageFramed = false;
+			bh_base_SmoothTextures.forget(tileFile.innerTex);
 			while(i < count) {
 				if(lines[i].indexOf(":") < 0) {
 					break;
 				}
 				var line1 = StringTools.trim(lines[i++]).split(": ");
-				if(line1[0] == "size") {
+				switch(line1[0]) {
+				case "origin":
+					pageFramed = bh_base_Atlas2_originIsFrame(line1[1],this.entry.get_path() + " (" + tileFilename + ")");
+					break;
+				case "size":
 					var wh = line1[1].split(",");
 					var parsedWidth = Std.parseInt(wh[0]);
 					var parsedHeight = Std.parseInt(wh[1]);
 					if(parsedWidth != tileFile.width || parsedHeight != tileFile.height) {
 						throw haxe_Exception.thrown("file " + tileFilename + " does not match");
 					}
+					break;
+				case "smooth":
+					var smooth;
+					var _g = StringTools.trim(line1[1]).toLowerCase();
+					switch(_g) {
+					case "false":case "no":
+						smooth = false;
+						break;
+					case "true":case "yes":
+						smooth = true;
+						break;
+					default:
+						var other = _g;
+						throw haxe_Exception.thrown(this.entry.get_path() + " (" + tileFilename + "): smooth is yes or no, got \"" + other + "\"");
+					}
+					bh_base_SmoothTextures.set(tileFile.innerTex,smooth);
+					break;
+				default:
 				}
 			}
 			while(i < count) {
@@ -7035,6 +7108,7 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 				var offsetX = 0;
 				var offsetY = 0;
 				var split = [];
+				var framed = pageFramed;
 				while(i < count) {
 					var line3 = StringTools.trim(lines[i]);
 					var prop1 = line3.split(": ");
@@ -7060,6 +7134,9 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 						origW = Std.parseInt(vals1[0]);
 						origH = Std.parseInt(vals1[1]);
 						break;
+					case "origin":
+						framed = bh_base_Atlas2_originIsFrame(v,this.entry.get_path() + " " + key);
+						break;
 					case "rotate":
 						if(v == "true") {
 							throw haxe_Exception.thrown("Rotation not supported in atlas");
@@ -7073,10 +7150,10 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 					case "split":
 						var _this = v.split(", ");
 						var result = new Array(_this.length);
-						var _g = 0;
-						var _g1 = _this.length;
-						while(_g < _g1) {
-							var i1 = _g++;
+						var _g1 = 0;
+						var _g2 = _this.length;
+						while(_g1 < _g2) {
+							var i1 = _g1++;
 							var x = _this[i1];
 							var num = Std.parseInt(x);
 							if(num == null) {
@@ -7100,7 +7177,7 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 					tl = [];
 					this.contents.h[key] = tl;
 				}
-				tl[index] = { t : t, width : origW, height : origH, offsetX : offsetX, offsetY : offsetY, split : split};
+				tl[index] = { t : t, width : origW, height : origH, offsetX : offsetX, offsetY : offsetY, split : split, framed : framed};
 			}
 		}
 		var h = this.contents.h;
@@ -7118,6 +7195,18 @@ bh_base_Atlas2.prototype = $extend(hxd_res_Resource.prototype,{
 	}
 	,__class__: bh_base_Atlas2
 });
+function bh_base_Atlas2_originIsFrame(value,where) {
+	var _g = StringTools.trim(value);
+	switch(_g) {
+	case "frame":
+		return true;
+	case "trimmed":
+		return false;
+	default:
+		var other = _g;
+		throw haxe_Exception.thrown(where + ": origin is frame or trimmed, got \"" + other + "\"");
+	}
+}
 function bh_base_Atlas2_ninePatchOfEntry(name,entries,index) {
 	if(entries == null || index < 0 || index >= entries.length) {
 		return null;
@@ -7466,6 +7555,65 @@ bh_base_Autotile.getBlob47FallbackChain = function(tileIndex,mapping) {
 		if(skipped.indexOf(0) < 0) {
 			skipped.push(0);
 		}
+	}
+	var _g = [];
+	var _g1 = 0;
+	while(_g1 < 47) {
+		var t = _g1++;
+		if(t != tileIndex && skipped.indexOf(t) < 0) {
+			_g.push(t);
+		}
+	}
+	var rest = _g;
+	var cardinalMask = 85;
+	var cornerMask = 170;
+	rest.sort(function(a,b) {
+		var ma = bh_base_Autotile.blob47ReverseLUT[a];
+		var mb = bh_base_Autotile.blob47ReverseLUT[b];
+		var count = 0;
+		var x = (ma ^ mask) & cardinalMask;
+		while(x != 0) {
+			count += x & 1;
+			x >>>= 1;
+		}
+		var ca = count;
+		var count = 0;
+		var x = (mb ^ mask) & cardinalMask;
+		while(x != 0) {
+			count += x & 1;
+			x >>>= 1;
+		}
+		var cb = count;
+		if(ca != cb) {
+			return ca - cb;
+		}
+		var count = 0;
+		var x = (ma ^ mask) & cornerMask;
+		while(x != 0) {
+			count += x & 1;
+			x >>>= 1;
+		}
+		var da = count;
+		var count = 0;
+		var x = (mb ^ mask) & cornerMask;
+		while(x != 0) {
+			count += x & 1;
+			x >>>= 1;
+		}
+		var db = count;
+		if(da != db) {
+			return da - db;
+		}
+		return a - b;
+	});
+	var _g = 0;
+	while(_g < rest.length) {
+		var t = rest[_g];
+		++_g;
+		if(mapping.h.hasOwnProperty(t)) {
+			return { result : t, skipped : skipped};
+		}
+		skipped.push(t);
 	}
 	return { result : tileIndex, skipped : skipped};
 };
@@ -8142,6 +8290,114 @@ bh_base_FontManager.capHeight = function(font) {
 	var t = c.t;
 	return Math.ceil(t.dy + t.height) - Math.floor(t.dy);
 };
+var h2d_Bitmap = function(tile,parent) {
+	h2d_Drawable.call(this,parent);
+	this.set_tile(tile);
+};
+$hxClasses["h2d.Bitmap"] = h2d_Bitmap;
+h2d_Bitmap.__name__ = "h2d.Bitmap";
+h2d_Bitmap.__super__ = h2d_Drawable;
+h2d_Bitmap.prototype = $extend(h2d_Drawable.prototype,{
+	getBoundsRec: function(relativeTo,out,forSize) {
+		h2d_Drawable.prototype.getBoundsRec.call(this,relativeTo,out,forSize);
+		if(this.tile != null) {
+			if(this.width == null && this.height == null) {
+				this.addBounds(relativeTo,out,this.tile.dx,this.tile.dy,this.tile.width,this.tile.height);
+			} else {
+				this.addBounds(relativeTo,out,this.tile.dx,this.tile.dy,this.width != null ? this.width : this.tile.width * this.height / this.tile.height,this.height != null ? this.height : this.tile.height * this.width / this.tile.width);
+			}
+		}
+	}
+	,set_width: function(w) {
+		if(this.width == w) {
+			return w;
+		}
+		this.width = w;
+		if(this.parentContainer != null) {
+			this.parentContainer.contentChanged(this);
+		}
+		return w;
+	}
+	,set_height: function(h) {
+		if(this.height == h) {
+			return h;
+		}
+		this.height = h;
+		if(this.parentContainer != null) {
+			this.parentContainer.contentChanged(this);
+		}
+		return h;
+	}
+	,set_tile: function(t) {
+		if(this.tile == t) {
+			return t;
+		}
+		this.tile = t;
+		if(this.parentContainer != null) {
+			this.parentContainer.contentChanged(this);
+		}
+		return t;
+	}
+	,draw: function(ctx) {
+		if(this.width == null && this.height == null) {
+			this.emitTile(ctx,this.tile);
+			return;
+		}
+		if(this.tile == null) {
+			this.set_tile(h2d_Tile.fromColor(16711935));
+		}
+		var ow = this.tile.width;
+		var oh = this.tile.height;
+		this.tile.width = this.width != null ? this.width : ow * this.height / oh;
+		this.tile.height = this.height != null ? this.height : oh * this.width / ow;
+		this.emitTile(ctx,this.tile);
+		this.tile.width = ow;
+		this.tile.height = oh;
+	}
+	,__class__: h2d_Bitmap
+});
+var bh_base_FramedBitmap = function(tile,parent) {
+	this.frameH = 0.;
+	this.frameW = 0.;
+	this.frameY = 0.;
+	this.frameX = 0.;
+	this.framed = false;
+	h2d_Bitmap.call(this,tile,parent);
+};
+$hxClasses["bh.base.FramedBitmap"] = bh_base_FramedBitmap;
+bh_base_FramedBitmap.__name__ = "bh.base.FramedBitmap";
+bh_base_FramedBitmap.framedOfEntry = function(entry) {
+	if(entry != null && entry.framed == true && entry.width > 0 && entry.height > 0) {
+		return new bh_stateanim_AnimationFrame(entry.t,0,entry.offsetX,entry.offsetY,entry.width,entry.height,true);
+	} else {
+		return null;
+	}
+};
+bh_base_FramedBitmap.placed = function(tile,frame,ax,ay) {
+	var top = frame.height - tile.height - frame.offsety;
+	return tile.sub(0,0,tile.width,tile.height,frame.offsetx - ax * frame.width,top - ay * frame.height);
+};
+bh_base_FramedBitmap.__super__ = h2d_Bitmap;
+bh_base_FramedBitmap.prototype = $extend(h2d_Bitmap.prototype,{
+	setFrame: function(frame,ax,ay) {
+		if(frame == null) {
+			this.framed = false;
+			return;
+		}
+		this.framed = true;
+		this.frameW = frame.width;
+		this.frameH = frame.height;
+		this.frameX = -ax * this.frameW;
+		this.frameY = -ay * this.frameH;
+	}
+	,getBoundsRec: function(relativeTo,out,forSize) {
+		h2d_Bitmap.prototype.getBoundsRec.call(this,relativeTo,out,forSize);
+		if(this.framed && forSize) {
+			this.addBounds(relativeTo,out,this.frameX,this.frameY,this.frameW,this.frameH);
+		}
+	}
+	,__class__: bh_base_FramedBitmap
+});
 var bh_base_Hex = function(q,r,s) {
 	this.q = q;
 	this.r = r;
@@ -8211,6 +8467,13 @@ function bh_base_HeapsUtils_solidTile(color,width,height) {
 	var top = color >>> 24;
 	var alpha = top == 0 ? 1.0 : (top & 255) / 255.0;
 	return h2d_Tile.fromColor(color & 16777215,width,height,alpha);
+}
+function bh_base_HeapsUtils_colorTile(color,width,height) {
+	return h2d_Tile.fromColor(color & 16777215,width,height,(color >>> 24 & 255) / 255.0);
+}
+function bh_base_HeapsUtils_setTextColor(text,color) {
+	text.set_textColor(color);
+	text.color.w = (color >>> 24 & 255) / 255.0;
 }
 function bh_base_HeapsUtils_roundedRectOutline(x,y,w,h,radius,nsegments) {
 	if(nsegments == null) {
@@ -8512,11 +8775,21 @@ bh_base_HexLayout.prototype = {
 		var offset = this.hexCornerOffset(corner);
 		return new bh_base_FPoint(center.x + towardCenter * offset.x,center.y + towardCenter * offset.y);
 	}
-	,polygonEdge: function(h,corner,towardCenter) {
+	,edgeFirstCorner: function(direction) {
+		var d = (direction % bh_base_GridDirection.totalDirections + bh_base_GridDirection.totalDirections) % bh_base_GridDirection.totalDirections;
+		switch(this.orientation._hx_index) {
+		case 0:
+			return d;
+		case 1:
+			return (d + bh_base_GridDirection.totalDirections - 1) % bh_base_GridDirection.totalDirections;
+		}
+	}
+	,polygonEdge: function(h,direction,towardCenter) {
 		if(towardCenter == null) {
 			towardCenter = 1.0;
 		}
 		var center = this.hexToPixel(h);
+		var corner = this.edgeFirstCorner(direction);
 		var o1 = this.hexCornerOffset(corner);
 		var o2 = this.hexCornerOffset(corner + 1);
 		var edgeX = (o1.x + o2.x) / 2 * towardCenter;
@@ -9549,15 +9822,19 @@ bh_base_ParticleGroup.prototype = {
 		case 3:
 			var width = this.boundsMaxX - this.boundsMinX;
 			var height = this.boundsMaxY - this.boundsMinY;
-			if(p.x < this.boundsMinX) {
-				p.x += width;
-			} else if(p.x > this.boundsMaxX) {
-				p.x -= width;
+			if(isFinite(width) && width > 0) {
+				if(p.x < this.boundsMinX) {
+					p.x += width;
+				} else if(p.x > this.boundsMaxX) {
+					p.x -= width;
+				}
 			}
-			if(p.y < this.boundsMinY) {
-				p.y += height;
-			} else if(p.y > this.boundsMaxY) {
-				p.y -= height;
+			if(isFinite(height) && height > 0) {
+				if(p.y < this.boundsMinY) {
+					p.y += height;
+				} else if(p.y > this.boundsMaxY) {
+					p.y -= height;
+				}
 			}
 			return true;
 		}
@@ -9780,73 +10057,9 @@ bh_base_Particles.prototype = $extend(h2d_Drawable.prototype,{
 	}
 	,__class__: bh_base_Particles
 });
-var h2d_Bitmap = function(tile,parent) {
-	h2d_Drawable.call(this,parent);
-	this.set_tile(tile);
-};
-$hxClasses["h2d.Bitmap"] = h2d_Bitmap;
-h2d_Bitmap.__name__ = "h2d.Bitmap";
-h2d_Bitmap.__super__ = h2d_Drawable;
-h2d_Bitmap.prototype = $extend(h2d_Drawable.prototype,{
-	getBoundsRec: function(relativeTo,out,forSize) {
-		h2d_Drawable.prototype.getBoundsRec.call(this,relativeTo,out,forSize);
-		if(this.tile != null) {
-			if(this.width == null && this.height == null) {
-				this.addBounds(relativeTo,out,this.tile.dx,this.tile.dy,this.tile.width,this.tile.height);
-			} else {
-				this.addBounds(relativeTo,out,this.tile.dx,this.tile.dy,this.width != null ? this.width : this.tile.width * this.height / this.tile.height,this.height != null ? this.height : this.tile.height * this.width / this.tile.width);
-			}
-		}
-	}
-	,set_width: function(w) {
-		if(this.width == w) {
-			return w;
-		}
-		this.width = w;
-		if(this.parentContainer != null) {
-			this.parentContainer.contentChanged(this);
-		}
-		return w;
-	}
-	,set_height: function(h) {
-		if(this.height == h) {
-			return h;
-		}
-		this.height = h;
-		if(this.parentContainer != null) {
-			this.parentContainer.contentChanged(this);
-		}
-		return h;
-	}
-	,set_tile: function(t) {
-		if(this.tile == t) {
-			return t;
-		}
-		this.tile = t;
-		if(this.parentContainer != null) {
-			this.parentContainer.contentChanged(this);
-		}
-		return t;
-	}
-	,draw: function(ctx) {
-		if(this.width == null && this.height == null) {
-			this.emitTile(ctx,this.tile);
-			return;
-		}
-		if(this.tile == null) {
-			this.set_tile(h2d_Tile.fromColor(16711935));
-		}
-		var ow = this.tile.width;
-		var oh = this.tile.height;
-		this.tile.width = this.width != null ? this.width : ow * this.height / oh;
-		this.tile.height = this.height != null ? this.height : oh * this.width / ow;
-		this.emitTile(ctx,this.tile);
-		this.tile.width = ow;
-		this.tile.height = oh;
-	}
-	,__class__: h2d_Bitmap
-});
 var bh_base_PixelLines = function(width,height,parent) {
+	this.shapesY = 0;
+	this.shapesX = 0;
 	this.centerY = 0;
 	this.centerX = 0;
 	h2d_Bitmap.call(this,null,parent);
@@ -9858,7 +10071,15 @@ $hxClasses["bh.base.PixelLines"] = bh_base_PixelLines;
 bh_base_PixelLines.__name__ = "bh.base.PixelLines";
 bh_base_PixelLines.__super__ = h2d_Bitmap;
 bh_base_PixelLines.prototype = $extend(h2d_Bitmap.prototype,{
-	clear: function() {
+	moveShapesTo: function(x,y) {
+		this.posChanged = true;
+		this.x += x - this.shapesX;
+		this.posChanged = true;
+		this.y += y - this.shapesY;
+		this.shapesX = x;
+		this.shapesY = y;
+	}
+	,clear: function() {
 		this.data.clear(0);
 		this.data.lock();
 	}
@@ -10153,6 +10374,134 @@ bh_base_ShaderClock.__name__ = "bh.base.ShaderClock";
 bh_base_ShaderClock.advance = function(dt) {
 	if(dt > 0) {
 		bh_base_ShaderClock.seconds += dt;
+	}
+};
+var haxe_IMap = function() { };
+$hxClasses["haxe.IMap"] = haxe_IMap;
+haxe_IMap.__name__ = "haxe.IMap";
+haxe_IMap.__isInterface__ = true;
+haxe_IMap.prototype = {
+	__class__: haxe_IMap
+};
+var haxe_ds_ObjectMap = function() {
+	this.h = { __keys__ : { }};
+};
+$hxClasses["haxe.ds.ObjectMap"] = haxe_ds_ObjectMap;
+haxe_ds_ObjectMap.__name__ = "haxe.ds.ObjectMap";
+haxe_ds_ObjectMap.__interfaces__ = [haxe_IMap];
+haxe_ds_ObjectMap.prototype = {
+	set: function(key,value) {
+		var id = key.__id__;
+		if(id == null) {
+			id = (key.__id__ = $global.$haxeUID++);
+		}
+		this.h[id] = value;
+		this.h.__keys__[id] = key;
+	}
+	,get: function(key) {
+		return this.h[key.__id__];
+	}
+	,remove: function(key) {
+		var id = key.__id__;
+		if(this.h.__keys__[id] == null) {
+			return false;
+		}
+		delete(this.h[id]);
+		delete(this.h.__keys__[id]);
+		return true;
+	}
+	,keys: function() {
+		var a = [];
+		for( var key in this.h.__keys__ ) {
+		if(this.h.hasOwnProperty(key)) {
+			a.push(this.h.__keys__[key]);
+		}
+		}
+		return new haxe_iterators_ArrayIterator(a);
+	}
+	,iterator: function() {
+		return { ref : this.h, it : this.keys(), hasNext : function() {
+			return this.it.hasNext();
+		}, next : function() {
+			var i = this.it.next();
+			return this.ref[i.__id__];
+		}};
+	}
+	,copy: function() {
+		var copied = new haxe_ds_ObjectMap();
+		var key = this.keys();
+		while(key.hasNext()) {
+			var key1 = key.next();
+			copied.set(key1,this.h[key1.__id__]);
+		}
+		return copied;
+	}
+	,toString: function() {
+		var s_b = "";
+		s_b += "[";
+		var it = this.keys();
+		var i = it;
+		while(i.hasNext()) {
+			var i1 = i.next();
+			s_b += Std.string(Std.string(i1));
+			s_b += " => ";
+			s_b += Std.string(Std.string(this.h[i1.__id__]));
+			if(it.hasNext()) {
+				s_b += ", ";
+			}
+		}
+		s_b += "]";
+		return s_b;
+	}
+	,__class__: haxe_ds_ObjectMap
+};
+var bh_base_SmoothTextures = function() { };
+$hxClasses["bh.base.SmoothTextures"] = bh_base_SmoothTextures;
+bh_base_SmoothTextures.__name__ = "bh.base.SmoothTextures";
+bh_base_SmoothTextures.set = function(texture,smooth) {
+	bh_base_SmoothTextures.pages.set(texture,smooth);
+	bh_base_SmoothTextures.any = true;
+};
+bh_base_SmoothTextures.forget = function(texture) {
+	bh_base_SmoothTextures.pages.remove(texture);
+};
+var bh_base_SmoothTools = function() { };
+$hxClasses["bh.base.SmoothTools"] = bh_base_SmoothTools;
+bh_base_SmoothTools.__name__ = "bh.base.SmoothTools";
+bh_base_SmoothTools.apply = function(object,smooth) {
+	if(((object) instanceof bh_base_TileMap)) {
+		object.set_smooth(smooth);
+	}
+	if(((object) instanceof h2d_Drawable)) {
+		object.smooth = smooth;
+	}
+	var _g_i = 0;
+	var _g_a = object.children;
+	var _g_l = _g_a.length;
+	while(_g_i < _g_l) {
+		var c = _g_a[_g_i++];
+		bh_base_SmoothTools.inner(c,smooth);
+	}
+};
+bh_base_SmoothTools.inner = function(o,smooth) {
+	if(((o) instanceof bh_base_TileMap)) {
+		var map = o;
+		if(map.smooth == null) {
+			map.set_smooth(smooth);
+		}
+	}
+	if(((o) instanceof h2d_Drawable)) {
+		var d = o;
+		if(d.smooth == null) {
+			d.smooth = smooth;
+		}
+	}
+	var _g_i = 0;
+	var _g_a = o.children;
+	var _g_l = _g_a.length;
+	while(_g_i < _g_l) {
+		var c = _g_a[_g_i++];
+		bh_base_SmoothTools.inner(c,smooth);
 	}
 };
 var bh_base_TileGridKind = $hxEnums["bh.base.TileGridKind"] = { __ename__:true,__constructs__:null
@@ -10598,6 +10947,150 @@ var bh_multianim_BuilderResolvedSettings = function(settings) {
 };
 $hxClasses["bh.multianim.BuilderResolvedSettings"] = bh_multianim_BuilderResolvedSettings;
 bh_multianim_BuilderResolvedSettings.__name__ = "bh.multianim.BuilderResolvedSettings";
+bh_multianim_BuilderResolvedSettings.stringOf = function(value) {
+	switch(value._hx_index) {
+	case 0:
+		var s = value.s;
+		return s;
+	case 1:
+		var i = value.i;
+		return "" + i;
+	case 2:
+		var f = value.f;
+		return "" + f;
+	case 3:
+		var b = value.b;
+		if(b) {
+			return "true";
+		} else {
+			return "false";
+		}
+		break;
+	case 4:
+		var c = value.c;
+		return "" + c;
+	}
+};
+bh_multianim_BuilderResolvedSettings.intOf = function(settingName,value) {
+	switch(value._hx_index) {
+	case 0:
+		var s = value.s;
+		var hex = bh_multianim_BuilderResolvedSettings.hexOf(s);
+		if(hex != null) {
+			return hex;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.numberOf(settingName,s) | 0;
+		}
+		break;
+	case 1:
+		var i = value.i;
+		return i;
+	case 2:
+		var f = value.f;
+		return f | 0;
+	case 3:
+		var b = value.b;
+		if(b) {
+			return 1;
+		} else {
+			return 0;
+		}
+		break;
+	case 4:
+		var c = value.c;
+		throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is a colour, not a number: read it as a colour",null,"invalid_setting");
+	}
+};
+bh_multianim_BuilderResolvedSettings.numberOf = function(settingName,s) {
+	var t = StringTools.trim(s);
+	if(!new EReg("^[+-]?([0-9]+\\.?[0-9]*|\\.[0-9]+)([eE][+-]?[0-9]+)?$","").match(t)) {
+		throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is \"" + s + "\", not a number",null,"invalid_setting");
+	}
+	return parseFloat(t);
+};
+bh_multianim_BuilderResolvedSettings.hexOf = function(s) {
+	var t = StringTools.trim(s);
+	if(new EReg("^0[xX][0-9a-fA-F]{1,8}$","").match(t)) {
+		return Std.parseInt(t);
+	} else {
+		return null;
+	}
+};
+bh_multianim_BuilderResolvedSettings.floatOf = function(settingName,value) {
+	switch(value._hx_index) {
+	case 0:
+		var s = value.s;
+		return bh_multianim_BuilderResolvedSettings.numberOf(settingName,s);
+	case 1:
+		var i = value.i;
+		return i * 1.0;
+	case 2:
+		var f = value.f;
+		return f;
+	case 3:
+		var b = value.b;
+		if(b) {
+			return 1.0;
+		} else {
+			return 0.0;
+		}
+		break;
+	case 4:
+		var c = value.c;
+		throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is a colour, not a number: read it as a colour",null,"invalid_setting");
+	}
+};
+bh_multianim_BuilderResolvedSettings.colorOf = function(settingName,value) {
+	switch(value._hx_index) {
+	case 0:
+		var s = value.s;
+		var t = StringTools.trim(s);
+		var i = new EReg("^(0[xX][0-9a-fA-F]{1,8}|[0-9]+)$","").match(t) ? Std.parseInt(t) : null;
+		if(i == null) {
+			throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is \"" + s + "\", not a colour",null,"invalid_setting");
+		}
+		return i;
+	case 1:
+		var i = value.i;
+		return i;
+	case 2:
+		var f = value.f;
+		throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is the float " + f + ", not a colour",null,"invalid_setting");
+	case 3:
+		var b = value.b;
+		throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is the bool " + (b == null ? "null" : "" + b) + ", not a colour",null,"invalid_setting");
+	case 4:
+		var c = value.c;
+		return c;
+	}
+};
+bh_multianim_BuilderResolvedSettings.boolOf = function(settingName,value) {
+	switch(value._hx_index) {
+	case 0:
+		var s = value.s;
+		switch(StringTools.trim(s).toLowerCase()) {
+		case "0":case "false":case "no":
+			return false;
+		case "1":case "true":case "yes":
+			return true;
+		default:
+			throw new bh_multianim_BuilderError("setting \"" + settingName + "\" is \"" + s + "\", not a bool",null,"invalid_setting");
+		}
+		break;
+	case 1:
+		var i = value.i;
+		return i != 0;
+	case 2:
+		var f = value.f;
+		return f != 0;
+	case 3:
+		var b = value.b;
+		return b;
+	case 4:
+		var c = value.c;
+		return c != 0;
+	}
+};
 bh_multianim_BuilderResolvedSettings.prototype = {
 	hasSettings: function() {
 		return this.settings != null;
@@ -10608,154 +11101,56 @@ bh_multianim_BuilderResolvedSettings.prototype = {
 		}
 		return Object.prototype.hasOwnProperty.call(this.settings.h,key);
 	}
-	,getStringOrDefault: function(settingName,defaultString) {
-		if(this.settings == null) {
-			return defaultString;
-		}
-		var r = this.settings.h[settingName];
-		if(r == null) {
-			return defaultString;
-		}
-		switch(r._hx_index) {
-		case 0:
-			var s = r.s;
-			return s;
-		case 1:
-			var i = r.i;
-			return "" + i;
-		case 2:
-			var f = r.f;
-			return "" + f;
-		case 3:
-			var b = r.b;
-			if(b) {
-				return "true";
-			} else {
-				return "false";
-			}
-			break;
-		case 4:
-			var c = r.c;
-			return "" + c;
-		}
-	}
-	,getIntOrDefault: function(settingName,defaultValue) {
-		if(this.settings == null) {
-			return defaultValue;
-		}
-		var r = this.settings.h[settingName];
-		if(r == null) {
-			return defaultValue;
-		}
-		switch(r._hx_index) {
-		case 0:
-			var s = r.s;
-			throw new bh_multianim_BuilderError("expected int setting " + settingName + " to valid int number but was string " + s,null,null);
-		case 1:
-			var i = r.i;
-			return i;
-		case 2:
-			var f = r.f;
-			throw new bh_multianim_BuilderError("expected int setting " + settingName + " to valid int number but was float " + f,null,null);
-		case 3:
-			var b = r.b;
-			if(b) {
-				return 1;
-			} else {
-				return 0;
-			}
-			break;
-		case 4:
-			var c = r.c;
-			throw new bh_multianim_BuilderError("expected int setting " + settingName + " but was color " + c + " — use getColorOrDefault for color settings",null,null);
-		}
-	}
-	,getFloatOrException: function(settingName) {
+	,present: function(settingName,kind) {
 		if(this.settings == null) {
 			throw new bh_multianim_BuilderError("settings not found, was looking for " + settingName,null,null);
 		}
 		var r = this.settings.h[settingName];
 		if(r == null) {
-			throw new bh_multianim_BuilderError("expected float setting " + settingName + " to be present but was not",null,null);
+			throw new bh_multianim_BuilderError("expected " + kind + " setting " + settingName + " to be present but was not",null,null);
 		}
-		switch(r._hx_index) {
-		case 0:
-			var s = r.s;
-			throw new bh_multianim_BuilderError("expected float setting " + settingName + " to valid float number but was string " + s,null,null);
-		case 1:
-			var i = r.i;
-			return i;
-		case 2:
-			var f = r.f;
-			return f;
-		case 3:
-			var b = r.b;
-			if(b) {
-				return 1.0;
-			} else {
-				return 0.0;
-			}
-			break;
-		case 4:
-			var c = r.c;
-			throw new bh_multianim_BuilderError("expected float setting " + settingName + " but was color " + c + " — use getColorOrException for color settings",null,null);
+		return r;
+	}
+	,valueOf: function(settingName) {
+		if(this.settings == null) {
+			return null;
+		} else {
+			return this.settings.h[settingName];
 		}
 	}
-	,getFloatOrDefault: function(settingName,defaultValue) {
-		if(this.settings == null) {
-			return defaultValue;
+	,getStringOrDefault: function(settingName,defaultString) {
+		var r = this.valueOf(settingName);
+		if(r == null) {
+			return defaultString;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.stringOf(r);
 		}
-		var r = this.settings.h[settingName];
+	}
+	,getIntOrDefault: function(settingName,defaultValue) {
+		var r = this.valueOf(settingName);
 		if(r == null) {
 			return defaultValue;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.intOf(settingName,r);
 		}
-		switch(r._hx_index) {
-		case 0:
-			var s = r.s;
-			throw new bh_multianim_BuilderError("expected float setting " + settingName + " to valid float number but was string " + s,null,null);
-		case 1:
-			var i = r.i;
-			return i;
-		case 2:
-			var f = r.f;
-			return f;
-		case 3:
-			var b = r.b;
-			if(b) {
-				return 1.0;
-			} else {
-				return 0.0;
-			}
-			break;
-		case 4:
-			var c = r.c;
-			throw new bh_multianim_BuilderError("expected float setting " + settingName + " but was color " + c + " — use getColorOrDefault for color settings",null,null);
+	}
+	,getFloatOrException: function(settingName) {
+		return bh_multianim_BuilderResolvedSettings.floatOf(settingName,this.present(settingName,"float"));
+	}
+	,getFloatOrDefault: function(settingName,defaultValue) {
+		var r = this.valueOf(settingName);
+		if(r == null) {
+			return defaultValue;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.floatOf(settingName,r);
 		}
 	}
 	,getColorOrDefault: function(settingName,defaultValue) {
-		if(this.settings == null) {
-			return defaultValue;
-		}
-		var r = this.settings.h[settingName];
+		var r = this.valueOf(settingName);
 		if(r == null) {
 			return defaultValue;
-		}
-		switch(r._hx_index) {
-		case 0:
-			var s = r.s;
-			throw new bh_multianim_BuilderError("expected color setting " + settingName + " but was string " + s,null,null);
-		case 1:
-			var i = r.i;
-			return i;
-		case 2:
-			var f = r.f;
-			throw new bh_multianim_BuilderError("expected color setting " + settingName + " but was float " + f,null,null);
-		case 3:
-			var b = r.b;
-			throw new bh_multianim_BuilderError("expected color setting " + settingName + " but was bool " + (b == null ? "null" : "" + b),null,null);
-		case 4:
-			var c = r.c;
-			return c;
+		} else {
+			return bh_multianim_BuilderResolvedSettings.colorOf(settingName,r);
 		}
 	}
 	,keys: function() {
@@ -10875,6 +11270,7 @@ var bh_base_TileMap = function(mapName,sourceName,def,tileset,tiles,parent) {
 	this.width = 0;
 	this.lift = 0;
 	this.tileSize = 0;
+	this.smooth = null;
 	h2d_Object.call(this,parent);
 	this.mapName = mapName;
 	this.sourceName = sourceName;
@@ -10890,6 +11286,36 @@ var bh_base_TileMap = function(mapName,sourceName,def,tileset,tiles,parent) {
 };
 $hxClasses["bh.base.TileMap"] = bh_base_TileMap;
 bh_base_TileMap.__name__ = "bh.base.TileMap";
+bh_base_TileMap.smoothChunk = function(c,v) {
+	var _g = 0;
+	var _g1 = c.parts;
+	while(_g < _g1.length) {
+		var p = _g1[_g];
+		++_g;
+		if(p != null) {
+			bh_base_TileMap.smoothTree(p,v);
+		}
+	}
+	var _g = 0;
+	var _g1 = c.objects;
+	while(_g < _g1.length) {
+		var o = _g1[_g];
+		++_g;
+		bh_base_TileMap.smoothTree(o,v);
+	}
+};
+bh_base_TileMap.smoothTree = function(o,v) {
+	if(((o) instanceof h2d_Drawable)) {
+		o.smooth = v;
+	}
+	var _g_i = 0;
+	var _g_a = o.children;
+	var _g_l = _g_a.length;
+	while(_g_i < _g_l) {
+		var child = _g_a[_g_i++];
+		bh_base_TileMap.smoothTree(child,v);
+	}
+};
 bh_base_TileMap.clearChunk = function(c) {
 	var _g = 0;
 	var _g1 = c.parts.length;
@@ -11074,7 +11500,18 @@ bh_base_TileMap.copyOf = function(def) {
 };
 bh_base_TileMap.__super__ = h2d_Object;
 bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
-	setSource: function(def,tileset,tiles) {
+	set_smooth: function(v) {
+		this.smooth = v;
+		var _g = 0;
+		var _g1 = this.chunks;
+		while(_g < _g1.length) {
+			var c = _g1[_g];
+			++_g;
+			bh_base_TileMap.smoothChunk(c,v);
+		}
+		return v;
+	}
+	,setSource: function(def,tileset,tiles) {
 		this.sourceDef = def;
 		this.def = bh_base_TileMap.copyOf(def);
 		this.tileset = tileset;
@@ -11174,11 +11611,12 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		var _g1 = 0;
 		var _g2 = tileset.terrains;
 		while(_g1 < _g2.length) {
-			var _ = _g2[_g1];
+			var t = _g2[_g1];
 			++_g1;
-			_g.push({ time : 0.0, index : 0});
+			_g.push({ time : 0.0, index : 0, frames : t.autotiles.length, seconds : (t.duration != null ? t.duration : 1000) / 1000});
 		}
 		this.animClocks = _g;
+		var cellClocks = new haxe_ds_StringMap();
 		var cells = this.width * this.height;
 		var _g = [];
 		var _g1 = 0;
@@ -11267,12 +11705,14 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				var name = _g_value;
 				var cell = this.cellDef(name);
 				of.h[ch] = entries.length;
-				entries.push({ name : name, frames : ownSheet != null ? this.framesOf(ownSheet,name,true) : this.framesOf(tileset.atlas,name), draw : cell != null && cell.draw != null ? cell.draw : l.draw != null ? l.draw : "under", anchorX : cell != null && cell.anchorX != null ? cell.anchorX : 0, anchorY : cell != null && cell.anchorY != null ? cell.anchorY : 0, cell : cell, metadata : cellMetadata_h[name]});
+				var frames = ownSheet != null ? this.framesOf(ownSheet,name,true) : this.framesOf(tileset.atlas,name);
+				entries.push({ name : name, frames : frames, draw : cell != null && cell.draw != null ? cell.draw : l.draw != null ? l.draw : "under", anchorX : cell != null && cell.anchorX != null ? cell.anchorX : 0, anchorY : cell != null && cell.anchorY != null ? cell.anchorY : 0, cell : cell, metadata : cellMetadata_h[name], offsetX : cell != null && cell.offsetX != null ? cell.offsetX : 0, offsetY : cell != null && cell.offsetY != null ? cell.offsetY : 0, clock : this.cellClockOf(cell,frames,cellClocks)});
 			}
 			this.layerEntries.push(entries);
 			this.layerEntryOf.push(of);
 		}
 		this.hasSideCells = false;
+		var cellOffset = 0;
 		var _g = 0;
 		var _g1 = this.layerEntries;
 		while(_g < _g1.length) {
@@ -11284,6 +11724,13 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				++_g2;
 				if(e.draw == "side") {
 					this.hasSideCells = true;
+				}
+				if(e.draw == "side" && e.clock >= 0) {
+					throw new bh_multianim_BuilderError("tilemap " + this.mapName + ": cell " + e.name + " plays its frames (fps:), and a layer draws it in place of a side, where its frames are its pieces",null,"tilemap_cell_fps");
+				}
+				var reach = Math.abs(e.offsetX) + Math.abs(e.offsetY) | 0;
+				if(reach > cellOffset) {
+					cellOffset = reach;
 				}
 			}
 		}
@@ -11344,7 +11791,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				}
 			}
 		}
-		this.cullMargin = this.grid.kind == bh_base_TileGridKind.Orthogonal ? (1 + this.objectReach) * this.tileSize : this.marginOffGrid();
+		this.cullMargin = (this.grid.kind == bh_base_TileGridKind.Orthogonal ? (1 + this.objectReach) * this.tileSize + (Math.abs(this.grid.offsetX) + Math.abs(this.grid.offsetY) | 0) : this.marginOffGrid()) + cellOffset;
 		this.readRises();
 		this.makePasses();
 		this.makeChunks();
@@ -11949,18 +12396,31 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		}
 		return span;
 	}
+	,cellClockOf: function(cell,frames,made) {
+		var fps = cell != null ? cell.fps : null;
+		if(cell == null || fps == null || frames.length < 2) {
+			return -1;
+		}
+		var key = cell.name + "/" + frames.length;
+		var known = made.h[key];
+		if(known != null) {
+			return known;
+		}
+		this.animClocks.push({ time : 0.0, index : 0, frames : frames.length, seconds : 1 / fps});
+		made.h[key] = this.animClocks.length - 1;
+		return this.animClocks.length - 1;
+	}
 	,step: function(dt) {
 		var _g = 0;
 		var _g1 = this.animClocks.length;
 		while(_g < _g1) {
 			var i = _g++;
-			var terrain = this.tileset.terrains[i];
-			var frames = terrain.autotiles.length;
+			var clock = this.animClocks[i];
+			var frames = clock.frames;
 			if(frames < 2) {
 				continue;
 			}
-			var clock = this.animClocks[i];
-			var duration = (terrain.duration != null ? terrain.duration : 1000) / 1000;
+			var duration = clock.seconds;
 			clock.time += dt;
 			var index = clock.index;
 			while(clock.time >= duration) {
@@ -12332,6 +12792,15 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			this.drawChunk(c);
 		}
 		this.endPass();
+		var s = this.smooth;
+		if(s != null) {
+			var _g = 0;
+			while(_g < todo.length) {
+				var c = todo[_g];
+				++_g;
+				bh_base_TileMap.smoothChunk(c,s);
+			}
+		}
 		this.changed = false;
 		var _g = 0;
 		var _g1 = this.chunks;
@@ -12631,11 +13100,19 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			this.drawGroundInOrder(c);
 			return;
 		}
+		var sortedRows = null;
 		var _g = 0;
 		var _g1 = this.tileset.terrains.length;
 		while(_g < _g1) {
 			var i = _g++;
 			var terrain = this.tileset.terrains[i];
+			if(terrain.sorted == true) {
+				if(sortedRows == null) {
+					sortedRows = new haxe_ds_IntMap();
+				}
+				this.drawSortedTerrain(c,i,sortedRows);
+				continue;
+			}
 			var frames = this.terrainFrames[i];
 			if(frames != null) {
 				var groups = new bh_base__$TileMap_TileGroups(this,c,i);
@@ -12763,6 +13240,148 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				c.animated.push({ terrain : i, frames : frameGroups});
 			}
 		}
+	}
+	,drawSortedTerrain: function(c,i,rows) {
+		var terrain = this.tileset.terrains[i];
+		var frames = this.terrainFrames[i];
+		if(frames != null) {
+			var _g = c.rect.y0;
+			var _g1 = c.rect.y1;
+			while(_g < _g1) {
+				var cy = _g++;
+				var _g2 = c.rect.x0;
+				var _g3 = c.rect.x1;
+				while(_g2 < _g3) {
+					var cx = _g2++;
+					if(this.terrainIndex[cy * this.width + cx] >= i) {
+						var count = frames.length;
+						var f = frames[count <= 1 ? 0 : ((cx * 73856093 ^ cy * 19349663) & 2147483647) % count];
+						var tmp = this.sortedRowAt(c,rows,cy,false);
+						var _this = this.grid;
+						var frameWidth = f.width;
+						var boxX = _this.pixelX(cx,cy);
+						var tmp1 = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((_this.tileWidth - frameWidth) / 2 | 0)) + _this.offsetX;
+						var _this1 = this.grid;
+						var frameHeight = f.height;
+						var boxY = _this1.pixelY(cx,cy);
+						tmp.add(tmp1,(_this1.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + _this1.tileHeight - frameHeight) + _this1.offsetY,f.tile);
+					}
+				}
+			}
+			return;
+		}
+		if(terrain.autotiles.length == 0) {
+			return;
+		}
+		var format = this.tiles.autotileFormat(terrain.autotiles[0]);
+		var mask = this.autotileMask(i,format);
+		var positions = this.positionsOf(c,format);
+		var ownWhere = this.drawnPositions(mask,format,positions);
+		if(ownWhere == null) {
+			return;
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = this.tileset.transitions.length;
+		while(_g1 < _g2) {
+			var ti = _g1++;
+			if(this.tileset.transitions[ti].to == terrain.name) {
+				_g.push(ti);
+			}
+		}
+		var transitionIndices = _g;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < transitionIndices.length) {
+			var ti = transitionIndices[_g1];
+			++_g1;
+			var format1 = this.tiles.autotileFormat(this.tileset.transitions[ti].autotiles[0]);
+			_g.push(this.meetingPositions(i,this.transitionFrom[ti],format1,this.positionsOf(c,format1),this.transitionIgnored[ti]));
+		}
+		var meeting = _g;
+		var count = terrain.autotiles.length;
+		var _g = positions.y0;
+		var _g1 = positions.y1;
+		while(_g < _g1) {
+			var cy = _g++;
+			var own = this.rowOnly(ownWhere,cy);
+			if(own == null) {
+				continue;
+			}
+			var frameObjects = [];
+			var _g2 = 0;
+			var _g3 = count;
+			while(_g2 < _g3) {
+				var k = _g2++;
+				var frame = new h2d_Object();
+				frame.addChild(this.autotileGroup(terrain.autotiles[k],mask,own,this.passRect.x0,this.passRect.y0));
+				var _g4 = 0;
+				var _g5 = transitionIndices.length;
+				while(_g4 < _g5) {
+					var n = _g4++;
+					var where = meeting[n];
+					var meets = where != null ? this.rowOnly(where,cy) : null;
+					if(meets != null) {
+						var tIndex = transitionIndices[n];
+						frame.addChild(this.autotileGroup(this.tileset.transitions[tIndex].autotiles[k],this.transitionMask(tIndex,mask),meets,this.passRect.x0,this.passRect.y0));
+					}
+				}
+				frameObjects.push(frame);
+			}
+			var row = this.sortedRowAt(c,rows,cy,format == bh_multianim_AutotileFormat.Corner);
+			var _g6 = 0;
+			while(_g6 < frameObjects.length) {
+				var frame1 = frameObjects[_g6];
+				++_g6;
+				row.addObject(frame1);
+			}
+			if(count > 1) {
+				this.animate(c,i,frameObjects);
+			}
+		}
+	}
+	,sortedRowAt: function(c,rows,cy,corner) {
+		var key = cy * 2 + (corner ? 0 : 1);
+		var row = rows.h[key];
+		if(row == null) {
+			var top = corner ? this.grid.cornerY(0,cy) : this.grid.pixelY(0,cy);
+			row = new bh_base__$TileMap_ColumnTiles(this,c,top + this.grid.tileHeight - 0.5);
+			row.object.set_visible(c.shown);
+			this.actors.add(row.object,0);
+			c.objects.push(row.object);
+			rows.h[key] = row;
+		}
+		return row;
+	}
+	,rowOnly: function(where,cy) {
+		var index = cy - this.passRect.y0;
+		if(index < 0 || index >= where.length) {
+			return null;
+		}
+		var row = where[index];
+		var any = false;
+		var _g = 0;
+		while(_g < row.length) {
+			var v = row[_g];
+			++_g;
+			if(v != 0) {
+				any = true;
+				break;
+			}
+		}
+		if(!any) {
+			return null;
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = index;
+		while(_g1 < _g2) {
+			var _ = _g1++;
+			_g.push(bh_base_TileMap.EMPTY_ROW);
+		}
+		var rows = _g;
+		rows.push(row);
+		return rows;
 	}
 	,drawGroundInOrder: function(c) {
 		var plans = this.groundPlans(c);
@@ -13501,11 +14120,15 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 	}
 	,autotileGroup: function(name,mask,where,x0,y0) {
 		var on = this.tiles.autotileOn;
-		if(this.grid.kind == bh_base_TileGridKind.Orthogonal || on == null) {
-			return this.tiles.autotile(name,mask,where,x0,y0);
-		} else {
+		if(this.grid.kind != bh_base_TileGridKind.Orthogonal && on != null) {
 			return on(name,mask,where,x0,y0,this.grid);
 		}
+		var group = this.tiles.autotile(name,mask,where,x0,y0);
+		group.posChanged = true;
+		group.x += this.grid.offsetX;
+		group.posChanged = true;
+		group.y += this.grid.offsetY;
+		return group;
 	}
 	,terrainIndexOf: function(name) {
 		var _g = 0;
@@ -14034,17 +14657,31 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			if(!bh_base_TileMap.standsAlone(entry)) {
 				continue;
 			}
-			var count = entry.frames.length;
-			var frame = entry.frames[count <= 1 ? 0 : ((cx * 73856093 ^ cy * 19349663) & 2147483647) % count];
-			var _this = this.grid;
-			var frameHeight = frame.height;
-			var boxY = _this.pixelY(cx,cy);
-			var y = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + _this.tileHeight - frameHeight) + _this.offsetY - this.liftAt(cx,cy);
-			if(this.reachesBelow(cx,cy,y,frame.tile)) {
-				var _this1 = this.grid;
-				var frameWidth = frame.width;
-				var boxX = _this1.pixelX(cx,cy);
-				this.addCut(sink,cx,cy,(_this1.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((_this1.tileWidth - frameWidth) / 2 | 0)) + _this1.offsetX,y,frame.tile,false);
+			var frames = entry.frames;
+			var clock = entry.clock;
+			var count = clock >= 0 ? frames.length : 1;
+			var _g2 = 0;
+			var _g3 = count;
+			while(_g2 < _g3) {
+				var k = _g2++;
+				var frame;
+				if(clock >= 0) {
+					frame = frames[k];
+				} else {
+					var count1 = frames.length;
+					frame = frames[count1 <= 1 ? 0 : ((cx * 73856093 ^ cy * 19349663) & 2147483647) % count1];
+				}
+				var _this = this.grid;
+				var frameHeight = frame.height;
+				var boxY = _this.pixelY(cx,cy);
+				var y = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + _this.tileHeight - frameHeight) + _this.offsetY - this.liftAt(cx,cy) + entry.offsetY;
+				if(this.reachesBelow(cx,cy,y,frame.tile)) {
+					var tmp = clock >= 0 ? new bh_base__$TileMap_FrameSink(sink,clock,count,k) : sink;
+					var _this1 = this.grid;
+					var frameWidth = frame.width;
+					var boxX = _this1.pixelX(cx,cy);
+					this.addCut(tmp,cx,cy,(_this1.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((_this1.tileWidth - frameWidth) / 2 | 0)) + _this1.offsetX + entry.offsetX,y,frame.tile,false);
+				}
 			}
 		}
 	}
@@ -14112,86 +14749,177 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						draw = "under";
 					}
 					var frames = entry.frames;
-					var count = frames.length;
-					var frame = frames[count <= 1 ? 0 : ((cx * 73856093 ^ cy * 19349663) & 2147483647) % count];
-					var tile = frame.tile;
-					var x;
-					var y;
-					var footY = 0.0;
-					var footprint = null;
-					if(this.grid.kind == bh_base_TileGridKind.Orthogonal) {
-						x = (cx - entry.anchorX) * this.tileSize;
-						y = (cy - entry.anchorY) * this.tileSize;
-					} else {
-						var r = this.footprintOf(entry.cell,cx,cy);
-						footprint = r;
-						var box = this.grid.bounds(r.x0,r.y0,r.x1,r.y1,bh_base_TileMap.scratchBounds);
-						var _this = this.grid;
-						var boxX = box.xMin;
-						x = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((box.xMax - box.xMin - frame.width) / 2 | 0)) + _this.offsetX;
-						var _this1 = this.grid;
-						var boxY = box.yMin;
-						y = (_this1.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + (box.yMax - box.yMin) - frame.height) + _this1.offsetY - this.liftAt(cx,cy);
-						footY = (box.yMin + box.yMax) / 2;
-					}
-					var column = draw != "actors" && draw != "over" && draw != "top" ? this.columnOf.h[cy * this.width + cx] : null;
-					if(column != null) {
-						column.add(x,y,tile);
-						continue;
-					}
-					switch(draw) {
-					case "actors":
-						if(footprint != null && (footprint.x1 - footprint.x0 > 1 || footprint.y1 - footprint.y0 > 1)) {
-							if(this.grid.kind == bh_base_TileGridKind.Isometric) {
-								this.addStrips(c,footprint,x,y,tile);
+					var clock = entry.clock;
+					var count = clock >= 0 ? frames.length : 1;
+					var objectsBefore = c.objects.length;
+					var framesFrom = clock >= 0 ? [] : bh_base_TileMap.EMPTY_ROW;
+					var _g6 = 0;
+					var _g7 = count;
+					while(_g6 < _g7) {
+						var k = _g6++;
+						if(clock >= 0) {
+							framesFrom.push(c.objects.length);
+						}
+						var frame;
+						if(clock >= 0) {
+							frame = frames[k];
+						} else {
+							var count1 = frames.length;
+							frame = frames[count1 <= 1 ? 0 : ((cx * 73856093 ^ cy * 19349663) & 2147483647) % count1];
+						}
+						var tile = frame.tile;
+						var x;
+						var y;
+						var footY = 0.0;
+						var footprint = null;
+						if(this.grid.kind == bh_base_TileGridKind.Orthogonal) {
+							x = (cx - entry.anchorX) * this.tileSize + this.grid.offsetX + entry.offsetX;
+							y = (cy - entry.anchorY) * this.tileSize + this.grid.offsetY + entry.offsetY;
+						} else {
+							var r = this.footprintOf(entry.cell,cx,cy);
+							footprint = r;
+							var box = this.grid.bounds(r.x0,r.y0,r.x1,r.y1,bh_base_TileMap.scratchBounds);
+							var _this = this.grid;
+							var boxX = box.xMin;
+							x = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((box.xMax - box.xMin - frame.width) / 2 | 0)) + _this.offsetX + entry.offsetX;
+							var _this1 = this.grid;
+							var boxY = box.yMin;
+							y = (_this1.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + (box.yMax - box.yMin) - frame.height) + _this1.offsetY - this.liftAt(cx,cy) + entry.offsetY;
+							footY = (box.yMin + box.yMax) / 2;
+						}
+						var column = draw != "actors" && draw != "over" && draw != "top" ? this.columnOf.h[cy * this.width + cx] : null;
+						if(column != null) {
+							if(clock >= 0) {
+								column.addFrame(clock,count,k,x,y,tile);
 							} else {
-								this.addHexStrips(c,footprint,x,y,tile);
+								column.add(x,y,tile);
 							}
 							continue;
 						}
-						if(this.grid.kind != bh_base_TileGridKind.Orthogonal && this.chunkPlans.length > 0 && this.reachesBelow(cx,cy,y,tile)) {
-							var standing = new bh_base__$TileMap_ColumnTiles(this,c,footY);
-							standing.object.set_visible(c.shown);
-							this.actors.add(standing.object,0);
-							c.objects.push(standing.object);
-							this.addCut(standing,cx,cy,x,y,tile,true);
-							continue;
-						}
-						var t = tile.clone();
-						var sprite = new h2d_Bitmap(t);
-						sprite.posChanged = true;
-						sprite.x = x;
-						if(this.grid.kind == bh_base_TileGridKind.Orthogonal) {
-							t.dy -= frame.height;
+						switch(draw) {
+						case "actors":
+							if(footprint != null && (footprint.x1 - footprint.x0 > 1 || footprint.y1 - footprint.y0 > 1)) {
+								if(this.grid.kind == bh_base_TileGridKind.Isometric) {
+									this.addStrips(c,footprint,x,y,tile);
+								} else {
+									this.addHexStrips(c,footprint,x,y,tile);
+								}
+								continue;
+							}
+							if(this.grid.kind != bh_base_TileGridKind.Orthogonal && this.chunkPlans.length > 0 && this.reachesBelow(cx,cy,y,tile)) {
+								var standing = new bh_base__$TileMap_ColumnTiles(this,c,footY);
+								standing.object.set_visible(c.shown);
+								this.actors.add(standing.object,0);
+								c.objects.push(standing.object);
+								this.addCut(standing,cx,cy,x,y,tile,true);
+								continue;
+							}
+							var t = tile.clone();
+							var sprite = new h2d_Bitmap(t);
 							sprite.posChanged = true;
-							sprite.y = y + frame.height;
-						} else {
-							t.dy += y - footY;
-							sprite.posChanged = true;
-							sprite.y = footY;
+							sprite.x = x;
+							if(this.grid.kind == bh_base_TileGridKind.Orthogonal) {
+								var cells = entry.cell != null && entry.cell.height != null ? entry.cell.height : 1;
+								var picture = y - entry.offsetY + frame.height;
+								var standsOn = (cy - entry.anchorY + cells) * this.tileSize;
+								var feet = picture > standsOn ? picture : standsOn;
+								t.dy += y - feet;
+								sprite.posChanged = true;
+								sprite.y = feet;
+							} else {
+								t.dy += y - footY;
+								sprite.posChanged = true;
+								sprite.y = footY;
+							}
+							sprite.set_visible(c.shown);
+							this.actors.add(sprite,0);
+							c.objects.push(sprite);
+							break;
+						case "over":
+							if(clock >= 0) {
+								over.addFrame(clock,count,k,x,y,tile);
+							} else {
+								over.add(x,y,tile);
+							}
+							break;
+						case "side":
+							if(side != null) {
+								if(clock >= 0) {
+									side.addFrame(clock,count,k,x,y,tile);
+								} else {
+									side.add(x,y,tile);
+								}
+							} else if(clock >= 0) {
+								under.addFrame(clock,count,k,x,y,tile);
+							} else {
+								under.add(x,y,tile);
+							}
+							break;
+						case "top":
+							if(clock >= 0) {
+								top.addFrame(clock,count,k,x,y,tile);
+							} else {
+								top.add(x,y,tile);
+							}
+							break;
+						default:
+							if(clock >= 0) {
+								under.addFrame(clock,count,k,x,y,tile);
+							} else {
+								under.add(x,y,tile);
+							}
 						}
-						sprite.set_visible(c.shown);
-						this.actors.add(sprite,0);
-						c.objects.push(sprite);
-						break;
-					case "over":
-						over.add(x,y,tile);
-						break;
-					case "side":
-						if(side != null) {
-							side.add(x,y,tile);
-						} else {
-							under.add(x,y,tile);
-						}
-						break;
-					case "top":
-						top.add(x,y,tile);
-						break;
-					default:
-						under.add(x,y,tile);
+					}
+					if(clock >= 0 && c.objects.length > objectsBefore) {
+						this.animateObjects(c,entry,clock,framesFrom);
 					}
 				}
 			}
+		}
+	}
+	,animateObjects: function(c,entry,clock,framesFrom) {
+		var count = framesFrom.length;
+		var drawn = c.objects.splice(framesFrom[0],c.objects.length - framesFrom[0]);
+		var pieces = (count > 1 ? framesFrom[1] : drawn.length + framesFrom[0]) - framesFrom[0];
+		var alike = pieces * count == drawn.length;
+		var _g = 1;
+		var _g1 = count - 1;
+		while(_g < _g1) {
+			var k = _g++;
+			if(framesFrom[k + 1] - framesFrom[k] != pieces) {
+				alike = false;
+			}
+		}
+		if(!alike) {
+			throw new bh_multianim_BuilderError("tilemap " + this.mapName + ": cell " + entry.name + " plays its frames (fps:), but they are not alike: they cut into different pieces among the actors",null,"tilemap_cell_fps");
+		}
+		var _g = 0;
+		var _g1 = pieces;
+		while(_g < _g1) {
+			var j = _g++;
+			var first = drawn[j];
+			var holder = new h2d_Object();
+			holder.posChanged = true;
+			holder.y = first.y;
+			var shown = [];
+			var _g2 = 0;
+			var _g3 = count;
+			while(_g2 < _g3) {
+				var k = _g2++;
+				var o = drawn[k * pieces + j];
+				if(o != null && o.parent != null) {
+					o.parent.removeChild(o);
+				}
+				o.posChanged = true;
+				o.y -= holder.y;
+				o.set_visible(true);
+				holder.addChild(o);
+				shown.push(o);
+			}
+			holder.set_visible(c.shown);
+			this.actors.add(holder,0);
+			c.objects.push(holder);
+			this.animate(c,clock,shown);
 		}
 	}
 	,addStrips: function(c,r,x,y,tile) {
@@ -14425,6 +15153,24 @@ bh_base__$TileMap_TileSink.__isInterface__ = true;
 bh_base__$TileMap_TileSink.prototype = {
 	__class__: bh_base__$TileMap_TileSink
 };
+var bh_base__$TileMap_FrameSink = function(inner,clock,frames,frame) {
+	this.inner = inner;
+	this.clock = clock;
+	this.frames = frames;
+	this.frame = frame;
+};
+$hxClasses["bh.base._TileMap.FrameSink"] = bh_base__$TileMap_FrameSink;
+bh_base__$TileMap_FrameSink.__name__ = "bh.base._TileMap.FrameSink";
+bh_base__$TileMap_FrameSink.__interfaces__ = [bh_base__$TileMap_TileSink];
+bh_base__$TileMap_FrameSink.prototype = {
+	add: function(x,y,tile) {
+		this.inner.addFrame(this.clock,this.frames,this.frame,x,y,tile);
+	}
+	,addFrame: function(clock,frames,frame,x,y,tile) {
+		this.inner.addFrame(clock,frames,frame,x,y,tile);
+	}
+	,__class__: bh_base__$TileMap_FrameSink
+};
 var bh_base__$TileMap_OrderedTiles = function(map,chunk) {
 	this.run = null;
 	this.still = null;
@@ -14513,6 +15259,13 @@ bh_base__$TileMap_ColumnTiles.__super__ = bh_base__$TileMap_OrderedTiles;
 bh_base__$TileMap_ColumnTiles.prototype = $extend(bh_base__$TileMap_OrderedTiles.prototype,{
 	holder: function() {
 		return this.object;
+	}
+	,addObject: function(o) {
+		this.still = null;
+		this.run = null;
+		o.posChanged = true;
+		o.y -= this.shiftY;
+		this.object.addChild(o);
 	}
 	,__class__: bh_base__$TileMap_ColumnTiles
 });
@@ -18729,10 +19482,29 @@ bh_multianim_ConditionalArms.exclusive = function(a,b) {
 			}
 			var first = siblings[i];
 			var last = siblings[j];
+			var params = bh_multianim_ConditionalArms.parametersAt(p);
 			var _g = last.conditionals;
 			switch(_g._hx_index) {
+			case 0:
+				if(_g.anyMode == false) {
+					var lastValues = _g.values;
+					var _g1 = first.conditionals;
+					if(_g1._hx_index == 0) {
+						if(_g1.anyMode == false) {
+							var firstValues = _g1.values;
+							return bh_multianim_ConditionalArms.disjoint(firstValues,lastValues,params);
+						} else {
+							return false;
+						}
+					} else {
+						return false;
+					}
+				} else {
+					return false;
+				}
+				break;
 			case 1:
-				var _g1 = _g.values;
+				var _g2 = _g.values;
 				var tmp;
 				switch(first.conditionals._hx_index) {
 				case 2:case 3:
@@ -18745,14 +19517,14 @@ bh_multianim_ConditionalArms.exclusive = function(a,b) {
 					return false;
 				} else {
 					var ok = true;
-					var _g2 = i + 1;
-					var _g3 = j;
-					while(_g2 < _g3) {
-						var k = _g2++;
-						var _g4 = siblings[k].conditionals;
+					var _g3 = i + 1;
+					var _g4 = j;
+					while(_g3 < _g4) {
+						var k = _g3++;
+						var _g5 = siblings[k].conditionals;
 						var tmp1;
-						if(_g4._hx_index == 1) {
-							var _g5 = _g4.values;
+						if(_g5._hx_index == 1) {
+							var _g6 = _g5.values;
 							tmp1 = true;
 						} else {
 							tmp1 = false;
@@ -18762,36 +19534,90 @@ bh_multianim_ConditionalArms.exclusive = function(a,b) {
 							break;
 						}
 					}
-					return ok;
+					var head = i;
+					while(true) {
+						var tmp2;
+						if(head > 0) {
+							var _g7 = siblings[head].conditionals;
+							if(_g7._hx_index == 1) {
+								var _g8 = _g7.values;
+								tmp2 = true;
+							} else {
+								tmp2 = false;
+							}
+						} else {
+							tmp2 = false;
+						}
+						if(!tmp2) {
+							break;
+						}
+						--head;
+					}
+					if(ok) {
+						return !bh_multianim_ConditionalArms.testsLoopVariable(siblings,head,j,params);
+					} else {
+						return false;
+					}
 				}
 				break;
 			case 2:
 				var ok1 = true;
-				var _g6 = i;
-				var _g7 = j;
-				while(_g6 < _g7) {
-					var k1 = _g6++;
-					var _g8 = siblings[k1].conditionals;
-					var tmp2;
-					switch(_g8._hx_index) {
+				var _g9 = i;
+				var _g10 = j;
+				while(_g9 < _g10) {
+					var k1 = _g9++;
+					var _g11 = siblings[k1].conditionals;
+					var tmp3;
+					switch(_g11._hx_index) {
 					case 0:
-						var _g9 = _g8.values;
-						var _g10 = _g8.anyMode;
-						tmp2 = true;
+						var _g12 = _g11.values;
+						var _g13 = _g11.anyMode;
+						tmp3 = true;
 						break;
 					case 1:
-						var _g11 = _g8.values;
-						tmp2 = true;
+						var _g14 = _g11.values;
+						tmp3 = true;
 						break;
 					default:
-						tmp2 = false;
+						tmp3 = false;
 					}
-					if(!tmp2) {
+					if(!tmp3) {
 						ok1 = false;
 						break;
 					}
 				}
-				return ok1;
+				var head1 = i;
+				while(true) {
+					var tmp4;
+					if(head1 > 0) {
+						var _g15 = siblings[head1 - 1].conditionals;
+						switch(_g15._hx_index) {
+						case 0:
+							var _g16 = _g15.values;
+							var _g17 = _g15.anyMode;
+							tmp4 = true;
+							break;
+						case 1:
+							var _g18 = _g15.values;
+							tmp4 = true;
+							break;
+						default:
+							tmp4 = false;
+						}
+					} else {
+						tmp4 = false;
+					}
+					if(!tmp4) {
+						break;
+					}
+					--head1;
+				}
+				if(ok1) {
+					return !bh_multianim_ConditionalArms.testsLoopVariable(siblings,head1,j,params);
+				} else {
+					return false;
+				}
+				break;
 			default:
 				return false;
 			}
@@ -18799,6 +19625,152 @@ bh_multianim_ConditionalArms.exclusive = function(a,b) {
 		x = p;
 	}
 	return false;
+};
+bh_multianim_ConditionalArms.testsLoopVariable = function(siblings,from,to,params) {
+	var _g = from;
+	var _g1 = to + 1;
+	while(_g < _g1) {
+		var k = _g++;
+		var _g2 = siblings[k].conditionals;
+		switch(_g2._hx_index) {
+		case 0:
+			var _g3 = _g2.anyMode;
+			var values = _g2.values;
+			if(values != null) {
+				var h = values.h;
+				var key_h = h;
+				var key_keys = Object.keys(h);
+				var key_length = key_keys.length;
+				var key_current = 0;
+				while(key_current < key_length) {
+					var key = key_keys[key_current++];
+					if(!(params != null && Object.prototype.hasOwnProperty.call(params.h,key))) {
+						return true;
+					}
+				}
+			}
+			break;
+		case 1:
+			var values1 = _g2.values;
+			if(values1 != null) {
+				var h1 = values1.h;
+				var key_h1 = h1;
+				var key_keys1 = Object.keys(h1);
+				var key_length1 = key_keys1.length;
+				var key_current1 = 0;
+				while(key_current1 < key_length1) {
+					var key1 = key_keys1[key_current1++];
+					if(!(params != null && Object.prototype.hasOwnProperty.call(params.h,key1))) {
+						return true;
+					}
+				}
+			}
+			break;
+		default:
+		}
+	}
+	return false;
+};
+bh_multianim_ConditionalArms.parametersAt = function(node) {
+	var n = node;
+	while(n != null) {
+		var _g = n.type;
+		switch(_g._hx_index) {
+		case 9:
+			var _g1 = _g.isTileGroup;
+			var _g2 = _g.paramOrder;
+			var defs = _g.parameters;
+			return defs;
+		case 38:
+			var _g3 = _g.paramOrder;
+			var defs1 = _g.parameters;
+			if(defs1 != null) {
+				return defs1;
+			}
+			break;
+		default:
+		}
+		n = n.parent;
+	}
+	return null;
+};
+bh_multianim_ConditionalArms.disjoint = function(a,b,params) {
+	var h = a.h;
+	var _g_h = h;
+	var _g_keys = Object.keys(h);
+	var _g_length = _g_keys.length;
+	var _g_current = 0;
+	while(_g_current < _g_length) {
+		var key = _g_keys[_g_current++];
+		var _g_key = key;
+		var _g_value = _g_h[key];
+		var key1 = _g_key;
+		var va = _g_value;
+		if(!(params != null && Object.prototype.hasOwnProperty.call(params.h,key1))) {
+			continue;
+		}
+		var vb = b.h[key1];
+		if(vb == null) {
+			continue;
+		}
+		var sa = bh_multianim_ConditionalArms.valuesOf(va);
+		var sb = bh_multianim_ConditionalArms.valuesOf(vb);
+		if(sa == null || sb == null) {
+			continue;
+		}
+		var overlap = false;
+		var _g = 0;
+		while(_g < sa.length) {
+			var v = sa[_g];
+			++_g;
+			if(sb.indexOf(v) != -1) {
+				overlap = true;
+				break;
+			}
+		}
+		if(!overlap) {
+			return true;
+		}
+	}
+	return false;
+};
+bh_multianim_ConditionalArms.valuesOf = function(cv) {
+	switch(cv._hx_index) {
+	case 0:
+		var a = cv.a;
+		return a;
+	case 2:
+		var _g = cv.idx;
+		var v = cv.value;
+		return [v];
+	case 3:
+		var n = cv.val;
+		return [n == null ? "null" : "" + n];
+	case 6:
+		var s = cv.s;
+		return [s];
+	case 8:
+		var values = cv.values;
+		var all = [];
+		var _g = 0;
+		while(_g < values.length) {
+			var v = values[_g];
+			++_g;
+			var s = bh_multianim_ConditionalArms.valuesOf(v);
+			if(s == null) {
+				return null;
+			}
+			var _g1 = 0;
+			while(_g1 < s.length) {
+				var x = s[_g1];
+				++_g1;
+				all.push(x);
+			}
+		}
+		return all;
+	default:
+		return null;
+	}
 };
 var bh_multianim_OffsetParity = $hxEnums["bh.multianim.OffsetParity"] = { __ename__:true,__constructs__:null
 	,EVEN: {_hx_name:"EVEN",_hx_index:0,__enum__:"bh.multianim.OffsetParity",toString:$estr}
@@ -20632,6 +21604,7 @@ var bh_multianim__$MacroManimParser_MacroTokenType = $hxEnums["bh.multianim._Mac
 bh_multianim__$MacroManimParser_MacroTokenType.__constructs__ = [bh_multianim__$MacroManimParser_MacroTokenType.TEof,bh_multianim__$MacroManimParser_MacroTokenType.TOpen,bh_multianim__$MacroManimParser_MacroTokenType.TClosed,bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen,bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed,bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen,bh_multianim__$MacroManimParser_MacroTokenType.TCurlyClosed,bh_multianim__$MacroManimParser_MacroTokenType.TComma,bh_multianim__$MacroManimParser_MacroTokenType.TAt,bh_multianim__$MacroManimParser_MacroTokenType.TExclamation,bh_multianim__$MacroManimParser_MacroTokenType.TQuestion,bh_multianim__$MacroManimParser_MacroTokenType.TColon,bh_multianim__$MacroManimParser_MacroTokenType.TDot,bh_multianim__$MacroManimParser_MacroTokenType.TDoubleDot,bh_multianim__$MacroManimParser_MacroTokenType.TSemiColon,bh_multianim__$MacroManimParser_MacroTokenType.TArrow,bh_multianim__$MacroManimParser_MacroTokenType.TStar,bh_multianim__$MacroManimParser_MacroTokenType.TPercent,bh_multianim__$MacroManimParser_MacroTokenType.TPlus,bh_multianim__$MacroManimParser_MacroTokenType.TSlash,bh_multianim__$MacroManimParser_MacroTokenType.TMinus,bh_multianim__$MacroManimParser_MacroTokenType.TEquals,bh_multianim__$MacroManimParser_MacroTokenType.TLessThan,bh_multianim__$MacroManimParser_MacroTokenType.TGreaterThan,bh_multianim__$MacroManimParser_MacroTokenType.TLessEquals,bh_multianim__$MacroManimParser_MacroTokenType.TGreaterEquals,bh_multianim__$MacroManimParser_MacroTokenType.TNotEquals,bh_multianim__$MacroManimParser_MacroTokenType.TDoubleEquals,bh_multianim__$MacroManimParser_MacroTokenType.TPipe,bh_multianim__$MacroManimParser_MacroTokenType.TInteger,bh_multianim__$MacroManimParser_MacroTokenType.TFloat,bh_multianim__$MacroManimParser_MacroTokenType.THexInteger,bh_multianim__$MacroManimParser_MacroTokenType.TIdentifier,bh_multianim__$MacroManimParser_MacroTokenType.TName,bh_multianim__$MacroManimParser_MacroTokenType.TReference,bh_multianim__$MacroManimParser_MacroTokenType.TQuotedString];
 bh_multianim__$MacroManimParser_MacroTokenType.__empty_constructs__ = [bh_multianim__$MacroManimParser_MacroTokenType.TEof,bh_multianim__$MacroManimParser_MacroTokenType.TOpen,bh_multianim__$MacroManimParser_MacroTokenType.TClosed,bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen,bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed,bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen,bh_multianim__$MacroManimParser_MacroTokenType.TCurlyClosed,bh_multianim__$MacroManimParser_MacroTokenType.TComma,bh_multianim__$MacroManimParser_MacroTokenType.TAt,bh_multianim__$MacroManimParser_MacroTokenType.TExclamation,bh_multianim__$MacroManimParser_MacroTokenType.TQuestion,bh_multianim__$MacroManimParser_MacroTokenType.TColon,bh_multianim__$MacroManimParser_MacroTokenType.TDot,bh_multianim__$MacroManimParser_MacroTokenType.TDoubleDot,bh_multianim__$MacroManimParser_MacroTokenType.TSemiColon,bh_multianim__$MacroManimParser_MacroTokenType.TArrow,bh_multianim__$MacroManimParser_MacroTokenType.TStar,bh_multianim__$MacroManimParser_MacroTokenType.TPercent,bh_multianim__$MacroManimParser_MacroTokenType.TPlus,bh_multianim__$MacroManimParser_MacroTokenType.TSlash,bh_multianim__$MacroManimParser_MacroTokenType.TMinus,bh_multianim__$MacroManimParser_MacroTokenType.TEquals,bh_multianim__$MacroManimParser_MacroTokenType.TLessThan,bh_multianim__$MacroManimParser_MacroTokenType.TGreaterThan,bh_multianim__$MacroManimParser_MacroTokenType.TLessEquals,bh_multianim__$MacroManimParser_MacroTokenType.TGreaterEquals,bh_multianim__$MacroManimParser_MacroTokenType.TNotEquals,bh_multianim__$MacroManimParser_MacroTokenType.TDoubleEquals,bh_multianim__$MacroManimParser_MacroTokenType.TPipe];
 var bh_multianim__$MacroManimParser_Token = function(type,line,col) {
+	this.bareName = false;
 	this.type = type;
 	this.line = line;
 	this.col = col;
@@ -20653,6 +21626,7 @@ var bh_multianim__$MacroManimParser_ExprType = $hxEnums["bh.multianim._MacroMani
 bh_multianim__$MacroManimParser_ExprType.__constructs__ = [bh_multianim__$MacroManimParser_ExprType.EInt,bh_multianim__$MacroManimParser_ExprType.EFloat,bh_multianim__$MacroManimParser_ExprType.EString,bh_multianim__$MacroManimParser_ExprType.EAny];
 bh_multianim__$MacroManimParser_ExprType.__empty_constructs__ = [bh_multianim__$MacroManimParser_ExprType.EInt,bh_multianim__$MacroManimParser_ExprType.EFloat,bh_multianim__$MacroManimParser_ExprType.EString,bh_multianim__$MacroManimParser_ExprType.EAny];
 var bh_multianim__$MacroManimParser_MacroLexer = function(src,sourceName) {
+	this.afterDot = false;
 	this.lastTokenEndLine = 0;
 	this.tokenCount = 0;
 	this.docComments = [];
@@ -20692,6 +21666,7 @@ bh_multianim__$MacroManimParser_MacroLexer.prototype = {
 		var t = this.scanToken();
 		this.tokenCount++;
 		this.lastTokenEndLine = this.line;
+		this.afterDot = t.type._hx_index == 12;
 		return t;
 	}
 	,scanToken: function() {
@@ -20892,20 +21867,10 @@ bh_multianim__$MacroManimParser_MacroLexer.prototype = {
 				while(this.pos < this.len) {
 					var sc = HxOverrides.cca(this.src,this.pos);
 					if(sc == 92 && this.pos + 1 < this.len) {
-						var sc2 = HxOverrides.cca(this.src,this.pos + 1);
-						if(sc2 == 34) {
-							buf_b += String.fromCodePoint(34);
-							this.pos += 2;
-							continue;
-						}
-						if(sc2 == 92) {
-							buf_b += String.fromCodePoint(92);
-							this.pos += 2;
-							continue;
-						}
-						if(sc2 == 110) {
-							buf_b += String.fromCodePoint(10);
-							this.pos += 2;
+						var esc = bh_multianim_ParseUtils.stringEscape(this.src,this.pos + 1,34);
+						if(esc != null) {
+							buf_b += Std.string(esc.text);
+							this.pos += 1 + esc.length;
 							continue;
 						}
 						buf_b += String.fromCodePoint(92);
@@ -20938,20 +21903,10 @@ bh_multianim__$MacroManimParser_MacroLexer.prototype = {
 				while(this.pos < this.len) {
 					var sc1 = HxOverrides.cca(this.src,this.pos);
 					if(sc1 == 92 && this.pos + 1 < this.len) {
-						var sc21 = HxOverrides.cca(this.src,this.pos + 1);
-						if(sc21 == 39) {
-							buf.b += String.fromCodePoint(39);
-							this.pos += 2;
-							continue;
-						}
-						if(sc21 == 92) {
-							buf.b += String.fromCodePoint(92);
-							this.pos += 2;
-							continue;
-						}
-						if(sc21 == 110) {
-							buf.b += String.fromCodePoint(10);
-							this.pos += 2;
+						var esc1 = bh_multianim_ParseUtils.stringEscape(this.src,this.pos + 1,39);
+						if(esc1 != null) {
+							buf.b += Std.string(esc1.text);
+							this.pos += 1 + esc1.length;
 							continue;
 						}
 						buf.b += String.fromCodePoint(92);
@@ -21051,7 +22006,9 @@ bh_multianim__$MacroManimParser_MacroLexer.prototype = {
 							if(_g4._hx_index == 32) {
 								var s = _g4.s;
 								if(!bh_multianim__$MacroManimParser_MacroLexer.isInterpolationKeyword(s)) {
-									codeTokens[i] = new bh_multianim__$MacroManimParser_Token(bh_multianim__$MacroManimParser_MacroTokenType.TReference(s),codeTokens[i].line,codeTokens[i].col);
+									var converted = new bh_multianim__$MacroManimParser_Token(bh_multianim__$MacroManimParser_MacroTokenType.TReference(s),codeTokens[i].line,codeTokens[i].col);
+									converted.bareName = true;
+									codeTokens[i] = converted;
 								}
 							}
 						}
@@ -21122,10 +22079,11 @@ bh_multianim__$MacroManimParser_MacroLexer.prototype = {
 			}
 			if(c >= 97 && c <= 122 || c >= 65 && c <= 90 || c == 95) {
 				var idStart2 = this.pos;
+				var dashes = !this.afterDot;
 				this.pos++;
 				while(this.pos < this.len) {
 					var ic2 = HxOverrides.cca(this.src,this.pos);
-					if(ic2 >= 97 && ic2 <= 122 || ic2 >= 65 && ic2 <= 90 || ic2 >= 48 && ic2 <= 57 || ic2 == 95 || ic2 == 45) {
+					if(ic2 >= 97 && ic2 <= 122 || ic2 >= 65 && ic2 <= 90 || ic2 >= 48 && ic2 <= 57 || ic2 == 95 || dashes && ic2 == 45) {
 						this.pos++;
 					} else {
 						break;
@@ -21404,10 +22362,16 @@ bh_multianim_MacroManimParser.tryStringToColor = function(s) {
 		return color;
 	}
 	if(StringTools.startsWith(s,"0x")) {
+		if(!bh_multianim_MacroManimParser.isHexDigits(s.substring(2))) {
+			return null;
+		}
 		return bh_multianim_ParseUtils.int32OrNull(s);
 	}
 	if(StringTools.startsWith(s,"#")) {
 		var colorStr = s.substring(1);
+		if(!bh_multianim_MacroManimParser.isHexDigits(colorStr)) {
+			return null;
+		}
 		var colorVal = Std.parseInt("0x" + colorStr);
 		if(colorStr.length == 3 && colorVal != null) {
 			var r = colorVal >> 8;
@@ -21429,6 +22393,21 @@ bh_multianim_MacroManimParser.tryStringToColor = function(s) {
 		return -16777216 | colorVal;
 	}
 	return bh_multianim_ParseUtils.int32OrNull(s);
+};
+bh_multianim_MacroManimParser.isHexDigits = function(s) {
+	if(s.length == 0) {
+		return false;
+	}
+	var _g = 0;
+	var _g1 = s.length;
+	while(_g < _g1) {
+		var i = _g++;
+		var c = s.charCodeAt(i);
+		if(!(c >= 48 && c <= 57 || c >= 97 && c <= 102 || c >= 65 && c <= 70)) {
+			return false;
+		}
+	}
+	return true;
 };
 bh_multianim_MacroManimParser.isShaderGround = function(ts) {
 	if(ts._hx_index == 3) {
@@ -21635,10 +22614,10 @@ bh_multianim_MacroManimParser.tryMatchEasingName = function(s) {
 };
 bh_multianim_MacroManimParser.refersTo = function(type,recordName) {
 	switch(type._hx_index) {
-	case 6:
+	case 7:
 		var e = type.elementType;
 		return bh_multianim_MacroManimParser.refersTo(e,recordName);
-	case 7:
+	case 8:
 		var r = type.recordName;
 		return r == recordName;
 	default:
@@ -21688,6 +22667,8 @@ bh_multianim_MacroManimParser.dataTypeWord = function(type) {
 		return "string";
 	case 3:
 		return "bool";
+	case 4:
+		return "color";
 	default:
 		return Std.string(type);
 	}
@@ -22822,6 +23803,19 @@ bh_multianim_MacroManimParser.prototype = {
 			if(s.length != 3 && s.length != 6 && s.length != 8) {
 				this.error("Invalid color '#" + s + "' — expected #RGB (3), #RRGGBB (6), or #RRGGBBAA (8) hex digits");
 			}
+			if(!bh_multianim_MacroManimParser.isHexDigits(s)) {
+				var bad = "";
+				var _g = 0;
+				var _g1 = s.length;
+				while(_g < _g1) {
+					var i = _g++;
+					if(!bh_multianim_MacroManimParser.isHexDigits(s.charAt(i))) {
+						bad = s.charAt(i);
+						break;
+					}
+				}
+				this.error("Invalid color '#" + s + "' — '" + bad + "' is not a hex digit (0-9, A-F)");
+			}
 			return null;
 		default:
 			return null;
@@ -22868,7 +23862,7 @@ bh_multianim_MacroManimParser.prototype = {
 				var _g = this.tokens[this.tpos].type;
 				if(_g._hx_index == 32) {
 					var m = _g.s;
-					isCoordChain = bh_multianim_MacroManimParser.isKeyword(m,"extrapoint") ? true : s == "ctx" && (m == "hex" || m == "grid") ? true : s == "ctx" && m == "font" ? false : this.tpos + 1 < this.tokens.length && this.tokens[this.tpos + 1].type._hx_index == 1;
+					isCoordChain = bh_multianim_MacroManimParser.isKeyword(m,"extrapoint") ? true : s == "ctx" && (m == "hex" || m == "grid") ? !this.chainEndsInAxis(this.tpos) : s == "ctx" ? false : this.tpos + 1 < this.tokens.length && (this.tokens[this.tpos + 1].type._hx_index == 1 && !this.chainEndsInAxis(this.tpos));
 				} else {
 					isCoordChain = false;
 				}
@@ -22907,6 +23901,60 @@ bh_multianim_MacroManimParser.prototype = {
 			coord = bh_multianim_Coordinates.WITH_OFFSET(coord,ox,oy);
 		}
 		return coord;
+	}
+	,chainEndsInAxis: function(from) {
+		var i = from;
+		_hx_loop1: while(i < this.tokens.length) {
+			var _g = this.tokens[i].type;
+			switch(_g._hx_index) {
+			case 1:
+				break _hx_loop1;
+			case 12:
+				++i;
+				break;
+			case 32:
+				var _g1 = _g.s;
+				++i;
+				break;
+			default:
+				return false;
+			}
+		}
+		var depth = 0;
+		_hx_loop2: while(i < this.tokens.length) {
+			switch(this.tokens[i].type._hx_index) {
+			case 0:
+				return false;
+			case 1:
+				++depth;
+				break;
+			case 2:
+				--depth;
+				if(depth == 0) {
+					break _hx_loop2;
+				}
+				break;
+			default:
+			}
+			++i;
+		}
+		if(i + 2 >= this.tokens.length) {
+			return false;
+		}
+		if(!Type.enumEq(this.tokens[i + 1].type,bh_multianim__$MacroManimParser_MacroTokenType.TDot)) {
+			return false;
+		}
+		var _g = this.tokens[i + 2].type;
+		if(_g._hx_index == 32) {
+			var axis = _g.s;
+			if(axis != "x") {
+				return axis == "y";
+			} else {
+				return true;
+			}
+		} else {
+			return false;
+		}
 	}
 	,parseCoordinateMethodChain: function(ref) {
 		var effectiveRef = ref;
@@ -23246,9 +24294,16 @@ bh_multianim_MacroManimParser.prototype = {
 			this.advance();
 			return s;
 		case 34:
-			var s = _g.s;
-			this.advance();
-			return s;
+			var _g1 = _g.s;
+			var s = _g1;
+			if(this.tokens[this.tpos].bareName) {
+				this.advance();
+				return s;
+			} else {
+				var s = _g1;
+				return this.error("$" + s + " is a reference, but a name is wanted here: write the name itself (" + s + " or \"" + s + "\"); a parameter cannot choose it");
+			}
+			break;
 		case 35:
 			var s = _g.s;
 			this.advance();
@@ -23459,7 +24514,7 @@ bh_multianim_MacroManimParser.prototype = {
 						var w = this.parseIntegerOrReference();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 						var h = this.parseIntegerOrReference();
-						var color = bh_multianim_ReferenceableValue.RVInteger(16711680);
+						var color = bh_multianim_ReferenceableValue.RVInteger(-65536);
 						if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TComma)) {
 							color = this.parseColorOrReference();
 						}
@@ -23860,6 +24915,12 @@ bh_multianim_MacroManimParser.prototype = {
 		case 4:
 			var from = type.from;
 			var to = type.to;
+			var n = this.int32(value);
+			if(n < from || n > to) {
+				this.error("default " + n + " of \"" + name + "\" is outside its range " + from + ".." + to);
+			}
+			return bh_multianim_ResolvedIndexParameters.Value(n);
+		case 5:
 			return bh_multianim_ResolvedIndexParameters.Value(this.int32(value));
 		case 6:
 			var f = parseFloat(value);
@@ -23878,8 +24939,12 @@ bh_multianim_MacroManimParser.prototype = {
 				return bh_multianim_ResolvedIndexParameters.Value(0);
 			}
 			break;
-		case 5:case 8:
-			return bh_multianim_ResolvedIndexParameters.Value(this.int32(value));
+		case 8:
+			var n = this.int32(value);
+			if(n < 0) {
+				this.error("default " + n + " of \"" + name + "\" is below 0, and a uint is not");
+			}
+			return bh_multianim_ResolvedIndexParameters.Value(n);
 		case 9:
 			return bh_multianim_ResolvedIndexParameters.StringValue(value);
 		case 10:
@@ -25348,25 +26413,7 @@ bh_multianim_MacroManimParser.prototype = {
 			nameStr = n;
 			break;
 		}
-		var tmp;
-		switch(type._hx_index) {
-		case 32:
-			var _g = type.tilesetDef;
-			tmp = $hxEnums[type.__enum__].__constructs__[type._hx_index]._hx_name;
-			break;
-		case 33:
-			var _g = type.tilemapDef;
-			tmp = $hxEnums[type.__enum__].__constructs__[type._hx_index]._hx_name;
-			break;
-		case 42:
-			var _g = type.paramName;
-			var _g = type.arms;
-			tmp = $hxEnums[type.__enum__].__constructs__[type._hx_index]._hx_name;
-			break;
-		default:
-			tmp = Std.string(type);
-		}
-		return { pos : bh_multianim_Coordinates.ZERO, scale : scale, rotation : rotation, alpha : alpha, tint : tint, layer : layerIndex, gridCoordinateSystem : null, hexCoordinateSystem : null, namedCoordinateSystems : null, blendMode : null, filter : null, parent : parent, updatableName : updatableName, type : type, children : [], conditionals : conditional, uniqueNodeName : this.generateUniqueName(this.uniqueCounter,nameStr,tmp), settings : null, transitions : null, flowProperties : null, cachedRelevantParamRefs : null};
+		return { pos : bh_multianim_Coordinates.ZERO, scale : scale, rotation : rotation, alpha : alpha, tint : tint, layer : layerIndex, gridCoordinateSystem : null, hexCoordinateSystem : null, namedCoordinateSystems : null, blendMode : null, filter : null, parent : parent, updatableName : updatableName, type : type, children : [], conditionals : conditional, uniqueNodeName : this.generateUniqueName(this.uniqueCounter,nameStr,$hxEnums[type.__enum__].__constructs__[type._hx_index]._hx_name), settings : null, transitions : null, flowProperties : null, cachedRelevantParamRefs : null};
 	}
 	,parseNode: function(updatableName,parent,currentDefs) {
 		if(parent == null) {
@@ -25540,7 +26587,7 @@ bh_multianim_MacroManimParser.prototype = {
 															return null;
 														} else {
 															var s10 = _g1;
-															if(bh_multianim_MacroManimParser.isKeyword(s10,"flow")) {
+															if(bh_multianim_MacroManimParser.isKeyword(s10,"flow") && this.tpos + 1 < this.tokens.length && this.tokens[this.tpos + 1].type._hx_index == 12) {
 																this.advance();
 																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TDot);
 																var flowProp = this.expectIdentifierOrString();
@@ -26500,6 +27547,7 @@ bh_multianim_MacroManimParser.prototype = {
 																	var s = _g1;
 																	if(bh_multianim_MacroManimParser.isKeyword(s,"layouts")) {
 																		this.advance();
+																		this.refuseBlockName("layouts",updatableName);
 																		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
 																		var layoutsDef = this.parseLayouts();
 																		var n = bh_multianim_NodeType.RELATIVE_LAYOUTS(layoutsDef);
@@ -27009,6 +28057,7 @@ bh_multianim_MacroManimParser.prototype = {
 																																	var s = _g1;
 																																	if(bh_multianim_MacroManimParser.isKeyword(s,"paths")) {
 																																		this.advance();
+																																		this.refuseBlockName("paths",updatableName);
 																																		if(this.currentName == null) {
 																																			this.currentName = "paths";
 																																		}
@@ -27060,6 +28109,7 @@ bh_multianim_MacroManimParser.prototype = {
 																																			var s = _g1;
 																																			if(bh_multianim_MacroManimParser.isKeyword(s,"curves")) {
 																																				this.advance();
+																																				this.refuseBlockName("curves",updatableName);
 																																				if(this.currentName == null) {
 																																					this.currentName = "curves";
 																																				}
@@ -27496,6 +28546,9 @@ bh_multianim_MacroManimParser.prototype = {
 			this.advance();
 			node.pos = this.parseXY();
 			this.eatSemicolon();
+			if(this.tokens[this.tpos].type._hx_index == 5) {
+				this.error("an element with a { } block takes its position inside the block as pos: x, y, not before it: text(...) { filter: outline(...)  pos: 15, 94 }");
+			}
 			break;
 		case 14:
 			this.advance();
@@ -28601,7 +29654,7 @@ bh_multianim_MacroManimParser.prototype = {
 					}
 					hidden = this.parseHiddenLayers(what,nameLine);
 				} else {
-					var value = this.parseAnything();
+					var value = this.isPaletteCallNext() ? this.parseColorOrReference() : this.parseAnything();
 					params.h[name] = value;
 				}
 				this.eatComma();
@@ -28609,6 +29662,23 @@ bh_multianim_MacroManimParser.prototype = {
 			default:
 				return { params : params, hidden : hidden};
 			}
+		}
+	}
+	,isPaletteCallNext: function() {
+		var _g = this.tokens[this.tpos].type;
+		if(_g._hx_index == 32) {
+			var s = _g.s;
+			if(bh_multianim_MacroManimParser.isKeyword(s,"palette") && this.tpos + 1 < this.tokens.length) {
+				if(this.tokens[this.tpos + 1].type._hx_index == 1) {
+					return true;
+				} else {
+					return false;
+				}
+			} else {
+				return false;
+			}
+		} else {
+			return false;
 		}
 	}
 	,parseHiddenLayers: function(what,line) {
@@ -29103,84 +30173,99 @@ bh_multianim_MacroManimParser.prototype = {
 													}
 												} else {
 													var s9 = _g1;
-													if(bh_multianim_MacroManimParser.isKeyword(s9,"blendmode")) {
+													if(bh_multianim_MacroManimParser.isKeyword(s9,"smooth")) {
 														if(this.isPropertyColon()) {
 															this.advance();
 															this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 															if(node == null) {
-																this.error("blendMode not supported on root");
+																this.error("smooth not supported on root");
 															}
-															var bm = this.tryParseBlendMode();
-															if(bm == null) {
-																this.error("unknown blend mode");
-															}
-															node.blendMode = bm;
+															node.smooth = this.parseBool();
 															this.eatSemicolon();
 														} else {
 															this.parseChildNode(node,defs);
 														}
 													} else {
 														var s10 = _g1;
-														if(bh_multianim_MacroManimParser.isKeyword(s10,"import")) {
-															if(node != null) {
-																this.error("import goes at the top level of a file, not in a body");
-															}
-															this.advance();
-															var file = this.expectIdentifierOrString();
-															this.expectKeyword("as");
-															var aliasAt = this.tokens[this.tpos];
-															var importName = this.expectIdentifierOrString();
-															this.eatSemicolon();
-															if(Object.prototype.hasOwnProperty.call(this.importPaths.h,importName)) {
-																this.errorAtLine(aliasAt.line,aliasAt.col,"import alias \"" + importName + "\" is already taken by import \"" + this.importPaths.h[importName] + "\": give each import its own alias");
-															}
-															this.importPaths.h[importName] = file;
-															if(this.resourceLoader != null) {
-																var loadedFile = this.resourceLoader.loadMultiAnim(file);
-																if(loadedFile == null) {
-																	this.error("could not load multiAnim file " + file);
+														if(bh_multianim_MacroManimParser.isKeyword(s10,"blendmode")) {
+															if(this.isPropertyColon()) {
+																this.advance();
+																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+																if(node == null) {
+																	this.error("blendMode not supported on root");
 																}
-																this.imports.h[importName] = loadedFile;
+																var bm = this.tryParseBlendMode();
+																if(bm == null) {
+																	this.error("unknown blend mode");
+																}
+																node.blendMode = bm;
+																this.eatSemicolon();
+															} else {
+																this.parseChildNode(node,defs);
 															}
 														} else {
-															var firstIndex = this.tpos;
-															var newNode = this.parseNode(bh_multianim_UpdatableNameType.UNTObject(null),node,defs);
-															if(node == null) {
-																this.currentName = null;
-															}
-															if(newNode != null) {
+															var s11 = _g1;
+															if(bh_multianim_MacroManimParser.isKeyword(s11,"import")) {
+																if(node != null) {
+																	this.error("import goes at the top level of a file, not in a body");
+																}
+																this.advance();
+																var file = this.expectIdentifierOrString();
+																this.expectKeyword("as");
+																var aliasAt = this.tokens[this.tpos];
+																var importName = this.expectIdentifierOrString();
+																this.eatSemicolon();
+																if(Object.prototype.hasOwnProperty.call(this.importPaths.h,importName)) {
+																	this.errorAtLine(aliasAt.line,aliasAt.col,"import alias \"" + importName + "\" is already taken by import \"" + this.importPaths.h[importName] + "\": give each import its own alias");
+																}
+																this.importPaths.h[importName] = file;
+																if(this.resourceLoader != null) {
+																	var loadedFile = this.resourceLoader.loadMultiAnim(file);
+																	if(loadedFile == null) {
+																		this.error("could not load multiAnim file " + file);
+																	}
+																	this.imports.h[importName] = loadedFile;
+																}
+															} else {
+																var firstIndex = this.tpos;
+																var newNode = this.parseNode(bh_multianim_UpdatableNameType.UNTObject(null),node,defs);
 																if(node == null) {
-																	var n2;
-																	var _g4 = newNode.updatableName;
-																	switch(_g4._hx_index) {
-																	case 0:
-																		var n3 = _g4.name;
-																		n2 = n3;
-																		break;
-																	case 1:
-																		var n4 = _g4.name;
-																		n2 = n4;
-																		break;
-																	case 2:
-																		var _g5 = _g4.index;
-																		var n5 = _g4.name;
-																		n2 = n5;
-																		break;
-																	case 3:
-																		var _g6 = _g4.indexX;
-																		var _g7 = _g4.indexY;
-																		var n6 = _g4.name;
-																		n2 = n6;
-																		break;
+																	this.currentName = null;
+																}
+																if(newNode != null) {
+																	if(node == null) {
+																		var n2;
+																		var _g4 = newNode.updatableName;
+																		switch(_g4._hx_index) {
+																		case 0:
+																			var n3 = _g4.name;
+																			n2 = n3;
+																			break;
+																		case 1:
+																			var n4 = _g4.name;
+																			n2 = n4;
+																			break;
+																		case 2:
+																			var _g5 = _g4.index;
+																			var n5 = _g4.name;
+																			n2 = n5;
+																			break;
+																		case 3:
+																			var _g6 = _g4.indexX;
+																			var _g7 = _g4.indexY;
+																			var n6 = _g4.name;
+																			n2 = n6;
+																			break;
+																		}
+																		if(n2 == null) {
+																			var at = this.tokens[firstIndex];
+																			this.errorAtLine(at.line,at.col,"a root element needs a #name (#name " + this.elementWord(firstIndex) + "…), or goes inside a programmable");
+																		}
+																		this.addNode(n2,newNode);
+																		this.markRootBlock(newNode,n2,firstIndex,false);
+																	} else {
+																		node.children.push(newNode);
 																	}
-																	if(n2 == null) {
-																		var at = this.tokens[firstIndex];
-																		this.errorAtLine(at.line,at.col,"a root element needs a #name (#name " + this.elementWord(firstIndex) + "…), or goes inside a programmable");
-																	}
-																	this.addNode(n2,newNode);
-																	this.markRootBlock(newNode,n2,firstIndex,false);
-																} else {
-																	node.children.push(newNode);
 																}
 															}
 														}
@@ -29204,8 +30289,8 @@ bh_multianim_MacroManimParser.prototype = {
 				if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TOpen)) {
 					var _g8 = this.tokens[this.tpos].type;
 					if(_g8._hx_index == 32) {
-						var s11 = _g8.s;
-						if(bh_multianim_MacroManimParser.isKeyword(s11,"updatable")) {
+						var s12 = _g8.s;
+						if(bh_multianim_MacroManimParser.isKeyword(s12,"updatable")) {
 							this.advance();
 							nameType = bh_multianim_UpdatableNameType.UNTUpdatable(name);
 						}
@@ -29266,8 +30351,8 @@ bh_multianim_MacroManimParser.prototype = {
 				var exported = false;
 				var _g19 = this.tokens[this.tpos].type;
 				if(_g19._hx_index == 32) {
-					var s12 = _g19.s;
-					if(bh_multianim_MacroManimParser.isKeyword(s12,"export")) {
+					var s13 = _g19.s;
+					if(bh_multianim_MacroManimParser.isKeyword(s13,"export")) {
 						if(node != null) {
 							this.error("#" + name + ": only a root block can be exported — export goes between a root block's #name and its kind: #name export programmable(...)");
 						}
@@ -29542,6 +30627,46 @@ bh_multianim_MacroManimParser.prototype = {
 		this.tpos = saved;
 		return isColon;
 	}
+	,refuseBlockName: function(kind,updatableName) {
+		var name;
+		switch(updatableName._hx_index) {
+		case 0:
+			var n = updatableName.name;
+			name = n;
+			break;
+		case 1:
+			var n = updatableName.name;
+			name = n;
+			break;
+		case 2:
+			var _g = updatableName.index;
+			var n = updatableName.name;
+			name = n;
+			break;
+		case 3:
+			var _g = updatableName.indexX;
+			var _g = updatableName.indexY;
+			var n = updatableName.name;
+			name = n;
+			break;
+		}
+		if(name != null) {
+			this.error("#" + name + " " + kind + ": a " + kind + " block takes no name — write " + kind + " { … } (one per file; its entries carry the names)");
+		}
+	}
+	,checkFormatVersion: function(v) {
+		var reads = bh_multianim_MacroManimParser.FORMAT_MAJOR + "." + bh_multianim_MacroManimParser.FORMAT_MINOR;
+		var parts = v.split(".");
+		var major = parts.length == 2 ? Std.parseInt(parts[0]) : null;
+		var minor = parts.length == 2 && new EReg("^[0-9]+$","").match(parts[1]) ? Std.parseInt(parts[1]) : null;
+		if(major == null || minor == null) {
+			this.error("version " + v + " is not a format version: write version: " + reads);
+		} else if(major != bh_multianim_MacroManimParser.FORMAT_MAJOR) {
+			this.error("version " + v + " is not a format this library reads (it reads " + bh_multianim_MacroManimParser.FORMAT_MAJOR + (".0 to " + reads + ")"));
+		} else if(minor > bh_multianim_MacroManimParser.FORMAT_MINOR) {
+			this.error("the file needs format " + v + ", this library reads up to " + reads + ": update the library");
+		}
+	}
 	,addNode: function(name,node) {
 		if(Object.prototype.hasOwnProperty.call(this.nodes.h,name)) {
 			this.error("duplicate node #" + name);
@@ -29560,16 +30685,12 @@ bh_multianim_MacroManimParser.prototype = {
 				case 29:
 					var v = _g.s;
 					this.advance();
-					if(v != "1") {
-						this.error("version 1.0 expected, got " + v);
-					}
+					this.checkFormatVersion(v + ".0");
 					break;
 				case 30:
 					var v = _g.s;
 					this.advance();
-					if(v != "1.0") {
-						this.error("version 1.0 expected, got " + v);
-					}
+					this.checkFormatVersion(v);
 					break;
 				default:
 					this.error("expected version number");
@@ -29784,6 +30905,37 @@ bh_multianim_MacroManimParser.prototype = {
 		}
 		return bh_multianim_Coordinates.ZERO;
 	}
+	,matchShapeArgsOpen: function() {
+		if(this.tokens[this.tpos].type._hx_index != 1) {
+			return false;
+		}
+		var depth = 0;
+		var i = this.tpos;
+		while(i < this.tokens.length) {
+			switch(this.tokens[i].type._hx_index) {
+			case 0:
+				return false;
+			case 1:
+				++depth;
+				break;
+			case 2:
+				--depth;
+				if(depth == 0) {
+					return false;
+				}
+				break;
+			case 7:
+				if(depth == 1) {
+					this.advance();
+					return true;
+				}
+				break;
+			default:
+			}
+			++i;
+		}
+		return false;
+	}
 	,parsePixelShapes: function() {
 		var shapes = [];
 		while(!this.match(bh_multianim__$MacroManimParser_MacroTokenType.TClosed)) {
@@ -29798,16 +30950,21 @@ bh_multianim_MacroManimParser.prototype = {
 				var s = _g1;
 				if(bh_multianim_MacroManimParser.isKeyword(s,"line")) {
 					this.advance();
+					var paren = this.matchShapeArgsOpen();
 					var start = this.parseXY();
 					this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 					var end = this.parseXY();
 					this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 					var color = this.parseColorOrReference();
+					if(paren) {
+						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+					}
 					shapes.push(bh_multianim_PixelShapes.LINE({ start : start, end : end, color : color}));
 				} else {
 					var s1 = _g1;
 					if(bh_multianim_MacroManimParser.isKeyword(s1,"rect")) {
 						this.advance();
+						var paren1 = this.matchShapeArgsOpen();
 						var start1 = this.parseXY();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 						var width = this.parseIntegerOrReference();
@@ -29815,11 +30972,15 @@ bh_multianim_MacroManimParser.prototype = {
 						var height = this.parseIntegerOrReference();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 						var color1 = this.parseColorOrReference();
+						if(paren1) {
+							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+						}
 						shapes.push(bh_multianim_PixelShapes.RECT({ start : start1, width : width, height : height, color : color1}));
 					} else {
 						var s2 = _g1;
 						if(bh_multianim_MacroManimParser.isKeyword(s2,"filledrect")) {
 							this.advance();
+							var paren2 = this.matchShapeArgsOpen();
 							var start2 = this.parseXY();
 							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 							var width1 = this.parseIntegerOrReference();
@@ -29827,14 +30988,21 @@ bh_multianim_MacroManimParser.prototype = {
 							var height1 = this.parseIntegerOrReference();
 							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 							var color2 = this.parseColorOrReference();
+							if(paren2) {
+								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+							}
 							shapes.push(bh_multianim_PixelShapes.FILLED_RECT({ start : start2, width : width1, height : height1, color : color2}));
 						} else {
 							var s3 = _g1;
 							if(bh_multianim_MacroManimParser.isKeyword(s3,"pixel")) {
 								this.advance();
+								var paren3 = this.matchShapeArgsOpen();
 								var pos = this.parseXY();
 								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 								var color3 = this.parseColorOrReference();
+								if(paren3) {
+									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+								}
 								shapes.push(bh_multianim_PixelShapes.PIXEL({ pos : pos, color : color3}));
 							} else {
 								this.error("unexpected pixel shape: " + Std.string(this.tokens[this.tpos].type));
@@ -30893,6 +32061,9 @@ bh_multianim_MacroManimParser.prototype = {
 		var margin = null;
 		var spacing = null;
 		var allowPartialMapping = false;
+		var rpgKind = null;
+		var blockX = null;
+		var blockY = 0;
 		var setSource = function(s) {
 			if(source != null) {
 				_gthis.error("autotile has more than one source (use exactly one of sheet:, file:, tiles:, demo:)");
@@ -31051,23 +32222,61 @@ bh_multianim_MacroManimParser.prototype = {
 															allowPartialMapping = this.parseBool();
 														} else {
 															var s12 = _g1;
-															if(bh_multianim_MacroManimParser.isKeyword(s12,"region")) {
+															if(bh_multianim_MacroManimParser.isKeyword(s12,"rpgmaker")) {
 																this.advance();
 																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
-																region = [];
-																while(!this.match(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed)) {
-																	this.eatComma();
-																	if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed)) {
-																		break;
-																	}
-																	region.push(this.parseIntegerOrReference());
+																if(rpgKind != null) {
+																	this.error("autotile rpgmaker: already set");
 																}
-																if(region.length != 4) {
-																	this.error("autotile region: expects [x, y, width, height], got " + region.length + " values");
+																var kind = this.expectIdentifierOrString().toLowerCase();
+																switch(kind) {
+																case "floor":
+																	rpgKind = bh_multianim_RpgMakerAutotile.RMFloor;
+																	break;
+																case "wall":
+																	rpgKind = bh_multianim_RpgMakerAutotile.RMWall;
+																	break;
+																case "waterfall":
+																	rpgKind = bh_multianim_RpgMakerAutotile.RMWaterfall;
+																	break;
+																default:
+																	rpgKind = this.error("autotile rpgmaker: floor, wall or waterfall, got \"" + kind + "\"");
 																}
 															} else {
-																this.error("unexpected autotile property: " + Std.string(this.tokens[this.tpos].type));
+																var s13 = _g1;
+																if(bh_multianim_MacroManimParser.isKeyword(s13,"block")) {
+																	this.advance();
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+																	if(blockX != null) {
+																		this.error("autotile block: already set");
+																	}
+																	blockX = this.parseInteger();
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
+																	blockY = this.parseInteger();
+																	if(blockX < 0 || blockY < 0) {
+																		this.error("autotile block: is a place on the sheet, in tiles, 0 or more");
+																	}
+																} else {
+																	var s14 = _g1;
+																	if(bh_multianim_MacroManimParser.isKeyword(s14,"region")) {
+																		this.advance();
+																		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+																		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
+																		region = [];
+																		while(!this.match(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed)) {
+																			this.eatComma();
+																			if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed)) {
+																				break;
+																			}
+																			region.push(this.parseIntegerOrReference());
+																		}
+																		if(region.length != 4) {
+																			this.error("autotile region: expects [x, y, width, height], got " + region.length + " values");
+																		}
+																	} else {
+																		this.error("unexpected autotile property: " + Std.string(this.tokens[this.tpos].type));
+																	}
+																}
 															}
 														}
 													}
@@ -31114,6 +32323,39 @@ bh_multianim_MacroManimParser.prototype = {
 		}
 		if(allowPartialMapping && fmt != bh_multianim_AutotileFormat.Blob47 && fmt != bh_multianim_AutotileFormat.Hex64) {
 			this.error("autotile allowPartialMapping: only applies to format: blob47 and hex64");
+		}
+		if(blockX != null && rpgKind == null) {
+			this.error("autotile block: places an RPG Maker block (rpgmaker: floor, wall or waterfall)");
+		}
+		if(rpgKind != null) {
+			switch(src._hx_index) {
+			case 1:
+				var _g = src.sheet;
+				var _g = src.name;
+				break;
+			case 2:
+				var _g = src.filename;
+				break;
+			default:
+				this.error("autotile rpgmaker: reads a sheet: a file: or a sheet: with name:");
+			}
+			if(fmt != bh_multianim_AutotileFormat.Blob47) {
+				this.error("autotile rpgmaker: is assembled into the 47 blob tiles: format: blob47");
+			}
+			if(mapping != null) {
+				this.error("autotile rpgmaker: makes every shape from the block: no mapping:");
+			}
+			if(region != null || margin != null || spacing != null) {
+				this.error("autotile rpgmaker: takes block: for where the block is, not region:, margin: or spacing:");
+			}
+			if(tileSize != null) {
+				if(tileSize._hx_index == 2) {
+					var n = tileSize.i;
+					if(n % 2 != 0) {
+						this.error("autotile rpgmaker: tileSize must be even (a quarter piece is half a tile), got " + n);
+					}
+				}
+			}
 		}
 		if(mapping != null) {
 			if(src._hx_index == 4) {
@@ -31176,7 +32418,14 @@ bh_multianim_MacroManimParser.prototype = {
 				}
 			}
 		}
-		return { format : fmt, source : src, tileSize : tileSize, mapping : mapping, alternates : alternates, transforms : transforms, region : region, margin : margin, spacing : spacing, allowPartialMapping : allowPartialMapping};
+		var tmp;
+		if(rpgKind == null) {
+			tmp = null;
+		} else {
+			var tmp1 = blockX;
+			tmp = { kind : rpgKind, blockX : tmp1 != null ? tmp1 : 0, blockY : blockY};
+		}
+		return { format : fmt, source : src, tileSize : tileSize, mapping : mapping, alternates : alternates, transforms : transforms, region : region, margin : margin, spacing : spacing, allowPartialMapping : allowPartialMapping, rpgmaker : tmp};
 	}
 	,parseAutotileMapping: function() {
 		var map = new haxe_ds_IntMap();
@@ -31512,6 +32761,15 @@ bh_multianim_MacroManimParser.prototype = {
 					}
 					sound.layers.push(layer);
 					break;
+				case "pan":
+					_gthis.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+					var r2 = _gthis.parseUnitRange("" + where + ": pan",[""],"");
+					if(r2.min < -1 || r2.max > 1) {
+						_gthis.error("" + where + ": pan is -1 (left) to 1 (right), got " + r2.min + (r2.min == r2.max ? "" : ".." + r2.max));
+					}
+					sound.pan = { min : r2.min, max : r2.max};
+					_gthis.match(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
+					break;
 				case "priority":
 					_gthis.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 					var p = _gthis.expectIdentifierOrString().toLowerCase();
@@ -31562,7 +32820,7 @@ bh_multianim_MacroManimParser.prototype = {
 					break;
 				default:
 					if(!parseLayerKey(key,own,where,false)) {
-						_gthis.error("" + where + ": unknown key \"" + key + "\" (file, files, pick, volume, pitch, loop, bus, voices, steal, cooldown, priority, fade, layer)");
+						_gthis.error("" + where + ": unknown key \"" + key + "\" (file, files, pick, volume, pitch, loop, bus, voices, steal, cooldown, priority, fade, pan, layer)");
 					}
 					ownKeys = true;
 				}
@@ -32395,6 +33653,22 @@ bh_multianim_MacroManimParser.prototype = {
 		if(lift != null && gridKind == "orthogonal") {
 			this.error("lift: is for the isometric and hex grids: on the orthogonal grid nothing is lifted");
 		}
+		var firstSorted = null;
+		var _g = 0;
+		while(_g < terrains.length) {
+			var t = terrains[_g];
+			++_g;
+			if(t.sorted == true) {
+				if(gridKind != "orthogonal") {
+					this.error("terrain " + t.name + ": draw: sorted is for the square grid; off the square grid the ground is drawn back to front already, and a raised cell stands among the actors (levels and lift:)");
+				}
+				if(firstSorted == null) {
+					firstSorted = t;
+				}
+			} else if(firstSorted != null) {
+				this.error("terrain " + t.name + " is drawn on the ground, under the actors, so under terrain " + firstSorted.name + ", which is sorted among them: write it before " + firstSorted.name + " (a tileset's terrains are drawn bottom first)");
+			}
+		}
 		var towards;
 		switch(gridKind) {
 		case "hex":
@@ -32604,6 +33878,7 @@ bh_multianim_MacroManimParser.prototype = {
 		var autotiles = [];
 		var cells = null;
 		var duration = null;
+		var sorted = false;
 		var metadata = new haxe_ds_StringMap();
 		while(!this.match(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyClosed)) {
 			var _g = this.tokens[this.tpos].type;
@@ -32616,27 +33891,38 @@ bh_multianim_MacroManimParser.prototype = {
 					this.parseNameList(autotiles);
 				} else {
 					var s1 = _g1;
-					if(bh_multianim_MacroManimParser.isKeyword(s1,"cells")) {
+					if(bh_multianim_MacroManimParser.isKeyword(s1,"draw")) {
 						this.advance();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-						cells = this.expectIdentifierOrString();
+						var where = this.expectIdentifierOrString();
+						if(where != "ground" && where != "sorted") {
+							this.error("terrain " + name + ": draw: is ground (under the actors, the default) or sorted (among them, each row sorted by its bottom), got " + where);
+						}
+						sorted = where == "sorted";
 					} else {
 						var s2 = _g1;
-						if(bh_multianim_MacroManimParser.isKeyword(s2,"duration")) {
+						if(bh_multianim_MacroManimParser.isKeyword(s2,"cells")) {
 							this.advance();
 							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-							var ms = this.parseInteger();
-							if(ms <= 0) {
-								this.error("duration must be greater than 0 (milliseconds a frame)");
-							}
-							duration = ms;
+							cells = this.expectIdentifierOrString();
 						} else {
 							var s3 = _g1;
-							if(bh_multianim_MacroManimParser.isKeyword(s3,"metadata")) {
+							if(bh_multianim_MacroManimParser.isKeyword(s3,"duration")) {
 								this.advance();
-								metadata = this.parseTileMetadata();
+								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+								var ms = this.parseInteger();
+								if(ms <= 0) {
+									this.error("duration must be greater than 0 (milliseconds a frame)");
+								}
+								duration = ms;
 							} else {
-								this.error("unexpected terrain property: " + Std.string(this.tokens[this.tpos].type));
+								var s4 = _g1;
+								if(bh_multianim_MacroManimParser.isKeyword(s4,"metadata")) {
+									this.advance();
+									metadata = this.parseTileMetadata();
+								} else {
+									this.error("unexpected terrain property: " + Std.string(this.tokens[this.tpos].type));
+								}
 							}
 						}
 					}
@@ -32654,7 +33940,7 @@ bh_multianim_MacroManimParser.prototype = {
 		if(autotiles.length > 1 && duration == null) {
 			this.error("terrain " + name + ": an animated terrain needs duration: (milliseconds a frame)");
 		}
-		return { name : name, autotiles : autotiles, cells : cells, duration : duration, metadata : metadata};
+		return { name : name, autotiles : autotiles, cells : cells, duration : duration, sorted : sorted, metadata : metadata};
 	}
 	,parseTilesetRise: function(riseLevels,terrain,rise) {
 		var sides = [];
@@ -32747,6 +34033,9 @@ bh_multianim_MacroManimParser.prototype = {
 		var height = null;
 		var anchorX = null;
 		var anchorY = null;
+		var offsetX = null;
+		var offsetY = null;
+		var fps = null;
 		var metadata = new haxe_ds_StringMap();
 		while(!this.match(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyClosed)) {
 			var _g = this.tokens[this.tpos].type;
@@ -32759,36 +34048,62 @@ bh_multianim_MacroManimParser.prototype = {
 					draw = this.parseTilemapDraw("cell " + name);
 				} else {
 					var s1 = _g1;
-					if(bh_multianim_MacroManimParser.isKeyword(s1,"size")) {
+					if(bh_multianim_MacroManimParser.isKeyword(s1,"offset")) {
 						this.advance();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-						if(width != null) {
-							this.error("cell " + name + ": size already set");
+						if(offsetX != null) {
+							this.error("cell " + name + ": offset already set");
 						}
-						width = this.parseInteger();
+						offsetX = this.parseInteger();
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
-						height = this.parseInteger();
-						if(width <= 0 || height <= 0) {
-							this.error("cell " + name + ": size is a width and a height in cells, each 1 or more");
-						}
+						offsetY = this.parseInteger();
 					} else {
 						var s2 = _g1;
-						if(bh_multianim_MacroManimParser.isKeyword(s2,"anchor")) {
+						if(bh_multianim_MacroManimParser.isKeyword(s2,"fps")) {
 							this.advance();
 							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-							if(anchorX != null) {
-								this.error("cell " + name + ": anchor already set");
+							if(fps != null) {
+								this.error("cell " + name + ": fps already set");
 							}
-							anchorX = this.parseInteger();
-							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
-							anchorY = this.parseInteger();
+							var rate = this.parseFloat_();
+							if(rate <= 0) {
+								this.error("cell " + name + ": fps is more than 0 (frames a second), got " + rate);
+							}
+							fps = rate;
 						} else {
 							var s3 = _g1;
-							if(bh_multianim_MacroManimParser.isKeyword(s3,"metadata")) {
+							if(bh_multianim_MacroManimParser.isKeyword(s3,"size")) {
 								this.advance();
-								metadata = this.parseTileMetadata();
+								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+								if(width != null) {
+									this.error("cell " + name + ": size already set");
+								}
+								width = this.parseInteger();
+								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
+								height = this.parseInteger();
+								if(width <= 0 || height <= 0) {
+									this.error("cell " + name + ": size is a width and a height in cells, each 1 or more");
+								}
 							} else {
-								this.error("unexpected cell property: " + Std.string(this.tokens[this.tpos].type));
+								var s4 = _g1;
+								if(bh_multianim_MacroManimParser.isKeyword(s4,"anchor")) {
+									this.advance();
+									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+									if(anchorX != null) {
+										this.error("cell " + name + ": anchor already set");
+									}
+									anchorX = this.parseInteger();
+									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
+									anchorY = this.parseInteger();
+								} else {
+									var s5 = _g1;
+									if(bh_multianim_MacroManimParser.isKeyword(s5,"metadata")) {
+										this.advance();
+										metadata = this.parseTileMetadata();
+									} else {
+										this.error("unexpected cell property: " + Std.string(this.tokens[this.tpos].type));
+									}
+								}
 							}
 						}
 					}
@@ -32799,6 +34114,9 @@ bh_multianim_MacroManimParser.prototype = {
 		}
 		if(anchorX != null && width == null) {
 			this.error("cell " + name + ": anchor: is for a cell with a size: (an object of several cells)");
+		}
+		if(fps != null && draw == "side") {
+			this.error("cell " + name + ": fps: plays its frames, but a cell drawn in place of a side uses them otherwise: on a lifted map its frames are its pieces a level");
 		}
 		if(width != null) {
 			var w = width;
@@ -32818,12 +34136,15 @@ bh_multianim_MacroManimParser.prototype = {
 				draw = "actors";
 			}
 		}
-		return { name : name, draw : draw, width : width, height : height, anchorX : anchorX, anchorY : anchorY, metadata : metadata};
+		return { name : name, draw : draw, width : width, height : height, anchorX : anchorX, anchorY : anchorY, offsetX : offsetX, offsetY : offsetY, fps : fps, metadata : metadata};
 	}
 	,parseTilemapDraw: function(what) {
 		var where = this.expectIdentifierOrString();
+		if(where == "sorted") {
+			return "actors";
+		}
 		if(where != "under" && where != "over" && where != "top" && where != "actors" && where != "side") {
-			this.error("" + what + ": draw: is under (the actors), over (them), top (above everything), side (in place of a rise's side it covers) or actors (among them, sorted by its feet), got " + where);
+			this.error("" + what + ": draw: is under (the actors), over (them), top (above everything), side (in place of a rise's side it covers) or sorted (among them, sorted by its feet; also written actors), got " + where);
 		}
 		return where;
 	}
@@ -33362,7 +34683,32 @@ bh_multianim_MacroManimParser.prototype = {
 									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 									entry.index = this.parseInteger();
 								} else {
-									break;
+									var s4 = _g1;
+									if(bh_multianim_MacroManimParser.isKeyword(s4,"origin")) {
+										this.advance();
+										this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+										var _g2 = this.tokens[this.tpos].type;
+										if(_g2._hx_index == 32) {
+											var _g3 = _g2.s;
+											var v = _g3;
+											if(bh_multianim_MacroManimParser.isKeyword(v,"frame")) {
+												this.advance();
+												entry.framed = true;
+											} else {
+												var v1 = _g3;
+												if(bh_multianim_MacroManimParser.isKeyword(v1,"trimmed")) {
+													this.advance();
+													entry.framed = false;
+												} else {
+													this.error("atlas2 entry " + name + ": origin is frame or trimmed, got " + Std.string(this.tokens[this.tpos].type));
+												}
+											}
+										} else {
+											this.error("atlas2 entry " + name + ": origin is frame or trimmed, got " + Std.string(this.tokens[this.tpos].type));
+										}
+									} else {
+										break;
+									}
 								}
 							}
 						}
@@ -33595,6 +34941,9 @@ bh_multianim_MacroManimParser.prototype = {
 		case "bool":
 			baseType = bh_multianim_DataValueType.DVTBool;
 			break;
+		case "color":
+			baseType = !Object.prototype.hasOwnProperty.call(records.h,typeName) && !Object.prototype.hasOwnProperty.call(enums.h,typeName) ? bh_multianim_DataValueType.DVTColor : Object.prototype.hasOwnProperty.call(enums.h,typeName) ? bh_multianim_DataValueType.DVTEnum(typeName) : Object.prototype.hasOwnProperty.call(records.h,typeName) ? bh_multianim_DataValueType.DVTRecord(typeName) : this.error("unknown type \"" + typeName + "\" (if this is an enum or record, it must be defined before use)");
+			break;
 		case "float":
 			baseType = bh_multianim_DataValueType.DVTFloat;
 			break;
@@ -33695,11 +35044,19 @@ bh_multianim_MacroManimParser.prototype = {
 			return scalar;
 		}
 		var _g = this.tokens[this.tpos].type;
-		if(_g._hx_index == 32) {
+		switch(_g._hx_index) {
+		case 31:
+			var n = _g.s;
+			this.advance();
+			return bh_multianim_DataValue.DVInt(this.stringToInt("0x" + n));
+		case 32:
 			var s = _g.s;
 			this.advance();
 			return bh_multianim_DataValue.DVString(s);
-		} else {
+		case 33:
+			var _g1 = _g.s;
+			return bh_multianim_DataValue.DVInt(this.parseDataColor());
+		default:
 			return this.error("expected a number, a word or a string in an annotation");
 		}
 	}
@@ -33713,7 +35070,7 @@ bh_multianim_MacroManimParser.prototype = {
 				case 0:case 1:
 					numeric = true;
 					break;
-				case 6:
+				case 7:
 					switch(type.elementType._hx_index) {
 					case 0:case 1:
 						numeric = true;
@@ -33806,7 +35163,7 @@ bh_multianim_MacroManimParser.prototype = {
 				var _g = arg.v;
 				return arg;
 			} else {
-				return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 			}
 			break;
 		case 1:
@@ -33818,7 +35175,7 @@ bh_multianim_MacroManimParser.prototype = {
 				var _g = arg.v;
 				return arg;
 			default:
-				return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 			}
 			break;
 		case 2:
@@ -33826,7 +35183,7 @@ bh_multianim_MacroManimParser.prototype = {
 				var _g = arg.v;
 				return arg;
 			} else {
-				return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 			}
 			break;
 		case 3:
@@ -33834,21 +35191,39 @@ bh_multianim_MacroManimParser.prototype = {
 				var _g = arg.v;
 				return arg;
 			} else {
-				return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 			}
 			break;
 		case 4:
+			switch(arg._hx_index) {
+			case 0:
+				var _g = arg.v;
+				return arg;
+			case 2:
+				var name = arg.v;
+				if(bh_multianim_MacroManimParser.tryStringToColor(name) != null) {
+					var named = bh_multianim_MacroManimParser.tryStringToColor(name);
+					return bh_multianim_DataValue.DVInt(named);
+				} else {
+					return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
+				}
+				break;
+			default:
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
+			}
+			break;
+		case 5:
 			if(arg._hx_index == 2) {
 				var v = arg.v;
 				var enumName = type.enumName;
 				this.validateEnumValue(enumName,v,enums);
 				return bh_multianim_DataValue.DVEnumValue(enumName,v);
 			} else {
-				return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+				return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 			}
 			break;
 		default:
-			return this.error("@default on " + where + ": a default is a number, a word, true or false, or one of an enum's values, of the field's type");
+			return this.error("@default on " + where + ": a default is a number, a word, true or false, a colour, or one of an enum's values, of the field's type");
 		}
 	}
 	,parseDataId: function(what) {
@@ -33879,56 +35254,67 @@ bh_multianim_MacroManimParser.prototype = {
 				return { name : fieldName, type : bh_multianim_DataValueType.DVTBool, value : bh_multianim_DataValue.DVBool(boolVal)};
 			} else {
 				var s = _g1;
-				if(Object.prototype.hasOwnProperty.call(enums.h,s)) {
+				if(bh_multianim_MacroManimParser.isKeyword(s,"color") && !Object.prototype.hasOwnProperty.call(records.h,s) && !Object.prototype.hasOwnProperty.call(enums.h,s)) {
 					this.advance();
-					if(this.tokens[this.tpos].type._hx_index == 3) {
-						this.advance();
+					if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen)) {
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed);
 						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
-						var elements = this.parseDataArrayElements(bh_multianim_DataValueType.DVTEnum(s),enums,records);
-						return { name : fieldName, type : bh_multianim_DataValueType.DVTArray(bh_multianim_DataValueType.DVTEnum(s)), value : bh_multianim_DataValue.DVArray(elements)};
-					} else {
-						var valueStr = this.expectIdentifierOrString();
-						this.validateEnumValue(s,valueStr,enums);
-						return { name : fieldName, type : bh_multianim_DataValueType.DVTEnum(s), value : bh_multianim_DataValue.DVEnumValue(s,valueStr)};
+						return { name : fieldName, type : bh_multianim_DataValueType.DVTArray(bh_multianim_DataValueType.DVTColor), value : bh_multianim_DataValue.DVArray(this.parseDataArrayElements(bh_multianim_DataValueType.DVTColor,enums,records))};
 					}
+					return { name : fieldName, type : bh_multianim_DataValueType.DVTColor, value : bh_multianim_DataValue.DVInt(this.parseDataColor())};
 				} else {
 					var s = _g1;
-					var saved = this.tpos;
-					this.advance();
-					switch(this.tokens[this.tpos].type._hx_index) {
-					case 3:
+					if(Object.prototype.hasOwnProperty.call(enums.h,s)) {
 						this.advance();
-						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed);
-						this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
-						var scalar = Object.prototype.hasOwnProperty.call(records.h,s) ? null : this.scalarDataType(s);
-						if(scalar != null) {
-							return { name : fieldName, type : bh_multianim_DataValueType.DVTArray(scalar), value : bh_multianim_DataValue.DVArray(this.parseDataArrayElements(scalar,enums,records))};
+						if(this.tokens[this.tpos].type._hx_index == 3) {
+							this.advance();
+							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed);
+							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
+							var elements = this.parseDataArrayElements(bh_multianim_DataValueType.DVTEnum(s),enums,records);
+							return { name : fieldName, type : bh_multianim_DataValueType.DVTArray(bh_multianim_DataValueType.DVTEnum(s)), value : bh_multianim_DataValue.DVArray(elements)};
+						} else {
+							var valueStr = this.expectIdentifierOrString();
+							this.validateEnumValue(s,valueStr,enums);
+							return { name : fieldName, type : bh_multianim_DataValueType.DVTEnum(s), value : bh_multianim_DataValue.DVEnumValue(s,valueStr)};
 						}
-						var rowMeta = [];
-						var elements = this.parseDataArrayElements(bh_multianim_DataValueType.DVTRecord(s),enums,records,rowMeta);
-						var field = { name : fieldName, type : bh_multianim_DataValueType.DVTArray(bh_multianim_DataValueType.DVTRecord(s)), value : bh_multianim_DataValue.DVArray(elements)};
-						var _g = 0;
-						while(_g < rowMeta.length) {
-							var m = rowMeta[_g];
-							++_g;
-							if(m.length > 0) {
-								field.rowMeta = rowMeta;
-								break;
+					} else {
+						var s = _g1;
+						var saved = this.tpos;
+						this.advance();
+						switch(this.tokens[this.tpos].type._hx_index) {
+						case 3:
+							this.advance();
+							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed);
+							this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
+							var scalar = Object.prototype.hasOwnProperty.call(records.h,s) ? null : this.scalarDataType(s);
+							if(scalar != null) {
+								return { name : fieldName, type : bh_multianim_DataValueType.DVTArray(scalar), value : bh_multianim_DataValue.DVArray(this.parseDataArrayElements(scalar,enums,records))};
 							}
+							var rowMeta = [];
+							var elements = this.parseDataArrayElements(bh_multianim_DataValueType.DVTRecord(s),enums,records,rowMeta);
+							var field = { name : fieldName, type : bh_multianim_DataValueType.DVTArray(bh_multianim_DataValueType.DVTRecord(s)), value : bh_multianim_DataValue.DVArray(elements)};
+							var _g = 0;
+							while(_g < rowMeta.length) {
+								var m = rowMeta[_g];
+								++_g;
+								if(m.length > 0) {
+									field.rowMeta = rowMeta;
+									break;
+								}
+							}
+							return field;
+						case 5:
+							this.advance();
+							var recordDef = records.h[s];
+							if(recordDef == null) {
+								this.error("unknown record type \"" + s + "\"");
+								return null;
+							}
+							var recordValue = this.parseDataRecordValue(s,recordDef,enums,records);
+							return { name : fieldName, type : bh_multianim_DataValueType.DVTRecord(s), value : recordValue};
+						default:
+							this.tpos = saved;
 						}
-						return field;
-					case 5:
-						this.advance();
-						var recordDef = records.h[s];
-						if(recordDef == null) {
-							this.error("unknown record type \"" + s + "\"");
-							return null;
-						}
-						var recordValue = this.parseDataRecordValue(s,recordDef,enums,records);
-						return { name : fieldName, type : bh_multianim_DataValueType.DVTRecord(s), value : recordValue};
-					default:
-						this.tpos = saved;
 					}
 				}
 			}
@@ -34046,11 +35432,13 @@ bh_multianim_MacroManimParser.prototype = {
 		case 3:
 			return bh_multianim_DataValue.DVBool(this.parseBool());
 		case 4:
+			return bh_multianim_DataValue.DVInt(this.parseDataColor());
+		case 5:
 			var enumName = type.enumName;
 			var valueStr = this.expectIdentifierOrString();
 			this.validateEnumValue(enumName,valueStr,enums);
 			return bh_multianim_DataValue.DVEnumValue(enumName,valueStr);
-		case 5:
+		case 6:
 			var recordName = type.recordName;
 			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
 			var recordDef = records.h[recordName];
@@ -34059,11 +35447,11 @@ bh_multianim_MacroManimParser.prototype = {
 				return bh_multianim_DataValue.DVInt(0);
 			}
 			return this.parseDataRecordValue(recordName,recordDef,enums,records);
-		case 6:
+		case 7:
 			var elemType = type.elementType;
 			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketOpen);
 			return bh_multianim_DataValue.DVArray(this.parseDataArrayElements(elemType,enums,records));
-		case 7:
+		case 8:
 			var recordName = type.recordName;
 			var at = this.tokens[this.tpos];
 			var id = this.parseDataId("ref " + recordName);
@@ -34074,7 +35462,7 @@ bh_multianim_MacroManimParser.prototype = {
 	,parseDataArrayElements: function(elemType,enums,records,rowMeta) {
 		var result = [];
 		var keyed;
-		if(elemType._hx_index == 5) {
+		if(elemType._hx_index == 6) {
 			var r = elemType.recordName;
 			var def = records.h[r];
 			keyed = def != null && def.key != null ? def : null;
@@ -34403,9 +35791,18 @@ bh_multianim_MacroManimParser.prototype = {
 			return bh_multianim_DataValueType.DVTString;
 		} else if(bh_multianim_MacroManimParser.isKeyword(word,"bool")) {
 			return bh_multianim_DataValueType.DVTBool;
+		} else if(bh_multianim_MacroManimParser.isKeyword(word,"color")) {
+			return bh_multianim_DataValueType.DVTColor;
 		} else {
 			return null;
 		}
+	}
+	,parseDataColor: function() {
+		var color = this.tryParseColor();
+		if(color == null) {
+			return this.error("expected a colour: #RRGGBB, #RGB, #RRGGBBAA, 0xAARRGGBB or a colour's name (white, gold, …)");
+		}
+		return color;
 	}
 	,inferredArrayType: function(fieldName,elements,at) {
 		if(elements.length == 0) {
@@ -34899,6 +36296,72 @@ bh_multianim_IncrementalUpdateContext.restoreFlowProperties = function(object,pa
 	props.paddingRight = saved.paddingRight;
 	props.paddingBottom = saved.paddingBottom;
 };
+bh_multianim_IncrementalUpdateContext.slotHiddenRootsUnder = function(ir,container,keepContainer) {
+	var roots = null;
+	var seen = null;
+	var more = true;
+	while(more) {
+		more = false;
+		var _g = 0;
+		var _g1 = ir.slots;
+		while(_g < _g1.length) {
+			var entry = _g1[_g];
+			++_g;
+			var handle = entry.handle;
+			var ctx = handle.incrementalContext;
+			if(ctx == null || seen != null && seen.indexOf(handle) >= 0) {
+				continue;
+			}
+			if(!bh_multianim_IncrementalUpdateContext.underOrHiddenIn(handle.container,container,keepContainer,roots)) {
+				continue;
+			}
+			if(seen == null) {
+				seen = [];
+			}
+			seen.push(handle);
+			var _g2 = 0;
+			var _g3 = ctx.conditionalEntries;
+			while(_g2 < _g3.length) {
+				var e = _g3[_g2];
+				++_g2;
+				if(e.object.parent == null) {
+					if(roots == null) {
+						roots = [];
+					}
+					if(roots.indexOf(e.object) < 0) {
+						roots.push(e.object);
+						more = true;
+					}
+				}
+			}
+		}
+	}
+	return roots;
+};
+bh_multianim_IncrementalUpdateContext.underOrHiddenIn = function(obj,container,keepContainer,hiddenRoots) {
+	if(obj == null) {
+		return false;
+	}
+	if(obj == container) {
+		return !keepContainer;
+	}
+	var top = obj;
+	while(true) {
+		var p = top.parent;
+		if(p == null) {
+			break;
+		}
+		if(p == container) {
+			return true;
+		}
+		top = p;
+	}
+	if(hiddenRoots != null) {
+		return hiddenRoots.indexOf(top) >= 0;
+	} else {
+		return false;
+	}
+};
 bh_multianim_IncrementalUpdateContext.isDescendantOf = function(obj,ancestor) {
 	var p = obj.parent;
 	while(p != null) {
@@ -35040,6 +36503,7 @@ bh_multianim_IncrementalUpdateContext.prototype = {
 		HxOverrides.remove(this.rebuildListeners,fn);
 	}
 	,pruneDiscardedDynamicRefChildren: function(ir,container) {
+		var hiddenRoots = bh_multianim_IncrementalUpdateContext.slotHiddenRootsUnder(ir,container,false);
 		var removedChildContexts = [];
 		var h = ir.dynamicRefs.h;
 		var _g_h = h;
@@ -35057,7 +36521,7 @@ bh_multianim_IncrementalUpdateContext.prototype = {
 				var result = arr[_g];
 				++_g;
 				var obj = result.object;
-				var isUnder = obj == container || obj.parent != null && bh_multianim_IncrementalUpdateContext.isDescendantOf(obj,container);
+				var isUnder = bh_multianim_IncrementalUpdateContext.underOrHiddenIn(obj,container,false,hiddenRoots);
 				if(!isUnder) {
 					continue;
 				}
@@ -35617,9 +37081,9 @@ bh_multianim_IncrementalUpdateContext.prototype = {
 				}
 				break;
 			case 4:
-				var _g = paramType.from;
-				var _g = paramType.to;
-				converted = typeof(value) == "number" && ((value | 0) === value) ? bh_multianim_ResolvedIndexParameters.Value(value) : null;
+				var from = paramType.from;
+				var to = paramType.to;
+				converted = typeof(value) == "number" && ((value | 0) === value) ? bh_multianim_ResolvedIndexParameters.Value(bh_multianim_ParamValues.checkRange(name,value,from,to)) : null;
 				break;
 			case 6:
 				converted = typeof(value) == "number" ? bh_multianim_ResolvedIndexParameters.ValueF(value) : null;
@@ -35627,10 +37091,13 @@ bh_multianim_IncrementalUpdateContext.prototype = {
 			case 7:
 				converted = typeof(value) == "boolean" ? bh_multianim_ResolvedIndexParameters.Value(js_Boot.__cast(value , Bool) ? 1 : 0) : null;
 				break;
+			case 8:
+				converted = typeof(value) == "number" && ((value | 0) === value) ? bh_multianim_ResolvedIndexParameters.Value(bh_multianim_ParamValues.checkUnsigned(name,value)) : null;
+				break;
 			case 9:
 				converted = typeof(value) == "string" ? bh_multianim_ResolvedIndexParameters.StringValue(value) : null;
 				break;
-			case 0:case 1:case 5:case 8:case 10:
+			case 0:case 1:case 5:case 10:
 				converted = typeof(value) == "number" && ((value | 0) === value) ? bh_multianim_ResolvedIndexParameters.Value(value) : null;
 				break;
 			default:
@@ -36835,6 +38302,7 @@ var bh_multianim_SlotKey = $hxEnums["bh.multianim.SlotKey"] = { __ename__:true,_
 bh_multianim_SlotKey.__constructs__ = [bh_multianim_SlotKey.Named,bh_multianim_SlotKey.Indexed,bh_multianim_SlotKey.Indexed2D];
 bh_multianim_SlotKey.__empty_constructs__ = [];
 var bh_multianim_SlotHandle = function(container,incrementalContext,contentTarget) {
+	this.ir = null;
 	this.hasParameters = false;
 	this.contentTarget = null;
 	this.contentRoot = null;
@@ -36864,7 +38332,28 @@ var bh_multianim_SlotHandle = function(container,incrementalContext,contentTarge
 $hxClasses["bh.multianim.SlotHandle"] = bh_multianim_SlotHandle;
 bh_multianim_SlotHandle.__name__ = "bh.multianim.SlotHandle";
 bh_multianim_SlotHandle.prototype = {
-	setContent: function(obj) {
+	dynamicRefResults: function() {
+		var out = [];
+		var reg = this.ir;
+		if(reg != null) {
+			var h = reg.dynamicRefs.h;
+			var arr_h = h;
+			var arr_keys = Object.keys(h);
+			var arr_length = arr_keys.length;
+			var arr_current = 0;
+			while(arr_current < arr_length) {
+				var arr = arr_h[arr_keys[arr_current++]];
+				var _g = 0;
+				while(_g < arr.length) {
+					var r = arr[_g];
+					++_g;
+					out.push(r);
+				}
+			}
+		}
+		return out;
+	}
+	,setContent: function(obj) {
 		if(this.disposed) {
 			throw new bh_multianim_BuilderError("Slot disposed — enclosing subtree was rebuilt",null,"slot_disposed");
 		}
@@ -37328,9 +38817,11 @@ var bh_multianim__$MultiAnimBuilder_InternalBuildMode = $hxEnums["bh.multianim._
 };
 bh_multianim__$MultiAnimBuilder_InternalBuildMode.__constructs__ = [bh_multianim__$MultiAnimBuilder_InternalBuildMode.RootMode,bh_multianim__$MultiAnimBuilder_InternalBuildMode.ObjectMode,bh_multianim__$MultiAnimBuilder_InternalBuildMode.LayersMode,bh_multianim__$MultiAnimBuilder_InternalBuildMode.TileGroupMode];
 bh_multianim__$MultiAnimBuilder_InternalBuildMode.__empty_constructs__ = [bh_multianim__$MultiAnimBuilder_InternalBuildMode.RootMode];
-var bh_multianim_SwitchArmResults = function() {
+var bh_multianim_SwitchArmResults = function(onChildRebuilt) {
+	this.tweenManager = null;
 	this.inPlace = null;
 	this.ir = { names : new haxe_ds_StringMap(), interactives : [], slots : [], dynamicRefs : new haxe_ds_StringMap(), htmlTextsWithLinks : []};
+	this.onChildRebuilt = onChildRebuilt;
 };
 $hxClasses["bh.multianim.SwitchArmResults"] = bh_multianim_SwitchArmResults;
 bh_multianim_SwitchArmResults.__name__ = "bh.multianim.SwitchArmResults";
@@ -37343,18 +38834,18 @@ bh_multianim_SwitchArmResults.prototype = {
 			return false;
 		}
 	}
-	,getUpdatable: function(name) {
+	,findUpdatable: function(name) {
 		var arr = this.ir.names.h[name];
 		if(arr == null || arr.length == 0) {
 			return null;
 		}
 		return bh_multianim_MultiAnimParser_toh2dObject(arr[0].object);
 	}
-	,getUpdatableByIndex: function(name,index) {
-		return this.getUpdatable("" + name + " " + index);
+	,findUpdatableByIndex: function(name,index) {
+		return this.findUpdatable("" + name + " " + index);
 	}
-	,getUpdatable2D: function(name,x,y) {
-		return this.getUpdatable("" + name + " " + x + " " + y);
+	,findUpdatable2D: function(name,x,y) {
+		return this.findUpdatable("" + name + " " + x + " " + y);
 	}
 	,namedObjects: function(key) {
 		var arr = this.ir.names.h[key];
@@ -37373,7 +38864,7 @@ bh_multianim_SwitchArmResults.prototype = {
 		}
 		return _g;
 	}
-	,getSlot: function(name,index,indexY) {
+	,findSlot: function(name,index,indexY) {
 		var _g = 0;
 		var _g1 = this.ir.slots;
 		while(_g < _g1.length) {
@@ -37435,7 +38926,7 @@ bh_multianim_SwitchArmResults.prototype = {
 		}
 		return false;
 	}
-	,getDynamicRef: function(name) {
+	,findDynamicRef: function(name) {
 		var arr = this.ir.dynamicRefs.h[name];
 		if(arr == null || arr.length == 0) {
 			return null;
@@ -37518,6 +39009,8 @@ var bh_multianim_MultiAnimBuilder = function(data,resourceLoader,sourceName) {
 	this.materializingSplice = null;
 	this.materializingNode = null;
 	this.armShaderSink = null;
+	this.unlinkedTweens = null;
+	this.unlinkedRebuilt = null;
 	this.hostContext = null;
 	this.incrementalContext = null;
 	this.suppressConditionalTracking = false;
@@ -37574,21 +39067,9 @@ bh_multianim_MultiAnimBuilder.removeRegistrationsUnder = function(ir,container,k
 	if(keepContainer == null) {
 		keepContainer = false;
 	}
+	var hiddenRoots = bh_multianim_IncrementalUpdateContext.slotHiddenRootsUnder(ir,container,keepContainer);
 	var isUnder = function(obj) {
-		if(obj == null) {
-			return false;
-		}
-		if(obj == container) {
-			return !keepContainer;
-		}
-		var p = obj.parent;
-		while(p != null) {
-			if(p == container) {
-				return true;
-			}
-			p = p.parent;
-		}
-		return false;
+		return bh_multianim_IncrementalUpdateContext.underOrHiddenIn(obj,container,keepContainer,hiddenRoots);
 	};
 	var i = 0;
 	while(i < ir.interactives.length) if(isUnder(ir.interactives[i])) {
@@ -37758,6 +39239,60 @@ bh_multianim_MultiAnimBuilder.allInExclusiveArms = function(existing,node) {
 		}
 	}
 	return true;
+};
+bh_multianim_MultiAnimBuilder.isSheetSource = function(tileSource) {
+	switch(tileSource._hx_index) {
+	case 1:
+		var _g = tileSource.sheet;
+		var _g = tileSource.name;
+		return true;
+	case 2:
+		var _g = tileSource.sheet;
+		var _g = tileSource.name;
+		var _g = tileSource.index;
+		return true;
+	case 6:
+		var _g = tileSource.pivotX;
+		var _g = tileSource.pivotY;
+		var inner = tileSource.inner;
+		return bh_multianim_MultiAnimBuilder.isSheetSource(inner);
+	default:
+		return false;
+	}
+};
+bh_multianim_MultiAnimBuilder.frameAnchorX = function(tileSource,hAlign) {
+	if(tileSource._hx_index == 6) {
+		var _g = tileSource.pivotY;
+		var _g = tileSource.inner;
+		var px = tileSource.pivotX;
+		return px;
+	} else {
+		switch(hAlign._hx_index) {
+		case 0:
+			return 0.;
+		case 1:
+			return 1.;
+		case 2:
+			return 0.5;
+		}
+	}
+};
+bh_multianim_MultiAnimBuilder.frameAnchorY = function(tileSource,vAlign) {
+	if(tileSource._hx_index == 6) {
+		var _g = tileSource.pivotX;
+		var _g = tileSource.inner;
+		var py = tileSource.pivotY;
+		return py;
+	} else {
+		switch(vAlign._hx_index) {
+		case 0:
+			return 0.;
+		case 1:
+			return 0.5;
+		case 2:
+			return 1.;
+		}
+	}
 };
 bh_multianim_MultiAnimBuilder.textFits = function(t,fitWidth,fitHeight) {
 	if(fitWidth != null && t.get_textWidth() > fitWidth) {
@@ -39036,6 +40571,17 @@ bh_multianim_MultiAnimBuilder.copyNinePatchBorders = function(from,to) {
 	to.set_borderTop(from.borderTop);
 	to.set_borderBottom(from.borderBottom);
 };
+bh_multianim_MultiAnimBuilder.effectiveSmooth = function(node) {
+	var n = node;
+	while(n != null) {
+		var s = n.smooth;
+		if(s != null) {
+			return s;
+		}
+		n = n.parent;
+	}
+	return null;
+};
 bh_multianim_MultiAnimBuilder.autotileTileCount = function(format) {
 	switch(format._hx_index) {
 	case 0:
@@ -39063,6 +40609,26 @@ bh_multianim_MultiAnimBuilder.autotileFormatName = function(format) {
 	case 4:
 		return "connect16";
 	}
+};
+bh_multianim_MultiAnimBuilder.rpgMakerPiece = function(kind,quarter,m) {
+	var west = quarter % 2 == 0;
+	var north = quarter < 2;
+	var across = (m & (west ? 64 : 4)) != 0;
+	var upDown = (m & (north ? 1 : 16)) != 0;
+	var diagonal = (m & (north ? west ? 128 : 2 : west ? 32 : 8)) != 0;
+	var table;
+	switch(kind._hx_index) {
+	case 0:
+		table = across && upDown ? diagonal ? bh_multianim_MultiAnimBuilder.RPG_FLOOR_FILL : bh_multianim_MultiAnimBuilder.RPG_FLOOR_INNER : upDown ? bh_multianim_MultiAnimBuilder.RPG_FLOOR_SIDE : across ? bh_multianim_MultiAnimBuilder.RPG_FLOOR_END : bh_multianim_MultiAnimBuilder.RPG_FLOOR_OUTER;
+		break;
+	case 1:
+		table = across && upDown ? bh_multianim_MultiAnimBuilder.RPG_WALL_BOTH : upDown ? bh_multianim_MultiAnimBuilder.RPG_WALL_SIDE : across ? bh_multianim_MultiAnimBuilder.RPG_WALL_END : bh_multianim_MultiAnimBuilder.RPG_WALL_NONE;
+		break;
+	case 2:
+		table = across ? bh_multianim_MultiAnimBuilder.RPG_FALL_BOTH : bh_multianim_MultiAnimBuilder.RPG_FALL_NONE;
+		break;
+	}
+	return table[quarter];
 };
 bh_multianim_MultiAnimBuilder.getAutotileDemoEdges = function(format,tileIndex) {
 	var mask;
@@ -39232,6 +40798,9 @@ bh_multianim_MultiAnimBuilder.dynamicToResolvedInferred = function(value) {
 	}
 	if(typeof(value) == "string") {
 		return bh_multianim_ResolvedIndexParameters.StringValue(value);
+	}
+	if(((value) instanceof h2d_Tile)) {
+		return bh_multianim_ResolvedIndexParameters.TileSourceValue(bh_multianim_TileSource.TSTile(value));
 	}
 	return bh_multianim_ResolvedIndexParameters.Value(value);
 };
@@ -39813,6 +41382,75 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			throw new bh_multianim_BuilderError("unsupported base expression for ." + property + " extraction",this.currentNode,null);
 		}
 	}
+	,isTextOperand: function(v) {
+		switch(v._hx_index) {
+		case 1:
+			var _g = v.s;
+			return true;
+		case 6:
+			var ref = v.ref;
+			var _g = this.indexedParams.h[ref];
+			if(_g == null) {
+				return false;
+			} else {
+				switch(_g._hx_index) {
+				case 0:
+					var _g1 = _g.idx;
+					var _g1 = _g.value;
+					return true;
+				case 4:
+					var _g1 = _g.s;
+					return true;
+				case 7:
+					var expr = _g.expr;
+					return this.isTextOperand(expr);
+				default:
+					return false;
+				}
+			}
+			break;
+		case 11:
+			var _g = v.name;
+			var _g = v.index;
+			var defaultValue = v.defaultValue;
+			if(defaultValue != null) {
+				return this.isTextOperand(defaultValue);
+			} else {
+				return true;
+			}
+			break;
+		case 12:
+			var _g = v.name;
+			var defaultValue = v.defaultValue;
+			if(defaultValue != null) {
+				return this.isTextOperand(defaultValue);
+			} else {
+				return true;
+			}
+			break;
+		default:
+			return false;
+		}
+	}
+	,boolWordValue: function(word,other) {
+		if(word._hx_index == 1) {
+			var s = word.s;
+			if(!this.isTextOperand(other)) {
+				switch(s.toLowerCase()) {
+				case "false":case "no":
+					return 0;
+				case "true":case "yes":
+					return 1;
+				default:
+					return -1;
+				}
+			} else {
+				return -1;
+			}
+		} else {
+			return -1;
+		}
+	}
 	,resolveAsBool: function(v) {
 		var _gthis = this;
 		switch(v._hx_index) {
@@ -39840,10 +41478,40 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var e1 = v.e1;
 			var e2 = v.e2;
 			switch(op._hx_index) {
-			case 6:
-				return this.resolveAsString(e1) == this.resolveAsString(e2);
-			case 7:
-				return this.resolveAsString(e1) != this.resolveAsString(e2);
+			case 6:case 7:
+				var word1 = this.boolWordValue(e1,e2);
+				var word2 = word1 >= 0 ? -1 : this.boolWordValue(e2,e1);
+				var equal;
+				if(word1 >= 0) {
+					equal = this.resolveAsNumber(e2) == word1;
+				} else if(word2 >= 0) {
+					equal = this.resolveAsNumber(e1) == word2;
+				} else if(this.isTextOperand(e1) || this.isTextOperand(e2)) {
+					equal = this.resolveAsString(e1) == this.resolveAsString(e2);
+				} else {
+					var equal1;
+					try {
+						equal1 = _gthis.resolveAsNumber(e1) == _gthis.resolveAsNumber(e2);
+					} catch( _g ) {
+						var _g1 = haxe_Exception.caught(_g);
+						if(((_g1) instanceof bh_multianim_BuilderError)) {
+							var err = _g1;
+							if(err.code != "not_a_number") {
+								throw err;
+							}
+							equal1 = _gthis.resolveAsString(e1) == _gthis.resolveAsString(e2);
+						} else {
+							throw _g;
+						}
+					}
+					equal = equal1;
+				}
+				if(op == bh_multianim_RvOp.OpEq) {
+					return equal;
+				} else {
+					return !equal;
+				}
+				break;
 			case 8:
 				var tmp;
 				try {
@@ -40162,17 +41830,31 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				throw new bh_multianim_BuilderError("reference " + ref + " is null",this.currentNode,null);
 			} else {
 				switch(val._hx_index) {
+				case 0:
+					var _g = val.idx;
+					var name = val.value;
+					throw new bh_multianim_BuilderError("$" + ref + " is the enum value " + name + ", not a number",this.currentNode,"not_a_number");
 				case 1:
 					var val1 = val.val;
 					return val1;
 				case 2:
 					var val1 = val.val;
 					return val1;
+				case 3:
+					var val1 = val.f;
+					return val1;
+				case 4:
+					var s = val.s;
+					var f = parseFloat(s);
+					if(isNaN(f)) {
+						throw new bh_multianim_BuilderError("$" + ref + " is the text \"" + s + "\", not a number",this.currentNode,"not_a_number");
+					}
+					return f;
 				case 7:
 					var expr = val.expr;
 					return this.resolveAsNumber(expr);
 				default:
-					throw new bh_multianim_BuilderError("reference " + ref + " is not a value but " + Std.string(val),this.currentNode,null);
+					throw new bh_multianim_BuilderError("$" + ref + " is " + Std.string(val) + ", not a number",this.currentNode,"not_a_number");
 				}
 			}
 			break;
@@ -40820,7 +42502,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var w = type.width;
 			var h = type.height;
 			var color = type.color;
-			return bh_base_HeapsUtils_solidTile(color,w,h);
+			return bh_base_HeapsUtils_colorTile(color,w,h);
 		case 2:
 			var w = type.width;
 			var h = type.height;
@@ -40991,6 +42673,34 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			return bh_base_TileMap.frameOf(this.loadTileImpl(this.resolveAsString(sheet),this.resolveAsString(name),this.resolveAsInteger(index)));
 		default:
 			return bh_base_TileMap.tileFrame(this.loadTileSource(tileSource));
+		}
+	}
+	,framedSheetFrame: function(tileSource) {
+		switch(tileSource._hx_index) {
+		case 1:
+			var sheet = tileSource.sheet;
+			var name = tileSource.name;
+			return this.framedEntryFrame(this.resolveAsString(sheet),this.resolveAsString(name),0);
+		case 2:
+			var sheet = tileSource.sheet;
+			var name = tileSource.name;
+			var index = tileSource.index;
+			return this.framedEntryFrame(this.resolveAsString(sheet),this.resolveAsString(name),this.resolveAsInteger(index));
+		case 6:
+			var _g = tileSource.pivotX;
+			var _g = tileSource.pivotY;
+			var inner = tileSource.inner;
+			return this.framedSheetFrame(inner);
+		default:
+			return null;
+		}
+	}
+	,framedEntryFrame: function(sheetName,name,index) {
+		var sheet = this.getOrLoadSheet(sheetName);
+		if(sheet == null) {
+			return null;
+		} else {
+			return bh_base_FramedBitmap.framedOfEntry(sheet.getEntry(name,index));
 		}
 	}
 	,loadTileSource: function(tileSource) {
@@ -41165,7 +42875,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			break;
 		}
 	}
-	,collectTextBoxRefs: function(textDef,refs) {
+	,collectTextBoxRefs: function(textDef,node,refs) {
 		var _g = textDef.textAlignWidth;
 		if(_g._hx_index == 1) {
 			var value = _g.value;
@@ -41188,6 +42898,22 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				break;
 			default:
 			}
+		}
+		var sized;
+		var _g = textDef.textAlignWidth;
+		switch(_g._hx_index) {
+		case 1:
+			var _g1 = _g.value;
+			sized = true;
+			break;
+		case 2:
+			sized = true;
+			break;
+		default:
+			sized = textDef.autoFitMode != null;
+		}
+		if(sized && node.scale != null) {
+			bh_multianim_MultiAnimBuilder.collectParamRefs(node.scale,refs);
 		}
 	}
 	,applyAutoFit: function(t,textDef,node) {
@@ -41604,8 +43330,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		}
 		return flags;
 	}
-	,resolveConditionalChildren: function(children) {
-		if(this.incrementalMode && !this.suppressConditionalTracking) {
+	,resolveConditionalChildren: function(children,bakedOnce) {
+		if(bakedOnce == null) {
+			bakedOnce = false;
+		}
+		if(this.incrementalMode && !this.suppressConditionalTracking && !bakedOnce) {
 			return children;
 		}
 		var result = [];
@@ -42028,7 +43757,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 							var hAlignCapture = hAlign;
 							var vAlignCapture = vAlign;
 							ctx.trackExpression(function() {
-								var tile = bh_base_HeapsUtils_solidTile(_gthis.resolveAsColorInteger(colorCapture),_gthis.resolveAsInteger(wCapture),_gthis.resolveAsInteger(hCapture));
+								var tile = bh_base_HeapsUtils_colorTile(_gthis.resolveAsColorInteger(colorCapture),_gthis.resolveAsInteger(wCapture),_gthis.resolveAsInteger(hCapture));
 								var tmp;
 								switch(hAlignCapture._hx_index) {
 								case 0:
@@ -42072,39 +43801,49 @@ bh_multianim_MultiAnimBuilder.prototype = {
 							}
 							ctx.trackExpression(function() {
 								var tile = _gthis.loadTileSource(tileSourceCapture);
-								var dh;
-								if(hasPivot) {
-									dh = tile.dy;
+								var frame = _gthis.framedSheetFrame(tileSourceCapture);
+								var ax = bh_multianim_MultiAnimBuilder.frameAnchorX(tileSourceCapture,hAlignCapture1);
+								var ay = bh_multianim_MultiAnimBuilder.frameAnchorY(tileSourceCapture,vAlignCapture1);
+								if(frame != null) {
+									bmp.set_tile(bh_base_FramedBitmap.placed(tile,frame,ax,ay));
 								} else {
-									switch(vAlignCapture1._hx_index) {
-									case 0:
-										dh = 0.;
-										break;
-									case 1:
-										dh = -(tile.height * .5);
-										break;
-									case 2:
-										dh = -tile.height;
-										break;
+									var dh;
+									if(hasPivot) {
+										dh = tile.dy;
+									} else {
+										switch(vAlignCapture1._hx_index) {
+										case 0:
+											dh = 0.;
+											break;
+										case 1:
+											dh = -(tile.height * .5);
+											break;
+										case 2:
+											dh = -tile.height;
+											break;
+										}
 									}
-								}
-								var wh;
-								if(hasPivot) {
-									wh = tile.dx;
-								} else {
-									switch(hAlignCapture1._hx_index) {
-									case 0:
-										wh = 0.;
-										break;
-									case 1:
-										wh = -tile.width;
-										break;
-									case 2:
-										wh = -(tile.width * .5);
-										break;
+									var wh;
+									if(hasPivot) {
+										wh = tile.dx;
+									} else {
+										switch(hAlignCapture1._hx_index) {
+										case 0:
+											wh = 0.;
+											break;
+										case 1:
+											wh = -tile.width;
+											break;
+										case 2:
+											wh = -(tile.width * .5);
+											break;
+										}
 									}
+									bmp.set_tile(tile.sub(0,0,tile.width,tile.height,wh,dh));
 								}
-								bmp.set_tile(tile.sub(0,0,tile.width,tile.height,wh,dh));
+								if(((bmp) instanceof bh_base_FramedBitmap)) {
+									bmp.setFrame(frame,ax,ay);
+								}
 								if(tileSourceCapture._hx_index == 3) {
 									var _g = tileSourceCapture.type;
 									if(_g._hx_index == 5) {
@@ -42132,39 +43871,49 @@ bh_multianim_MultiAnimBuilder.prototype = {
 						}
 						ctx.trackExpression(function() {
 							var tile = _gthis.loadTileSource(tileSourceCapture1);
-							var dh;
-							if(hasPivot1) {
-								dh = tile.dy;
+							var frame = _gthis.framedSheetFrame(tileSourceCapture1);
+							var ax = bh_multianim_MultiAnimBuilder.frameAnchorX(tileSourceCapture1,hAlignCapture2);
+							var ay = bh_multianim_MultiAnimBuilder.frameAnchorY(tileSourceCapture1,vAlignCapture2);
+							if(frame != null) {
+								bmp.set_tile(bh_base_FramedBitmap.placed(tile,frame,ax,ay));
 							} else {
-								switch(vAlignCapture2._hx_index) {
-								case 0:
-									dh = 0.;
-									break;
-								case 1:
-									dh = -(tile.height * .5);
-									break;
-								case 2:
-									dh = -tile.height;
-									break;
+								var dh;
+								if(hasPivot1) {
+									dh = tile.dy;
+								} else {
+									switch(vAlignCapture2._hx_index) {
+									case 0:
+										dh = 0.;
+										break;
+									case 1:
+										dh = -(tile.height * .5);
+										break;
+									case 2:
+										dh = -tile.height;
+										break;
+									}
 								}
-							}
-							var wh;
-							if(hasPivot1) {
-								wh = tile.dx;
-							} else {
-								switch(hAlignCapture2._hx_index) {
-								case 0:
-									wh = 0.;
-									break;
-								case 1:
-									wh = -tile.width;
-									break;
-								case 2:
-									wh = -(tile.width * .5);
-									break;
+								var wh;
+								if(hasPivot1) {
+									wh = tile.dx;
+								} else {
+									switch(hAlignCapture2._hx_index) {
+									case 0:
+										wh = 0.;
+										break;
+									case 1:
+										wh = -tile.width;
+										break;
+									case 2:
+										wh = -(tile.width * .5);
+										break;
+									}
 								}
+								bmp.set_tile(tile.sub(0,0,tile.width,tile.height,wh,dh));
 							}
-							bmp.set_tile(tile.sub(0,0,tile.width,tile.height,wh,dh));
+							if(((bmp) instanceof bh_base_FramedBitmap)) {
+								bmp.setFrame(frame,ax,ay);
+							}
 							if(tileSourceCapture1._hx_index == 3) {
 								var _g = tileSourceCapture1.type;
 								if(_g._hx_index == 5) {
@@ -42351,12 +44100,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 						pl.data = result.pixelLines.data;
 						pl.set_width(result.pixelLines.tile.width);
 						pl.set_height(result.pixelLines.tile.height);
-						var x = result.minX * pixelScaleCapture;
-						var y = result.minY * pixelScaleCapture;
-						pl.posChanged = true;
-						pl.x = x;
-						pl.posChanged = true;
-						pl.y = y;
+						pl.moveShapesTo(result.minX * pixelScaleCapture,result.minY * pixelScaleCapture);
 					},pxRefs,object);
 				}
 			}
@@ -42366,7 +44110,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var textRefs = [];
 			bh_multianim_MultiAnimBuilder.collectParamRefs(textDef.text,textRefs);
 			bh_multianim_MultiAnimBuilder.collectParamRefs(textDef.color,textRefs);
-			this.collectTextBoxRefs(textDef,textRefs);
+			this.collectTextBoxRefs(textDef,node,textRefs);
 			if(textRefs.length > 0) {
 				var t;
 				if(builtObject._hx_index == 4) {
@@ -42381,7 +44125,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					ctx.trackExpression(function() {
 						_gthis.applyTextAlignWidth(t,textDefCapture,nodeCapture,bh_multianim_MultiAnimParser.getGridCoordinateSystem(nodeCapture));
 						t.set_text(_gthis.resolveAsString(textDefCapture.text));
-						t.set_textColor(_gthis.resolveAsColorInteger(textDefCapture.color));
+						bh_base_HeapsUtils_setTextColor(t,_gthis.resolveAsColorInteger(textDefCapture.color));
 						if(textDefCapture.autoFitFonts != null) {
 							_gthis.applyAutoFit(t,textDefCapture,nodeCapture);
 						}
@@ -42423,7 +44167,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 				}
 			}
-			this.collectTextBoxRefs(textDef,textRefs);
+			this.collectTextBoxRefs(textDef,node,textRefs);
 			if(textRefs.length > 0) {
 				var t1;
 				if(builtObject._hx_index == 4) {
@@ -42439,7 +44183,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 						_gthis.applyTextAlignWidth(t1,textDefCapture1,nodeCapture1,bh_multianim_MultiAnimParser.getGridCoordinateSystem(nodeCapture1));
 						var rawText = _gthis.resolveAsString(textDefCapture1.text);
 						t1.set_text(bh_multianim_TextMarkupConverter.convert(rawText));
-						t1.set_textColor(_gthis.resolveAsColorInteger(textDefCapture1.color));
+						bh_base_HeapsUtils_setTextColor(t1,_gthis.resolveAsColorInteger(textDefCapture1.color));
 						if(textDefCapture1.styles != null) {
 							var ht = t1;
 							var _g = 0;
@@ -42504,12 +44248,12 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			break;
 		case 23:
 			var _g1 = _g.mode;
-			var _g1 = _g.fps;
 			var sheet = _g.sheet;
 			var tilename = _g.tilename;
 			var width = _g.width;
 			var height = _g.height;
 			var index = _g.index;
+			var fps = _g.fps;
 			var npRefs = [];
 			bh_multianim_MultiAnimBuilder.collectParamRefs(width,npRefs);
 			bh_multianim_MultiAnimBuilder.collectParamRefs(height,npRefs);
@@ -42519,7 +44263,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			if(index != null) {
 				bh_multianim_MultiAnimBuilder.collectParamRefs(index,srcRefs);
 			}
-			if(npRefs.length > 0 || srcRefs.length > 0) {
+			var fpsRefs = [];
+			if(fps != null) {
+				bh_multianim_MultiAnimBuilder.collectParamRefs(fps,fpsRefs);
+			}
+			if(npRefs.length > 0 || srcRefs.length > 0 || fpsRefs.length > 0) {
 				var sg;
 				if(builtObject._hx_index == 5) {
 					var sg1 = builtObject.s;
@@ -42528,6 +44276,15 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					sg = null;
 				}
 				if(sg != null) {
+					if(fpsRefs.length > 0 && ((sg) instanceof bh_base_AnimatedScaleGrid)) {
+						var anim = sg;
+						var fpsCapture = fps;
+						ctx.trackExpression(function() {
+							if(fpsCapture != null) {
+								anim.fps = _gthis.resolveAsNumber(fpsCapture);
+							}
+						},fpsRefs,object);
+					}
 					if(npRefs.length > 0) {
 						var wCapture2 = width;
 						var hCapture2 = height;
@@ -42670,15 +44427,22 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var nodeCapture2 = node;
 				var gcs = bh_multianim_MultiAnimParser.getGridCoordinateSystem(node);
 				var hcs = bh_multianim_MultiAnimParser.getHexCoordinateSystem(node);
+				var pixelLines;
+				if(builtObject._hx_index == 1) {
+					var pl1 = builtObject.t;
+					pixelLines = pl1;
+				} else {
+					pixelLines = null;
+				}
 				ctx.trackExpression(function() {
 					var prev = _gthis.currentNode;
 					_gthis.currentNode = nodeCapture2;
 					try {
 						var p = _gthis.calculatePosition(posCapture,gcs,hcs);
-						var v = p.x + offsetX;
+						var v = p.x + offsetX + (pixelLines == null ? 0 : pixelLines.shapesX);
 						object.posChanged = true;
 						object.x = v;
-						var v = p.y + offsetY;
+						var v = p.y + offsetY + (pixelLines == null ? 0 : pixelLines.shapesY);
 						object.posChanged = true;
 						object.y = v;
 					} catch( _g ) {
@@ -43445,13 +45209,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor = this.resolveAsColorInteger(color);
 				switch(style._hx_index) {
 				case 0:
-					g.beginFill(resolvedColor);
+					g.beginFill(resolvedColor,(resolvedColor >>> 24 & 255) / 255.0);
 					g.drawRect(elementPos.x,elementPos.y,this.resolveAsNumber(width),this.resolveAsNumber(height));
 					g.endFill();
 					break;
 				case 1:
 					var lw = style.width;
-					g.lineStyle(this.resolveAsNumber(lw),resolvedColor);
+					g.lineStyle(this.resolveAsNumber(lw),resolvedColor,(resolvedColor >>> 24 & 255) / 255.0);
 					g.drawRect(elementPos.x,elementPos.y,this.resolveAsNumber(width),this.resolveAsNumber(height));
 					g.lineStyle();
 					break;
@@ -43464,11 +45228,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor1 = this.resolveAsColorInteger(color1);
 				switch(style1._hx_index) {
 				case 0:
-					g.beginFill(resolvedColor1);
+					g.beginFill(resolvedColor1,(resolvedColor1 >>> 24 & 255) / 255.0);
 					break;
 				case 1:
 					var lw1 = style1.width;
-					g.lineStyle(this.resolveAsNumber(lw1),resolvedColor1);
+					g.lineStyle(this.resolveAsNumber(lw1),resolvedColor1,(resolvedColor1 >>> 24 & 255) / 255.0);
 					break;
 				}
 				if(points.length > 0) {
@@ -43505,13 +45269,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor2 = this.resolveAsColorInteger(color2);
 				switch(style2._hx_index) {
 				case 0:
-					g.beginFill(resolvedColor2);
+					g.beginFill(resolvedColor2,(resolvedColor2 >>> 24 & 255) / 255.0);
 					g.drawCircle(elementPos.x,elementPos.y,this.resolveAsNumber(radius));
 					g.endFill();
 					break;
 				case 1:
 					var lw2 = style2.width;
-					g.lineStyle(this.resolveAsNumber(lw2),resolvedColor2);
+					g.lineStyle(this.resolveAsNumber(lw2),resolvedColor2,(resolvedColor2 >>> 24 & 255) / 255.0);
 					g.drawCircle(elementPos.x,elementPos.y,this.resolveAsNumber(radius));
 					g.lineStyle();
 					break;
@@ -43525,13 +45289,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor3 = this.resolveAsColorInteger(color3);
 				switch(style3._hx_index) {
 				case 0:
-					g.beginFill(resolvedColor3);
+					g.beginFill(resolvedColor3,(resolvedColor3 >>> 24 & 255) / 255.0);
 					g.drawEllipse(elementPos.x,elementPos.y,this.resolveAsNumber(width1),this.resolveAsNumber(height1));
 					g.endFill();
 					break;
 				case 1:
 					var lw3 = style3.width;
-					g.lineStyle(this.resolveAsNumber(lw3),resolvedColor3);
+					g.lineStyle(this.resolveAsNumber(lw3),resolvedColor3,(resolvedColor3 >>> 24 & 255) / 255.0);
 					g.drawEllipse(elementPos.x,elementPos.y,this.resolveAsNumber(width1),this.resolveAsNumber(height1));
 					g.lineStyle();
 					break;
@@ -43546,13 +45310,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor4 = this.resolveAsColorInteger(color4);
 				switch(style4._hx_index) {
 				case 0:
-					g.lineStyle(1.0,resolvedColor4);
+					g.lineStyle(1.0,resolvedColor4,(resolvedColor4 >>> 24 & 255) / 255.0);
 					g.drawPie(elementPos.x,elementPos.y,this.resolveAsNumber(radius1),this.resolveAsNumber(startAngle) * 3.14159265358979323 / 180.0,this.resolveAsNumber(arcAngle) * 3.14159265358979323 / 180.0);
 					g.lineStyle();
 					break;
 				case 1:
 					var lw4 = style4.width;
-					g.lineStyle(this.resolveAsNumber(lw4),resolvedColor4);
+					g.lineStyle(this.resolveAsNumber(lw4),resolvedColor4,(resolvedColor4 >>> 24 & 255) / 255.0);
 					g.drawPie(elementPos.x,elementPos.y,this.resolveAsNumber(radius1),this.resolveAsNumber(startAngle) * 3.14159265358979323 / 180.0,this.resolveAsNumber(arcAngle) * 3.14159265358979323 / 180.0);
 					g.lineStyle();
 					break;
@@ -43568,13 +45332,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var rad = this.resolveAsNumber(radius2);
 				switch(style5._hx_index) {
 				case 0:
-					g.beginFill(resolvedColor5);
+					g.beginFill(resolvedColor5,(resolvedColor5 >>> 24 & 255) / 255.0);
 					g.drawRoundedRect(elementPos.x,elementPos.y,this.resolveAsNumber(width2),this.resolveAsNumber(height2),rad);
 					g.endFill();
 					break;
 				case 1:
 					var lw5 = style5.width;
-					g.lineStyle(this.resolveAsNumber(lw5),resolvedColor5);
+					g.lineStyle(this.resolveAsNumber(lw5),resolvedColor5,(resolvedColor5 >>> 24 & 255) / 255.0);
 					bh_base_HeapsUtils_strokeRoundedRect(g,elementPos.x,elementPos.y,this.resolveAsNumber(width2),this.resolveAsNumber(height2),rad);
 					g.lineStyle();
 					break;
@@ -43588,7 +45352,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var resolvedColor6 = this.resolveAsColorInteger(color6);
 				var startPos = this.calculatePosition(start,gridCoordinateSystem,hexCoordinateSystem);
 				var endPos = this.calculatePosition(end,gridCoordinateSystem,hexCoordinateSystem);
-				g.lineStyle(this.resolveAsNumber(lineWidth),resolvedColor6);
+				g.lineStyle(this.resolveAsNumber(lineWidth),resolvedColor6,(resolvedColor6 >>> 24 & 255) / 255.0);
 				var x1 = elementPos.x + startPos.x;
 				var y1 = elementPos.y + startPos.y;
 				g.flush();
@@ -43786,50 +45550,55 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var hAlign = _g.hAlign;
 			var vAlign = _g.vAlign;
 			var tile = this.loadTileSource(tileSource);
-			var height = tile.height;
-			var width = tile.width;
-			var hasPivot;
-			if(tileSource._hx_index == 6) {
-				var _g1 = tileSource.pivotX;
-				var _g1 = tileSource.pivotY;
-				var _g1 = tileSource.inner;
-				hasPivot = true;
+			var frame = this.framedSheetFrame(tileSource);
+			if(frame != null) {
+				tile = bh_base_FramedBitmap.placed(tile,frame,bh_multianim_MultiAnimBuilder.frameAnchorX(tileSource,hAlign),bh_multianim_MultiAnimBuilder.frameAnchorY(tileSource,vAlign));
 			} else {
-				hasPivot = false;
-			}
-			var dh;
-			if(hasPivot) {
-				dh = tile.dy;
-			} else {
-				switch(vAlign._hx_index) {
-				case 0:
-					dh = 0.;
-					break;
-				case 1:
-					dh = -(height * .5);
-					break;
-				case 2:
-					dh = -height;
-					break;
+				var height = tile.height;
+				var width = tile.width;
+				var hasPivot;
+				if(tileSource._hx_index == 6) {
+					var _g1 = tileSource.pivotX;
+					var _g1 = tileSource.pivotY;
+					var _g1 = tileSource.inner;
+					hasPivot = true;
+				} else {
+					hasPivot = false;
 				}
-			}
-			var wh;
-			if(hasPivot) {
-				wh = tile.dx;
-			} else {
-				switch(hAlign._hx_index) {
-				case 0:
-					wh = 0.;
-					break;
-				case 1:
-					wh = -width;
-					break;
-				case 2:
-					wh = -(width * .5);
-					break;
+				var dh;
+				if(hasPivot) {
+					dh = tile.dy;
+				} else {
+					switch(vAlign._hx_index) {
+					case 0:
+						dh = 0.;
+						break;
+					case 1:
+						dh = -(height * .5);
+						break;
+					case 2:
+						dh = -height;
+						break;
+					}
 				}
+				var wh;
+				if(hasPivot) {
+					wh = tile.dx;
+				} else {
+					switch(hAlign._hx_index) {
+					case 0:
+						wh = 0.;
+						break;
+					case 1:
+						wh = -width;
+						break;
+					case 2:
+						wh = -(width * .5);
+						break;
+					}
+				}
+				tile = tile.sub(0,0,width,height,wh,dh);
 			}
-			tile = tile.sub(0,0,width,height,wh,dh);
 			tileGroupTile = tile;
 			break;
 		case 3:
@@ -43855,7 +45624,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var gridCoordinateSystem1 = bh_multianim_MultiAnimParser.getGridCoordinateSystem(node);
 				var hexCoordinateSystem1 = bh_multianim_MultiAnimParser.getHexCoordinateSystem(node);
 				this.setTileGroupRepeatIterationParams(varName,repeatType,info,count);
-				var resolvedChildren = this.resolveConditionalChildren(node.children);
+				var resolvedChildren = this.resolveConditionalChildren(node.children,true);
 				var layoutPt = iterator != null ? iterator.next() : null;
 				var _g3 = 0;
 				while(_g3 < resolvedChildren.length) {
@@ -43945,7 +45714,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 					this.setTileGroupRepeatIterationParams(varNameX,repeatTypeX,xInfo,xCount);
 					this.setTileGroupRepeatIterationParams(varNameY,repeatTypeY,yInfo,yCount);
-					var resolvedChildren = this.resolveConditionalChildren(node.children);
+					var resolvedChildren = this.resolveConditionalChildren(node.children,true);
 					var _g13 = 0;
 					while(_g13 < resolvedChildren.length) {
 						var childNode = resolvedChildren[_g13];
@@ -44011,7 +45780,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		}
 		this.addToTileGroup(node,currentPos,tileGroupTile,tileGroup);
 		if(!skipChildren) {
-			var resolvedChildren = this.resolveConditionalChildren(node.children);
+			var resolvedChildren = this.resolveConditionalChildren(node.children,true);
 			var _g = 0;
 			while(_g < resolvedChildren.length) {
 				var childNode = resolvedChildren[_g];
@@ -44468,51 +46237,65 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var hAlign = _g.hAlign;
 			var vAlign = _g.vAlign;
 			var tile = this.loadTileSource(tileSource);
-			var height = tile.height;
-			var width = tile.width;
-			var hasPivot;
-			if(tileSource._hx_index == 6) {
-				var _g1 = tileSource.pivotX;
-				var _g1 = tileSource.pivotY;
-				var _g1 = tileSource.inner;
-				hasPivot = true;
+			var frame = this.framedSheetFrame(tileSource);
+			var ax = bh_multianim_MultiAnimBuilder.frameAnchorX(tileSource,hAlign);
+			var ay = bh_multianim_MultiAnimBuilder.frameAnchorY(tileSource,vAlign);
+			if(frame != null) {
+				tile = bh_base_FramedBitmap.placed(tile,frame,ax,ay);
 			} else {
-				hasPivot = false;
-			}
-			var dh;
-			if(hasPivot) {
-				dh = tile.dy;
-			} else {
-				switch(vAlign._hx_index) {
-				case 0:
-					dh = 0.;
-					break;
-				case 1:
-					dh = -(height * .5);
-					break;
-				case 2:
-					dh = -height;
-					break;
+				var height = tile.height;
+				var width = tile.width;
+				var hasPivot;
+				if(tileSource._hx_index == 6) {
+					var _g1 = tileSource.pivotX;
+					var _g1 = tileSource.pivotY;
+					var _g1 = tileSource.inner;
+					hasPivot = true;
+				} else {
+					hasPivot = false;
 				}
-			}
-			var wh;
-			if(hasPivot) {
-				wh = tile.dx;
-			} else {
-				switch(hAlign._hx_index) {
-				case 0:
-					wh = 0.;
-					break;
-				case 1:
-					wh = -width;
-					break;
-				case 2:
-					wh = -(width * .5);
-					break;
+				var dh;
+				if(hasPivot) {
+					dh = tile.dy;
+				} else {
+					switch(vAlign._hx_index) {
+					case 0:
+						dh = 0.;
+						break;
+					case 1:
+						dh = -(height * .5);
+						break;
+					case 2:
+						dh = -height;
+						break;
+					}
 				}
+				var wh;
+				if(hasPivot) {
+					wh = tile.dx;
+				} else {
+					switch(hAlign._hx_index) {
+					case 0:
+						wh = 0.;
+						break;
+					case 1:
+						wh = -width;
+						break;
+					case 2:
+						wh = -(width * .5);
+						break;
+					}
+				}
+				tile = tile.sub(0,0,width,height,wh,dh);
 			}
-			tile = tile.sub(0,0,width,height,wh,dh);
-			var b = new h2d_Bitmap(tile);
+			var b;
+			if(bh_multianim_MultiAnimBuilder.isSheetSource(tileSource)) {
+				var fb = new bh_base_FramedBitmap(tile);
+				fb.setFrame(frame,ax,ay);
+				b = fb;
+			} else {
+				b = new h2d_Bitmap(tile);
+			}
 			if(tileSource._hx_index == 3) {
 				var _g1 = tileSource.type;
 				if(_g1._hx_index == 5) {
@@ -44614,11 +46397,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var shapes = _g.shapes;
 			var pixelsResult = this.drawPixels(shapes,gridCoordinateSystem,hexCoordinateSystem);
 			var pixelScale = node.scale != null ? this.resolveAsNumber(node.scale) : 1.0;
-			var _this = pixelsResult.pixelLines;
-			_this.posChanged = true;
-			_this.x = pixelsResult.minX * pixelScale;
-			_this.posChanged = true;
-			_this.y = pixelsResult.minY * pixelScale;
+			pixelsResult.pixelLines.moveShapesTo(pixelsResult.minX * pixelScale,pixelsResult.minY * pixelScale);
 			builtObject = bh_multianim_BuiltHeapsComponent.Pixels(pixelsResult.pixelLines);
 			break;
 		case 7:
@@ -44650,7 +46429,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			if(textDef.dropShadowXY != null) {
 				t.dropShadow = { dx : textDef.dropShadowXY.x, dy : textDef.dropShadowXY.y, color : textDef.dropShadowColor, alpha : textDef.dropShadowAlpha};
 			}
-			t.set_textColor(this.resolveAsColorInteger(textDef.color));
+			bh_base_HeapsUtils_setTextColor(t,this.resolveAsColorInteger(textDef.color));
 			t.set_text(this.resolveAsString(textDef.text));
 			if(textDef.autoFitFonts != null) {
 				this.applyAutoFit(t,textDef,node);
@@ -44730,7 +46509,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			if(textDef.dropShadowXY != null) {
 				ht.dropShadow = { dx : textDef.dropShadowXY.x, dy : textDef.dropShadowXY.y, color : textDef.dropShadowColor, alpha : textDef.dropShadowAlpha};
 			}
-			ht.set_textColor(this.resolveAsColorInteger(textDef.color));
+			bh_base_HeapsUtils_setTextColor(ht,this.resolveAsColorInteger(textDef.color));
 			var rawText = this.resolveAsString(textDef.text);
 			ht.set_text(bh_multianim_TextMarkupConverter.convert(rawText));
 			if(textDef.autoFitFonts != null) {
@@ -44775,7 +46554,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			if(current == null) {
 				throw new bh_multianim_BuilderError("apply not allowed as root node",node,null);
 			}
-			if(this.incrementalMode && this.incrementalContext != null) {
+			if(this.incrementalMode && this.incrementalContext != null && !this.suppressConditionalTracking) {
 				this.incrementalContext.captureApplyBaseline(current);
 				if(nodeVisible) {
 					var pos = this.calculatePosition(node.pos,bh_multianim_MultiAnimParser.getGridCoordinateSystem(node),bh_multianim_MultiAnimParser.getHexCoordinateSystem(node));
@@ -44972,7 +46751,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 				}
 				var condParamCount = added;
-				if(countParamCount == 0 && condParamCount > 0) {
+				if(countParamCount > 0 || condParamCount > 0) {
 					var bodyRefs = [];
 					bh_multianim_MultiAnimBuilder.collectSubtreeParamRefs(node.children,bodyRefs);
 					var added = 0;
@@ -45707,7 +47486,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var countParamCount = n;
 				bh_multianim_MultiAnimBuilder.collectChildConditionalParamRefs(node.children,repeatParamRefs);
 				var builtObject1;
-				if(countParamCount == 0) {
+				if(countParamCount <= 0) {
 					var n = 0;
 					var _g1 = 0;
 					var _g2 = _gthis.expandFinalAliases(repeatParamRefs);
@@ -45720,7 +47499,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 					builtObject1 = n > 0;
 				} else {
-					builtObject1 = false;
+					builtObject1 = true;
 				}
 				if(builtObject1) {
 					var bodyRefs = [];
@@ -46098,12 +47877,18 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			}
 			var forwardingCtx = this.incrementalMode && this.incrementalContext != null ? this.incrementalContext : null;
 			var linkCtx = forwardingCtx != null ? forwardingCtx : this.incrementalContext != null ? this.incrementalContext : this.hostContext;
-			var enclosingTweens = linkCtx != null && linkCtx.tweenManager != null ? linkCtx.tweenManager : this.tweenManager;
-			if(enclosingTweens != null && result.incrementalContext != null && result.incrementalContext.tweenManager == null) {
+			var unlinked = linkCtx == null ? this.unlinkedTweens : null;
+			var enclosingTweens = linkCtx != null && linkCtx.tweenManager != null ? linkCtx.tweenManager : unlinked != null ? unlinked : this.tweenManager;
+			if(enclosingTweens != null && result.incrementalContext != null && (unlinked != null || result.incrementalContext.tweenManager == null)) {
 				result.setTweenManager(enclosingTweens);
 			}
 			if(linkCtx != null && result.incrementalContext != null) {
 				result.incrementalContext.parentContext = linkCtx;
+			} else {
+				var relay = this.unlinkedRebuilt;
+				if(relay != null && result.incrementalContext != null) {
+					result.incrementalContext.addRebuildListener(relay);
+				}
 			}
 			var refScope = null;
 			if(forwardingCtx != null) {
@@ -46550,6 +48335,10 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var pos = this.calculatePosition(node.pos,bh_multianim_MultiAnimParser.getGridCoordinateSystem(node),bh_multianim_MultiAnimParser.getHexCoordinateSystem(node));
 		this.addPosition(object,pos.x,pos.y);
 		this.applyExtendedFormProperties(object,node);
+		var smooth = bh_multianim_MultiAnimBuilder.effectiveSmooth(node);
+		if(smooth != null) {
+			bh_base_SmoothTools.apply(object,smooth);
+		}
 		var shaderSink = this.armShaderSink;
 		if(shaderSink != null && (node.filter != null || bh_multianim_MultiAnimBuilder.isShaderGround(node))) {
 			shaderSink.push({ node : node, object : object, refs : null});
@@ -46616,7 +48405,12 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				slotIncrementalCtx = new bh_multianim_IncrementalUpdateContext(this,mergedParams,builderParams,node);
 				slotIncrementalCtx.rootObject = object;
 				slotIncrementalCtx.parentContext = slotHostCtx;
-				var slotTweens = this.tweenManager != null ? this.tweenManager : slotHostCtx != null ? slotHostCtx.tweenManager : null;
+				var relay = this.unlinkedRebuilt;
+				if(slotHostCtx == null && relay != null) {
+					slotIncrementalCtx.addRebuildListener(relay);
+				}
+				var unlinked = slotHostCtx == null ? this.unlinkedTweens : null;
+				var slotTweens = unlinked != null ? unlinked : this.tweenManager != null ? this.tweenManager : slotHostCtx != null ? slotHostCtx.tweenManager : null;
 				if(slotTweens != null) {
 					slotIncrementalCtx.setTweenManager(slotTweens);
 				}
@@ -46625,7 +48419,16 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			}
 		}
 		if(!skipChildren) {
-			var resolvedChildren = this.resolveConditionalChildren(node.children);
+			var bakedOnce;
+			if(selectedBuildMode == null) {
+				bakedOnce = false;
+			} else if(selectedBuildMode._hx_index == 3) {
+				var _g = selectedBuildMode.tg;
+				bakedOnce = true;
+			} else {
+				bakedOnce = false;
+			}
+			var resolvedChildren = this.resolveConditionalChildren(node.children,bakedOnce);
 			var losingChainArms = this.incrementalMode && !this.suppressConditionalTracking ? this.computeLosingChainArms(resolvedChildren) : null;
 			var _g = 0;
 			var _g1 = resolvedChildren.length;
@@ -47138,7 +48941,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				this.validateTileGroupSubtree(child,[]);
 			}
 			var _g = 0;
-			var _g1 = this.resolveConditionalChildren(rootNode.children);
+			var _g1 = this.resolveConditionalChildren(rootNode.children,true);
 			while(_g < _g1.length) {
 				var child = _g1[_g];
 				++_g;
@@ -48619,8 +50422,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 						while(_g2 < frames.length) {
 							var f = frames[_g2];
 							++_g2;
-							if(f.width != w || f.height != h1) {
-								throw new bh_multianim_BuilderError("tileset " + def.tileset + (": cell " + cell[0] + " is ") + sized.width + "x" + sized.height + " cells, " + w + ("x" + h1 + " pixels, but sheet " + sheet + " draws it ") + f.width + "x" + f.height,node,"tilemap_cell_size");
+							if(f.width != w || f.height < h1) {
+								throw new bh_multianim_BuilderError("tileset " + def.tileset + (": cell " + cell[0] + " is ") + sized.width + "x" + sized.height + " cells, " + w + ("x" + h1 + " pixels (as wide, at least as tall), but sheet " + sheet + " draws it ") + f.width + "x" + f.height,node,"tilemap_cell_size");
 							}
 						}
 					}
@@ -48842,7 +50645,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					continue;
 				}
 				var where = explicitMapping != null ? "mapping: has no entry for it" : source.desc + " does not provide it";
-				var hint = format == bh_multianim_AutotileFormat.Blob47 || format == bh_multianim_AutotileFormat.Hex64 ? " (or set allowPartialMapping: true to use the closest mapped tile)" : "";
+				var hint = !partial && (format == bh_multianim_AutotileFormat.Blob47 || format == bh_multianim_AutotileFormat.Hex64) ? " (or set allowPartialMapping: true to use the closest mapped tile)" : "";
 				throw new bh_multianim_BuilderError("autotile \"" + name + "\": no tile for " + formatName + " index " + i + " - " + where + hint,node,"autotile_missing_tile");
 			}
 			var variants = [];
@@ -48887,6 +50690,18 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		return tiles;
 	}
 	,resolveAutotileSource: function(name,node,def,tileSize) {
+		var rpg = def.rpgmaker;
+		if(rpg != null) {
+			var assembled = this.rpgMakerTiles(name,node,def,rpg,tileSize);
+			return { count : assembled.length, exact : true, desc : "rpgmaker:", get : function(j) {
+				var t = assembled[j];
+				if(t == null) {
+					return null;
+				} else {
+					return bh_base_TileMap.tileFrame(t);
+				}
+			}};
+		}
 		var _g = def.source;
 		switch(_g._hx_index) {
 		case 0:
@@ -48962,6 +50777,93 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				}
 			}};
 		}
+	}
+	,rpgMakerTiles: function(name,node,def,rpg,tileSize) {
+		var source;
+		var _g = def.source;
+		switch(_g._hx_index) {
+		case 1:
+			var sheetRef = _g.sheet;
+			var tileName = _g.name;
+			var sheetName = this.resolveAsString(sheetRef);
+			var nameStr = this.resolveAsString(tileName);
+			var atlas = this.getOrLoadSheet(sheetName);
+			var frames = atlas.getAnim(nameStr);
+			var first = frames == null || frames.length == 0 ? null : frames[0];
+			if(first == null) {
+				throw new bh_multianim_BuilderError("autotile \"" + name + "\": sheet \"" + sheetName + "\" has no tile \"" + nameStr + "\"",node,"autotile_missing_tile");
+			}
+			var path = atlas.pagePathOf(first.tile);
+			if(path == null) {
+				throw new bh_multianim_BuilderError("autotile \"" + name + "\": the image of sheet \"" + sheetName + "\" is not known, so its rpgmaker block cannot be read: use file:",node,"autotile_missing_tile");
+			}
+			source = { path : path, x : first.tile.x | 0, y : first.tile.y | 0, w : first.tile.width | 0, h : first.tile.height | 0};
+			break;
+		case 2:
+			var filename = _g.filename;
+			source = { path : this.resolveAsString(filename), x : 0, y : 0, w : -1, h : -1};
+			break;
+		default:
+			throw new bh_multianim_BuilderError("autotile \"" + name + "\": rpgmaker: reads a file: or a sheet: with name:",node,null);
+		}
+		var sheet = this.resourceLoader.loadHXDResource(source.path).toImage().getPixels();
+		sheet.convert(hxd_PixelFormat.BGRA);
+		var sheetW = source.w < 0 ? sheet.width : source.w;
+		var sheetH = source.h < 0 ? sheet.height : source.h;
+		var q = tileSize / 2 | 0;
+		var rows;
+		switch(rpg.kind._hx_index) {
+		case 0:
+			rows = 3;
+			break;
+		case 1:
+			rows = 2;
+			break;
+		case 2:
+			rows = 1;
+			break;
+		}
+		var bx = rpg.blockX * tileSize;
+		var by = rpg.blockY * tileSize;
+		if(bx + 2 * tileSize > sheetW || by + rows * tileSize > sheetH) {
+			throw new bh_multianim_BuilderError("autotile \"" + name + "\": its rpgmaker block at " + rpg.blockX + ", " + rpg.blockY + (" (2 x " + rows + " tiles of " + tileSize + " px) runs past the sheet (") + sheetW + " x " + sheetH + " px)",node,"autotile_region");
+		}
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < 47) {
+			var _ = _g1++;
+			_g.push(-1);
+		}
+		var masks = _g;
+		var _g = 0;
+		while(_g < 256) {
+			var m = _g++;
+			var i = bh_base_Autotile.getBlob47Index(m);
+			if(masks[i] < 0) {
+				masks[i] = m;
+			}
+		}
+		var out = hxd_Pixels.alloc(8 * tileSize,6 * tileSize,hxd_PixelFormat.BGRA);
+		var _g = 0;
+		var _g1 = masks.length;
+		while(_g < _g1) {
+			var i = _g++;
+			var _g2 = 0;
+			while(_g2 < 4) {
+				var quarter = _g2++;
+				var piece = bh_multianim_MultiAnimBuilder.rpgMakerPiece(rpg.kind,quarter,masks[i]);
+				out.blit(i % 8 * tileSize + quarter % 2 * q,(i / 8 | 0) * tileSize + (quarter / 2 | 0) * q,sheet,source.x + bx + piece[0] * q,source.y + by + piece[1] * q,q,q);
+			}
+		}
+		var page = h2d_Tile.fromPixels(out);
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = masks.length;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			_g.push(page.sub(i % 8 * tileSize,(i / 8 | 0) * tileSize,tileSize,tileSize));
+		}
+		return _g;
 	}
 	,resolveAutotileRegion: function(name,node,def,base,tileSize) {
 		var imageW = base.width | 0;
@@ -49296,6 +51198,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		}
 	}
 	,resolveRefArguments: function(target,name,parameters,refBuilderParams) {
+		var _gthis = this;
 		var targetNode = target.multiParserResult.nodes.h[name];
 		if(parameters == null || targetNode == null) {
 			return parameters;
@@ -49322,7 +51225,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				if(def != null && js_Boot.__instanceof(value,bh_multianim_ReferenceableValue)) {
 					var ref = value;
 					var value1 = bh_multianim_MultiAnimParser.dynamicValueToIndex(key1,def.type,this.resolveAsParameterType(ref,def.type,targetNode),function(s) {
-						throw haxe_Exception.thrown(s);
+						throw new bh_multianim_BuilderError(s,_gthis.currentNode,"invalid_param_value");
 					});
 					resolved.h[key1] = value1;
 				} else {
@@ -49404,7 +51307,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					var type1 = type;
 					var resolved = resolveReferenceableValue(ref,type1);
 					var value1 = bh_multianim_MultiAnimParser.dynamicValueToIndex(key1,type1,resolved,function(s) {
-						throw haxe_Exception.thrown(s);
+						throw new bh_multianim_BuilderError(s,_gthis.currentNode,"invalid_param_value");
 					});
 					retVal.h[key1] = value1;
 				} else {
@@ -49426,7 +51329,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 					var type3 = type2;
 					var value2 = bh_multianim_MultiAnimParser.dynamicValueToIndex(key1,type3,value,function(s) {
-						throw haxe_Exception.thrown(s);
+						throw new bh_multianim_BuilderError(s,_gthis.currentNode,"invalid_param_value");
 					});
 					retVal.h[key1] = value2;
 				}
@@ -49483,7 +51386,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					var type2 = type1;
 					var resolved = resolveReferenceableValue(ref,type2);
 					var value1 = bh_multianim_MultiAnimParser.dynamicValueToIndex(key1,type2,resolved,function(s) {
-						throw haxe_Exception.thrown(s);
+						throw new bh_multianim_BuilderError(s,_gthis.currentNode,"invalid_param_value");
 					});
 					retVal.h[key1] = value1;
 				} else {
@@ -49505,7 +51408,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					}
 					var type4 = type3;
 					var value2 = bh_multianim_MultiAnimParser.dynamicValueToIndex(key1,type4,value,function(s) {
-						throw haxe_Exception.thrown(s);
+						throw new bh_multianim_BuilderError(s,_gthis.currentNode,"invalid_param_value");
 					});
 					retVal.h[key1] = value2;
 				}
@@ -49684,11 +51587,15 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var savedSink = this.armShaderSink;
 			var recorded = sink != null ? [] : null;
 			var parentBP = this.builderParams;
+			var savedUnlinked = this.unlinkedRebuilt;
+			var savedUnlinkedTweens = this.unlinkedTweens;
 			this.pushBuilderState();
 			try {
 				var bp = this.enterSwitchArmState(progNode,switchNode,parentParams,parentBP);
 				var ir = sink != null ? sink.ir : { names : new haxe_ds_StringMap(), interactives : [], slots : [], dynamicRefs : new haxe_ds_StringMap(), htmlTextsWithLinks : []};
 				this.armShaderSink = recorded;
+				this.unlinkedRebuilt = sink != null ? sink.onChildRebuilt : null;
+				this.unlinkedTweens = sink != null ? sink.tweenManager : null;
 				var _g = 0;
 				var _g1 = this.resolveConditionalChildren(arm.children);
 				while(_g < _g1.length) {
@@ -49696,6 +51603,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					++_g;
 					this.build(child,bh_multianim__$MultiAnimBuilder_InternalBuildMode.ObjectMode(container),gridCS,hexCS,ir,bp);
 				}
+				this.unlinkedRebuilt = savedUnlinked;
+				this.unlinkedTweens = savedUnlinkedTweens;
 				this.armShaderSink = savedSink;
 				if(sink != null && recorded != null) {
 					sink.inPlace = this.armInPlaceOf(arm,recorded);
@@ -49703,6 +51612,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				this.popBuilderState();
 			} catch( _g ) {
 				var e = haxe_Exception.caught(_g).unwrap();
+				this.unlinkedRebuilt = savedUnlinked;
+				this.unlinkedTweens = savedUnlinkedTweens;
 				this.armShaderSink = savedSink;
 				this.popBuilderState();
 				throw haxe_Exception.thrown(e);
@@ -50591,6 +52502,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var parentBP = this.builderParams;
 		var gridCS = bh_multianim_MultiAnimParser.getGridCoordinateSystem(node);
 		var hexCS = bh_multianim_MultiAnimParser.getHexCoordinateSystem(node);
+		var savedUnlinked = this.unlinkedRebuilt;
+		var savedUnlinkedTweens = this.unlinkedTweens;
 		this.pushBuilderState();
 		try {
 			var resolvedParams = new haxe_ds_StringMap();
@@ -50623,7 +52536,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			this.builderParams = bp;
 			var parent = into != null ? into : new h2d_Object();
 			var ir = sink != null ? sink.ir : { names : new haxe_ds_StringMap(), interactives : [], slots : [], dynamicRefs : new haxe_ds_StringMap(), htmlTextsWithLinks : []};
+			this.unlinkedRebuilt = sink != null ? sink.onChildRebuilt : null;
+			this.unlinkedTweens = sink != null ? sink.tweenManager : null;
 			this.build(node,bh_multianim__$MultiAnimBuilder_InternalBuildMode.ObjectMode(parent),gridCS,hexCS,ir,bp);
+			this.unlinkedRebuilt = savedUnlinked;
+			this.unlinkedTweens = savedUnlinkedTweens;
 			this.popBuilderState();
 			if(into != null) {
 				return null;
@@ -50634,6 +52551,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			}
 		} catch( _g ) {
 			var e = haxe_Exception.caught(_g).unwrap();
+			this.unlinkedRebuilt = savedUnlinked;
+			this.unlinkedTweens = savedUnlinkedTweens;
 			this.popBuilderState();
 			throw haxe_Exception.thrown(e);
 		}
@@ -50977,7 +52896,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					tl = [];
 					contents.h[entry.name] = tl;
 				}
-				tl[idx] = { t : t, width : origW, height : origH, offsetX : offsetX, offsetY : offsetY, split : split};
+				tl[idx] = { t : t, width : origW, height : origH, offsetX : offsetX, offsetY : offsetY, split : split, framed : entry.framed == true};
 			}
 			var h = contents.h;
 			var tl_h = h;
@@ -50990,7 +52909,20 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					tl.shift();
 				}
 			}
-			var inlineAtlas = new bh_base_InlineAtlas2(contents);
+			var pagePath;
+			var _g = atlas2Def.source;
+			switch(_g._hx_index) {
+			case 0:
+				var filename = _g.filename;
+				pagePath = this.resolveAsString(filename);
+				break;
+			case 1:
+				var sheetName = _g.sheetName;
+				var sheet = this.resourceLoader.loadSheet2(this.resolveAsString(sheetName));
+				pagePath = sheet == null ? null : sheet.pagePathOf(sourceTile);
+				break;
+			}
+			var inlineAtlas = new bh_base_InlineAtlas2(contents,pagePath);
 			this.inlineAtlases.h[name] = inlineAtlas;
 			return inlineAtlas;
 		} else {
@@ -51487,6 +53419,13 @@ var bh_multianim_AutotileSource = $hxEnums["bh.multianim.AutotileSource"] = { __
 };
 bh_multianim_AutotileSource.__constructs__ = [bh_multianim_AutotileSource.ATSAtlas,bh_multianim_AutotileSource.ATSAtlasIndexed,bh_multianim_AutotileSource.ATSFile,bh_multianim_AutotileSource.ATSTiles,bh_multianim_AutotileSource.ATSDemo];
 bh_multianim_AutotileSource.__empty_constructs__ = [];
+var bh_multianim_RpgMakerAutotile = $hxEnums["bh.multianim.RpgMakerAutotile"] = { __ename__:true,__constructs__:null
+	,RMFloor: {_hx_name:"RMFloor",_hx_index:0,__enum__:"bh.multianim.RpgMakerAutotile",toString:$estr}
+	,RMWall: {_hx_name:"RMWall",_hx_index:1,__enum__:"bh.multianim.RpgMakerAutotile",toString:$estr}
+	,RMWaterfall: {_hx_name:"RMWaterfall",_hx_index:2,__enum__:"bh.multianim.RpgMakerAutotile",toString:$estr}
+};
+bh_multianim_RpgMakerAutotile.__constructs__ = [bh_multianim_RpgMakerAutotile.RMFloor,bh_multianim_RpgMakerAutotile.RMWall,bh_multianim_RpgMakerAutotile.RMWaterfall];
+bh_multianim_RpgMakerAutotile.__empty_constructs__ = [bh_multianim_RpgMakerAutotile.RMFloor,bh_multianim_RpgMakerAutotile.RMWall,bh_multianim_RpgMakerAutotile.RMWaterfall];
 var bh_multianim_Atlas2Source = $hxEnums["bh.multianim.Atlas2Source"] = { __ename__:true,__constructs__:null
 	,A2SFile: ($_=function(filename) { return {_hx_index:0,filename:filename,__enum__:"bh.multianim.Atlas2Source",toString:$estr}; },$_._hx_name="A2SFile",$_.__params__ = ["filename"],$_)
 	,A2SSheet: ($_=function(sheetName) { return {_hx_index:1,sheetName:sheetName,__enum__:"bh.multianim.Atlas2Source",toString:$estr}; },$_._hx_name="A2SSheet",$_.__params__ = ["sheetName"],$_)
@@ -51532,13 +53471,14 @@ var bh_multianim_DataValueType = $hxEnums["bh.multianim.DataValueType"] = { __en
 	,DVTFloat: {_hx_name:"DVTFloat",_hx_index:1,__enum__:"bh.multianim.DataValueType",toString:$estr}
 	,DVTString: {_hx_name:"DVTString",_hx_index:2,__enum__:"bh.multianim.DataValueType",toString:$estr}
 	,DVTBool: {_hx_name:"DVTBool",_hx_index:3,__enum__:"bh.multianim.DataValueType",toString:$estr}
-	,DVTEnum: ($_=function(enumName) { return {_hx_index:4,enumName:enumName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTEnum",$_.__params__ = ["enumName"],$_)
-	,DVTRecord: ($_=function(recordName) { return {_hx_index:5,recordName:recordName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTRecord",$_.__params__ = ["recordName"],$_)
-	,DVTArray: ($_=function(elementType) { return {_hx_index:6,elementType:elementType,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTArray",$_.__params__ = ["elementType"],$_)
-	,DVTRef: ($_=function(recordName) { return {_hx_index:7,recordName:recordName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTRef",$_.__params__ = ["recordName"],$_)
+	,DVTColor: {_hx_name:"DVTColor",_hx_index:4,__enum__:"bh.multianim.DataValueType",toString:$estr}
+	,DVTEnum: ($_=function(enumName) { return {_hx_index:5,enumName:enumName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTEnum",$_.__params__ = ["enumName"],$_)
+	,DVTRecord: ($_=function(recordName) { return {_hx_index:6,recordName:recordName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTRecord",$_.__params__ = ["recordName"],$_)
+	,DVTArray: ($_=function(elementType) { return {_hx_index:7,elementType:elementType,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTArray",$_.__params__ = ["elementType"],$_)
+	,DVTRef: ($_=function(recordName) { return {_hx_index:8,recordName:recordName,__enum__:"bh.multianim.DataValueType",toString:$estr}; },$_._hx_name="DVTRef",$_.__params__ = ["recordName"],$_)
 };
-bh_multianim_DataValueType.__constructs__ = [bh_multianim_DataValueType.DVTInt,bh_multianim_DataValueType.DVTFloat,bh_multianim_DataValueType.DVTString,bh_multianim_DataValueType.DVTBool,bh_multianim_DataValueType.DVTEnum,bh_multianim_DataValueType.DVTRecord,bh_multianim_DataValueType.DVTArray,bh_multianim_DataValueType.DVTRef];
-bh_multianim_DataValueType.__empty_constructs__ = [bh_multianim_DataValueType.DVTInt,bh_multianim_DataValueType.DVTFloat,bh_multianim_DataValueType.DVTString,bh_multianim_DataValueType.DVTBool];
+bh_multianim_DataValueType.__constructs__ = [bh_multianim_DataValueType.DVTInt,bh_multianim_DataValueType.DVTFloat,bh_multianim_DataValueType.DVTString,bh_multianim_DataValueType.DVTBool,bh_multianim_DataValueType.DVTColor,bh_multianim_DataValueType.DVTEnum,bh_multianim_DataValueType.DVTRecord,bh_multianim_DataValueType.DVTArray,bh_multianim_DataValueType.DVTRef];
+bh_multianim_DataValueType.__empty_constructs__ = [bh_multianim_DataValueType.DVTInt,bh_multianim_DataValueType.DVTFloat,bh_multianim_DataValueType.DVTString,bh_multianim_DataValueType.DVTBool,bh_multianim_DataValueType.DVTColor];
 var bh_multianim_DataValue = $hxEnums["bh.multianim.DataValue"] = { __ename__:true,__constructs__:null
 	,DVInt: ($_=function(v) { return {_hx_index:0,v:v,__enum__:"bh.multianim.DataValue",toString:$estr}; },$_._hx_name="DVInt",$_.__params__ = ["v"],$_)
 	,DVFloat: ($_=function(v) { return {_hx_index:1,v:v,__enum__:"bh.multianim.DataValue",toString:$estr}; },$_._hx_name="DVFloat",$_.__params__ = ["v"],$_)
@@ -52178,6 +54118,9 @@ bh_multianim_MultiAnimParser.dynamicValueToIndex = function(name,type,value,err)
 		if(n == null) {
 			throw haxe_Exception.thrown(err("expected integer for range default"));
 		}
+		if(n < from || n > to) {
+			throw haxe_Exception.thrown(err("\"" + name + "\" is " + n + ", outside its range " + from + ".." + to));
+		}
 		return bh_multianim_ResolvedIndexParameters.Value(n);
 	case 6:
 		var f = parseFloat(s);
@@ -52199,6 +54142,9 @@ bh_multianim_MultiAnimParser.dynamicValueToIndex = function(name,type,value,err)
 		var n = Std.parseInt(s);
 		if(n == null) {
 			throw haxe_Exception.thrown(err("expected integer for default"));
+		}
+		if(type == bh_multianim_DefinitionType.PPTUnsignedInt && n < 0) {
+			throw haxe_Exception.thrown(err("\"" + name + "\" is " + n + ": a uint is not below 0"));
 		}
 		return bh_multianim_ResolvedIndexParameters.Value(n);
 	case 9:
@@ -52422,6 +54368,47 @@ function bh_multianim_MultiAnimParser_toh2dObject(builtHeapsComponent) {
 		return p;
 	}
 }
+var bh_multianim_ParamValues = function() { };
+$hxClasses["bh.multianim.ParamValues"] = bh_multianim_ParamValues;
+bh_multianim_ParamValues.__name__ = "bh.multianim.ParamValues";
+bh_multianim_ParamValues.refused = function(name,value,why) {
+	var shown = typeof(value) == "string" ? "\"" + Std.string(value) + "\"" : Std.string(value);
+	return new bh_multianim_BuilderError("setParameter(\"" + name + "\", " + shown + ") rejected: " + why,null,"invalid_param_value");
+};
+bh_multianim_ParamValues.toInt = function(name,value) {
+	if(typeof(value) == "number" && ((value | 0) === value)) {
+		return value;
+	}
+	if(typeof(value) == "number") {
+		return value | 0;
+	}
+	if(typeof(value) == "string") {
+		var p = Std.parseInt(value);
+		if(p != null) {
+			return p;
+		}
+	}
+	throw bh_multianim_ParamValues.refused(name,value,"not a whole number");
+};
+bh_multianim_ParamValues.toText = function(value) {
+	if(typeof(value) == "string") {
+		return value;
+	} else {
+		return Std.string(value);
+	}
+};
+bh_multianim_ParamValues.checkRange = function(name,n,from,to) {
+	if(n < from || n > to) {
+		throw bh_multianim_ParamValues.refused(name,n,"outside its range " + from + ".." + to);
+	}
+	return n;
+};
+bh_multianim_ParamValues.checkUnsigned = function(name,n) {
+	if(n < 0) {
+		throw bh_multianim_ParamValues.refused(name,n,"a uint is not below 0");
+	}
+	return n;
+};
 var bh_multianim_ParseUtils = function() { };
 $hxClasses["bh.multianim.ParseUtils"] = bh_multianim_ParseUtils;
 bh_multianim_ParseUtils.__name__ = "bh.multianim.ParseUtils";
@@ -52453,7 +54440,39 @@ bh_multianim_ParseUtils.int32OrNull = function(s) {
 	}
 	return value;
 };
+bh_multianim_ParseUtils.stringEscape = function(src,at,quote) {
+	if(at >= src.length) {
+		return null;
+	}
+	var c = HxOverrides.cca(src,at);
+	if(c == quote) {
+		return { text : String.fromCodePoint(quote), length : 1};
+	}
+	if(c == 92) {
+		return { text : "\\", length : 1};
+	}
+	if(c == 110) {
+		return { text : "\n", length : 1};
+	}
+	if(c == 117 && at + 4 < src.length) {
+		var code = 0;
+		var _g = 1;
+		while(_g < 5) {
+			var i = _g++;
+			var tmp = HxOverrides.cca(src,at + i);
+			var h = tmp != null ? tmp : 0;
+			var digit = h >= 48 && h <= 57 ? h - 48 : h >= 97 && h <= 102 ? h - 97 + 10 : h >= 65 && h <= 70 ? h - 65 + 10 : -1;
+			if(digit < 0) {
+				return null;
+			}
+			code = code * 16 + digit;
+		}
+		return { text : String.fromCodePoint(code), length : 5};
+	}
+	return null;
+};
 var bh_multianim_ProgrammableBuilder = function(resourceLoader) {
+	this.tweenManager = null;
 	this._builder = null;
 	this.resourceLoader = resourceLoader;
 };
@@ -52476,7 +54495,10 @@ bh_multianim_ProgrammableBuilder.collectInteractivesInto = function(obj,out) {
 	}
 };
 bh_multianim_ProgrammableBuilder.autoFitFirstFit = function(t,fonts,fitWidth,fitHeight) {
-	if(fitWidth != null && t.get_textWidth() <= fitWidth && (fitHeight == null || t.get_textHeight() <= fitHeight)) {
+	if(fitWidth == null) {
+		return;
+	}
+	if(t.get_textWidth() <= fitWidth && (fitHeight == null || t.get_textHeight() <= fitHeight)) {
 		return;
 	}
 	var _g = 0;
@@ -52490,6 +54512,9 @@ bh_multianim_ProgrammableBuilder.autoFitFirstFit = function(t,fonts,fitWidth,fit
 	}
 };
 bh_multianim_ProgrammableBuilder.autoFitFill = function(t,fonts,fitWidth,fitHeight) {
+	if(fitWidth == null) {
+		return;
+	}
 	var bestFont = null;
 	var bestWidth = -1;
 	var origFont = t.font;
@@ -52600,6 +54625,14 @@ bh_multianim_ShaderCatalog.find = function(name) {
 	}
 	return null;
 };
+var bh_multianim__$TextMarkupConverter_MarkupPieceKind = $hxEnums["bh.multianim._TextMarkupConverter.MarkupPieceKind"] = { __ename__:true,__constructs__:null
+	,MPText: {_hx_name:"MPText",_hx_index:0,__enum__:"bh.multianim._TextMarkupConverter.MarkupPieceKind",toString:$estr}
+	,MPRaw: {_hx_name:"MPRaw",_hx_index:1,__enum__:"bh.multianim._TextMarkupConverter.MarkupPieceKind",toString:$estr}
+	,MPOpen: {_hx_name:"MPOpen",_hx_index:2,__enum__:"bh.multianim._TextMarkupConverter.MarkupPieceKind",toString:$estr}
+	,MPClose: {_hx_name:"MPClose",_hx_index:3,__enum__:"bh.multianim._TextMarkupConverter.MarkupPieceKind",toString:$estr}
+};
+bh_multianim__$TextMarkupConverter_MarkupPieceKind.__constructs__ = [bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPText,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPRaw,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPOpen,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPClose];
+bh_multianim__$TextMarkupConverter_MarkupPieceKind.__empty_constructs__ = [bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPText,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPRaw,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPOpen,bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPClose];
 var bh_multianim_TextMarkupConverter = function() { };
 $hxClasses["bh.multianim.TextMarkupConverter"] = bh_multianim_TextMarkupConverter;
 bh_multianim_TextMarkupConverter.__name__ = "bh.multianim.TextMarkupConverter";
@@ -52611,69 +54644,118 @@ bh_multianim_TextMarkupConverter.convert = function(text) {
 	if(text.indexOf("[") < 0) {
 		return text;
 	}
-	var buf_b = "";
-	var tagStack = [];
+	var pieces = [];
+	var open = [];
+	var plain = new StringBuf();
+	var flushPlain = function() {
+		var s = plain.b;
+		if(s.length > 0) {
+			pieces.push({ kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPText, text : s, tag : null, matched : false});
+		}
+		plain = new StringBuf();
+	};
 	var i = 0;
 	var len = text.length;
 	while(i < len) {
 		var ch = HxOverrides.cca(text,i);
 		if(ch == 91 && i + 1 < len && HxOverrides.cca(text,i + 1) == 91) {
-			buf_b += "[";
+			plain.b += "[";
 			i += 2;
-		} else if(ch == 91) {
-			var closeIdx = text.indexOf("]",i + 1);
-			if(closeIdx < 0) {
-				buf_b += String.fromCodePoint(ch);
-				++i;
-				continue;
-			}
-			var tag = text.substring(i + 1,closeIdx);
-			if(tag == "br") {
-				buf_b += "<br/>";
-				i = closeIdx + 1;
-			} else if(tag == "/") {
-				if(tagStack.length > 0) {
-					var openTag = tagStack.pop();
-					buf_b += "</";
-					buf_b += openTag == null ? "null" : "" + openTag;
-					buf_b += ">";
-				}
-				i = closeIdx + 1;
-			} else if(StringTools.startsWith(tag,"img:")) {
-				var imgName = tag.substring(4);
-				buf_b += "<img src=\"";
-				buf_b += imgName == null ? "null" : "" + imgName;
-				buf_b += "\"/>";
-				i = closeIdx + 1;
-			} else if(StringTools.startsWith(tag,"align:")) {
-				var align = tag.substring(6);
-				buf_b += "<p align=\"";
-				buf_b += align == null ? "null" : "" + align;
-				buf_b += "\">";
-				tagStack.push("p");
-				i = closeIdx + 1;
-			} else if(StringTools.startsWith(tag,"link:")) {
-				var linkId = tag.substring(5);
-				buf_b += "<a href=\"";
-				buf_b += linkId == null ? "null" : "" + linkId;
-				buf_b += "\">";
-				tagStack.push("a");
-				i = closeIdx + 1;
-			} else if(bh_multianim_TextMarkupConverter.isValidStyleName(tag)) {
-				var safeTag = bh_multianim_TextMarkupConverter.escapeStyleName(tag);
-				buf_b += "<";
-				buf_b += safeTag == null ? "null" : "" + safeTag;
-				buf_b += ">";
-				tagStack.push(safeTag);
-				i = closeIdx + 1;
-			} else {
-				buf_b += String.fromCodePoint(ch);
-				++i;
-			}
-		} else {
-			buf_b += String.fromCodePoint(ch);
-			++i;
+			continue;
 		}
+		if(ch != 91) {
+			plain.b += String.fromCodePoint(ch);
+			++i;
+			continue;
+		}
+		var closeIdx = text.indexOf("]",i + 1);
+		if(closeIdx < 0) {
+			plain.b += String.fromCodePoint(ch);
+			++i;
+			continue;
+		}
+		var tag = text.substring(i + 1,closeIdx);
+		var source = text.substring(i,closeIdx + 1);
+		var piece;
+		if(tag == "br") {
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPRaw, text : "<br/>", tag : null, matched : true};
+		} else if(tag == "/") {
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPClose, text : source, tag : null, matched : false};
+		} else if(StringTools.startsWith(tag,"img:")) {
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPRaw, text : "<img src=\"" + tag.substring(4) + "\"/>", tag : null, matched : true};
+		} else if(StringTools.startsWith(tag,"align:")) {
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPOpen, text : "<p align=\"" + tag.substring(6) + "\">", tag : "p", matched : false, source : source, autoClose : true};
+		} else if(StringTools.startsWith(tag,"link:")) {
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPOpen, text : "<a href=\"" + tag.substring(5) + "\">", tag : "a", matched : false, source : source, autoClose : true};
+		} else if(bh_multianim_TextMarkupConverter.isValidStyleName(tag)) {
+			var safeTag = bh_multianim_TextMarkupConverter.escapeStyleName(tag);
+			piece = { kind : bh_multianim__$TextMarkupConverter_MarkupPieceKind.MPOpen, text : "<" + safeTag + ">", tag : safeTag, matched : false, source : source, autoClose : false};
+		} else {
+			piece = null;
+		}
+		if(piece == null) {
+			plain.b += String.fromCodePoint(ch);
+			++i;
+			continue;
+		}
+		flushPlain();
+		pieces.push(piece);
+		switch(piece.kind._hx_index) {
+		case 2:
+			open.push(piece);
+			break;
+		case 3:
+			var opener = open.pop();
+			if(opener != null) {
+				opener.matched = true;
+				piece.matched = true;
+				piece.tag = opener.tag;
+			}
+			break;
+		default:
+		}
+		i = closeIdx + 1;
+	}
+	flushPlain();
+	var buf_b = "";
+	var autoClosed = [];
+	var _g = 0;
+	while(_g < pieces.length) {
+		var piece = pieces[_g];
+		++_g;
+		switch(piece.kind._hx_index) {
+		case 0:
+			buf_b += Std.string(piece.text);
+			break;
+		case 1:
+			buf_b += Std.string(piece.text);
+			break;
+		case 2:
+			if(piece.matched) {
+				buf_b += Std.string(piece.text);
+			} else if(piece.autoClose == true) {
+				buf_b += Std.string(piece.text);
+				var tmp = piece.tag;
+				autoClosed.push(tmp != null ? tmp : "");
+			} else {
+				buf_b += Std.string(piece.source);
+			}
+			break;
+		case 3:
+			if(piece.matched) {
+				buf_b += "</";
+				buf_b += Std.string(piece.tag);
+				buf_b += ">";
+			}
+			break;
+		}
+	}
+	var k = autoClosed.length;
+	while(k > 0) {
+		--k;
+		buf_b += "</";
+		buf_b += Std.string(autoClosed[k]);
+		buf_b += ">";
 	}
 	return buf_b;
 };
@@ -52812,9 +54894,9 @@ bh_multianim_data_DataSchema.fieldNamed = function(data,name) {
 };
 bh_multianim_data_DataSchema.tableRecord = function(data,field) {
 	var _g = field.type;
-	if(_g._hx_index == 6) {
+	if(_g._hx_index == 7) {
 		var _g1 = _g.elementType;
-		if(_g1._hx_index == 5) {
+		if(_g1._hx_index == 6) {
 			var r = _g1.recordName;
 			var def = data.records.h[r];
 			if(def != null && def.key != null) {
@@ -52894,7 +54976,7 @@ bh_multianim_data_DataSchema.throughRecord = function(data,pick) {
 		++_g;
 		if(f.name == through) {
 			var _g2 = f.type;
-			if(_g2._hx_index == 7) {
+			if(_g2._hx_index == 8) {
 				var r = _g2.recordName;
 				return r;
 			}
@@ -53389,7 +55471,9 @@ bh_paths_AnimatedPath.prototype = {
 		while(this.currentEventIndex < this.timedEvents.length) {
 			var ev = this.reversed ? this.timedEvents[this.timedEvents.length - 1 - this.currentEventIndex] : this.timedEvents[this.currentEventIndex];
 			var triggerProgress = this.reversed ? 1.0 - ev.atRate : ev.atRate;
-			if(triggerProgress <= rate) {
+			if(this.pingPong && this.cycleCount > 0 && triggerProgress <= 0.0) {
+				this.currentEventIndex++;
+			} else if(triggerProgress <= rate) {
 				this.computeState(ev.atRate);
 				this.currentState.speed = effectiveSpeed;
 				this.currentState.cycle = this.cycleCount;
@@ -55236,18 +57320,11 @@ bh_stateanim__$AnimParser_AnimLexerHC.prototype = {
 			while(this.pos < this.len) {
 				var sc = this.pos < this.len ? HxOverrides.cca(this.src,this.pos) : -1;
 				if(sc == 92 && this.pos + 1 < this.len) {
-					var nc = HxOverrides.cca(this.src,this.pos + 1);
-					if(nc == 34) {
-						buf_b += String.fromCodePoint(34);
-						this.pos += 2;
-						this.col += 2;
-						continue;
-					}
-					if(nc == 117 && this.pos + 5 < this.len) {
-						var code = bh_multianim_ParseUtils.toInt("0x" + HxOverrides.substr(this.src,this.pos + 2,4));
-						buf_b += Std.string(String.fromCodePoint(code));
-						this.pos += 6;
-						this.col += 6;
+					var esc = bh_multianim_ParseUtils.stringEscape(this.src,this.pos + 1,34);
+					if(esc != null) {
+						buf_b += Std.string(esc.text);
+						this.pos += 1 + esc.length;
+						this.col += 1 + esc.length;
 						continue;
 					}
 				}
@@ -56730,7 +58807,7 @@ bh_stateanim_AnimFileParser.prototype = {
 						var inlStringMapKeyIterator_length = inlStringMapKeyIterator_keys.length;
 						var inlStringMapKeyIterator_current = 0;
 						if(inlStringMapKeyIterator_current < inlStringMapKeyIterator_length) {
-							this.syntaxError("@else cannot follow @(...) in the same header — stack @(...) conditions for AND, or use @else on its own");
+							this.syntaxError("@else cannot follow @(...) in the same header — for AND put the conditions in one @(a => x, b => y), or use @else on its own");
 						}
 						if(this.match(bh_stateanim_APToken.APOpen)) {
 							var elseStates = new haxe_ds_StringMap();
@@ -56762,6 +58839,16 @@ bh_stateanim_AnimFileParser.prototype = {
 		}
 	}
 	,parseConditionalState: function(states) {
+		while(true) {
+			this.parseOneCondition(states);
+			if(this.match(bh_stateanim_APToken.APComma)) {
+				continue;
+			}
+			this.expect(bh_stateanim_APToken.APClosed);
+			return;
+		}
+	}
+	,parseOneCondition: function(states) {
 		var stateName = this.expectIdentifier();
 		var condValue;
 		switch(this.tokens[this.tpos].type._hx_index) {
@@ -56856,7 +58943,6 @@ bh_stateanim_AnimFileParser.prototype = {
 		default:
 			condValue = this.syntaxError("Expected =>, !=, >=, <=, >, or < in conditional");
 		}
-		this.expect(bh_stateanim_APToken.APClosed);
 		if(Object.prototype.hasOwnProperty.call(states.h,stateName)) {
 			this.syntaxError("duplicate state \"" + stateName + "\" in conditional");
 		}
@@ -58844,22 +60930,26 @@ bh_stateanim_AnimationClip.prototype = $extend(h2d_Drawable.prototype,{
 	}
 	,__class__: bh_stateanim_AnimationClip
 });
-var bh_stateanim_AnimationFrame = function(tile,duration,offsetx,offsety,width,height) {
+var bh_stateanim_AnimationFrame = function(tile,duration,offsetx,offsety,width,height,framed) {
+	if(framed == null) {
+		framed = false;
+	}
 	this.tile = tile;
 	this.duration = duration;
 	this.offsetx = offsetx;
 	this.offsety = offsety;
 	this.width = width;
 	this.height = height;
+	this.framed = framed;
 };
 $hxClasses["bh.stateanim.AnimationFrame"] = bh_stateanim_AnimationFrame;
 bh_stateanim_AnimationFrame.__name__ = "bh.stateanim.AnimationFrame";
 bh_stateanim_AnimationFrame.prototype = {
 	cloneWithDuration: function(newDuration) {
-		return new bh_stateanim_AnimationFrame(this.tile,newDuration,this.offsetx,this.offsety,this.width,this.height);
+		return new bh_stateanim_AnimationFrame(this.tile,newDuration,this.offsetx,this.offsety,this.width,this.height,this.framed);
 	}
 	,cloneWithNewTile: function(newTile) {
-		return new bh_stateanim_AnimationFrame(newTile,this.duration,this.offsetx,this.offsety,this.width,this.height);
+		return new bh_stateanim_AnimationFrame(newTile,this.duration,this.offsetx,this.offsety,this.width,this.height,this.framed);
 	}
 	,placedAbout: function(cx,cy) {
 		var dx = this.offsetx - cx;
@@ -59735,6 +61825,7 @@ bh_ui_ControllerEventHandler.prototype = {
 		return new h2d_col_PointImpl(x,y);
 	}
 	,handleEvents: function(event) {
+		bh_ui_controllers_PointerEvent.note(event);
 		var mousePoint;
 		if(bh_ui_ControllerEventHandler.isFingerOnScreen(event)) {
 			mousePoint = this.scenePointOf(event);
@@ -59749,7 +61840,7 @@ bh_ui_ControllerEventHandler.prototype = {
 			}
 			mousePoint = new h2d_col_PointImpl(x,y);
 		}
-		var eventWrapper = { sourceEvent : event, mousePoint : mousePoint, scene : this.scene};
+		var eventWrapper = { sourceEvent : event, mousePoint : mousePoint, scene : this.scene, pointer : bh_ui_controllers_PointerEvent.pointerOf(event)};
 		var tmp = this.controllerList;
 		var controllers = tmp != null ? tmp : bh_ui_ControllerEventHandler.newControllerList();
 		this.controllerList = null;
@@ -59789,6 +61880,7 @@ bh_ui_ControllerEventHandler.prototype = {
 		}
 		controllers.length = 0;
 		this.controllerList = controllers;
+		bh_ui_controllers_PointerEvent.lifted(event);
 	}
 	,__class__: bh_ui_ControllerEventHandler
 };
@@ -60061,8 +62153,8 @@ var bh_ui_UICardHandHelper = function(screen,builder,config) {
 	this.dragOffsetX = 0;
 	this.draggedEntry = null;
 	this.hoveredEntry = null;
-	this.pushButton = 0;
 	this.isTargeting = false;
+	this.dragPointer = bh_ui_controllers_Pointer.mouse;
 	this.isDragging = false;
 	this.cards = [];
 	this.cursorHidden = false;
@@ -60300,18 +62392,19 @@ bh_ui_UICardHandHelper.prototype = {
 		this.targeting.getObject().set_visible(visible);
 	}
 	,handleScreenEvent: function(event) {
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var innerEvent = event.event;
 			var id = event.id;
 			var meta = event.metadata;
+			var pointer = event.pointer;
 			var entry = this.findCardByInteractiveId(id);
 			if(entry == null) {
 				return false;
 			}
 			if(innerEvent._hx_index == 1) {
-				if(!this.isDragging && this.pushButton == 0) {
+				if(!this.isDragging) {
 					var dragEntry = this.hoveredEntry != null ? this.hoveredEntry : entry;
-					return this.startDragFromInteractive(dragEntry);
+					return this.startDragFromInteractive(dragEntry,pointer);
 				}
 			}
 			return false;
@@ -60320,6 +62413,9 @@ bh_ui_UICardHandHelper.prototype = {
 		}
 	}
 	,onMouseMove: function(screenX,screenY) {
+		if(this.isDragging && bh_ui_controllers_PointerEvent.current != this.dragPointer) {
+			return false;
+		}
 		this.sceneCursorX = screenX;
 		this.sceneCursorY = screenY;
 		this.scratchPoint.x = screenX;
@@ -60338,8 +62434,10 @@ bh_ui_UICardHandHelper.prototype = {
 		return this.hoveredEntry != null;
 	}
 	,onMouseRelease: function(screenX,screenY,button) {
-		this.pushButton = 0;
 		if(button != null && button != 0) {
+			return false;
+		}
+		if(this.isDragging && bh_ui_controllers_PointerEvent.current != this.dragPointer) {
 			return false;
 		}
 		this.sceneCursorX = screenX;
@@ -60355,7 +62453,6 @@ bh_ui_UICardHandHelper.prototype = {
 		return false;
 	}
 	,onMouseClick: function(sceneX,sceneY,button) {
-		this.pushButton = button;
 		return false;
 	}
 	,update: function(dt) {
@@ -60699,7 +62796,7 @@ bh_ui_UICardHandHelper.prototype = {
 		}
 		this.applyLayout(true);
 	}
-	,startDragFromInteractive: function(entry) {
+	,startDragFromInteractive: function(entry,pointer) {
 		if(this.isDragging) {
 			return false;
 		}
@@ -60726,6 +62823,7 @@ bh_ui_UICardHandHelper.prototype = {
 		_this.rotation = 0;
 		this.dragContainer.addChild(entry.container);
 		this.isDragging = true;
+		this.dragPointer = pointer != null ? pointer : bh_ui_controllers_PointerEvent.current;
 		this.hoveredEntry = null;
 		if(wasHovered) {
 			this.emitEvent(bh_ui_CardHandEvent.CardHoverEnd(entry.descriptor.id));
@@ -60882,6 +62980,7 @@ bh_ui_UICardHandHelper.prototype = {
 				if(this.isTargeting) {
 					this.targeting.clearLine();
 					this.exitTargetingMode(entry);
+					this.currentTargetId = null;
 				}
 				return;
 			}
@@ -60893,7 +62992,9 @@ bh_ui_UICardHandHelper.prototype = {
 			}
 			var originX = entry.layoutPos.x + entry.layoutPos.normalX * this.hoverPopDistance;
 			var originY = entry.layoutPos.y + entry.layoutPos.normalY * this.hoverPopDistance;
+			this.checkPlayable(this.targeting.hitTestTargets(this.sceneCursorX,this.sceneCursorY,entry.descriptor.id));
 			this.currentTargetId = this.targeting.updateTargetingLine(originX,originY,this.cursorX,this.cursorY,this.sceneCursorX,this.sceneCursorY,entry.descriptor.id);
+			return;
 		} else {
 			var _this = entry.container;
 			_this.posChanged = true;
@@ -60909,13 +63010,16 @@ bh_ui_UICardHandHelper.prototype = {
 				this.currentTargetId = this.targeting.updateHighlight(this.sceneCursorX,this.sceneCursorY,entry.descriptor.id);
 			}
 		}
+		this.checkPlayable(this.currentTargetId);
+	}
+	,checkPlayable: function(targetId) {
 		if(this.canPlayCard != null && this.draggedEntry != null) {
-			if(this.currentTargetId == null) {
+			if(targetId == null) {
 				this.cachedTargetResult = bh_ui_TargetingResult.NoTarget;
 				this.cachedTargetResultId = null;
-			} else if(this.currentTargetId != this.cachedTargetResultId) {
-				this.cachedTargetResultId = this.currentTargetId;
-				this.cachedTargetResult = bh_ui_TargetingResult.TargetZone(this.currentTargetId);
+			} else if(targetId != this.cachedTargetResultId) {
+				this.cachedTargetResultId = targetId;
+				this.cachedTargetResult = bh_ui_TargetingResult.TargetZone(targetId);
 			}
 			this.targeting.forceValid = this.canPlayCard(this.draggedEntry.descriptor.id,this.cachedTargetResult);
 		} else {
@@ -62202,6 +64306,16 @@ var bh_ui_TileRef = $hxEnums["bh.ui.TileRef"] = { __ename__:true,__constructs__:
 };
 bh_ui_TileRef.__constructs__ = [bh_ui_TileRef.TRFile,bh_ui_TileRef.TRSheet,bh_ui_TileRef.TRSheetIndex,bh_ui_TileRef.TRGeneratedRect,bh_ui_TileRef.TRGeneratedRectColor,bh_ui_TileRef.TRTile];
 bh_ui_TileRef.__empty_constructs__ = [];
+var bh_ui_TileHelper = function() { };
+$hxClasses["bh.ui.TileHelper"] = bh_ui_TileHelper;
+bh_ui_TileHelper.__name__ = "bh.ui.TileHelper";
+bh_ui_TileHelper.gameColor = function(color) {
+	if(color >>> 24 == 0) {
+		return color | -16777216;
+	} else {
+		return color;
+	}
+};
 var bh_ui_UIElement = function() { };
 $hxClasses["bh.ui.UIElement"] = bh_ui_UIElement;
 bh_ui_UIElement.__name__ = "bh.ui.UIElement";
@@ -62278,27 +64392,28 @@ bh_ui_ControllerEvents.__empty_constructs__ = [bh_ui_ControllerEvents.Leaving,bh
 var bh_ui_UIScreenEvent = $hxEnums["bh.ui.UIScreenEvent"] = { __ename__:true,__constructs__:null
 	,UIClick: {_hx_name:"UIClick",_hx_index:0,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
 	,UIPush: {_hx_name:"UIPush",_hx_index:1,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
-	,UIHover: ($_=function(over) { return {_hx_index:2,over:over,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIHover",$_.__params__ = ["over"],$_)
-	,UIOpen: {_hx_name:"UIOpen",_hx_index:3,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
-	,UIClose: {_hx_name:"UIClose",_hx_index:4,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
-	,UICustomEvent: ($_=function(eventName,data) { return {_hx_index:5,eventName:eventName,data:data,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UICustomEvent",$_.__params__ = ["eventName","data"],$_)
-	,UIToggle: ($_=function(pressed) { return {_hx_index:6,pressed:pressed,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIToggle",$_.__params__ = ["pressed"],$_)
-	,UIChangeValue: ($_=function(value) { return {_hx_index:7,value:value,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeValue",$_.__params__ = ["value"],$_)
-	,UIChangeFloatValue: ($_=function(value) { return {_hx_index:8,value:value,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeFloatValue",$_.__params__ = ["value"],$_)
-	,UIChangeItem: ($_=function(index,items) { return {_hx_index:9,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeItem",$_.__params__ = ["index","items"],$_)
-	,UIDoubleClickItem: ($_=function(index,items) { return {_hx_index:10,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIDoubleClickItem",$_.__params__ = ["index","items"],$_)
-	,UIClickItem: ($_=function(index,items) { return {_hx_index:11,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIClickItem",$_.__params__ = ["index","items"],$_)
-	,UIKeyPress: ($_=function(keyCode,release) { return {_hx_index:12,keyCode:keyCode,release:release,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIKeyPress",$_.__params__ = ["keyCode","release"],$_)
-	,UIOnControllerEvent: ($_=function(event) { return {_hx_index:13,event:event,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIOnControllerEvent",$_.__params__ = ["event"],$_)
-	,UIEntering: ($_=function(data) { return {_hx_index:14,data:data,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIEntering",$_.__params__ = ["data"],$_)
-	,UILeaving: {_hx_name:"UILeaving",_hx_index:15,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
-	,UIClickOutside: {_hx_name:"UIClickOutside",_hx_index:16,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
-	,UIInteractiveEvent: ($_=function(event,id,metadata) { return {_hx_index:17,event:event,id:id,metadata:metadata,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIInteractiveEvent",$_.__params__ = ["event","id","metadata"],$_)
-	,UITextChange: ($_=function(text) { return {_hx_index:18,text:text,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UITextChange",$_.__params__ = ["text"],$_)
-	,UITextSubmit: ($_=function(text) { return {_hx_index:19,text:text,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UITextSubmit",$_.__params__ = ["text"],$_)
-	,UIFocusChange: ($_=function(focused) { return {_hx_index:20,focused:focused,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIFocusChange",$_.__params__ = ["focused"],$_)
+	,UIClickOther: ($_=function(button) { return {_hx_index:2,button:button,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIClickOther",$_.__params__ = ["button"],$_)
+	,UIHover: ($_=function(over) { return {_hx_index:3,over:over,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIHover",$_.__params__ = ["over"],$_)
+	,UIOpen: {_hx_name:"UIOpen",_hx_index:4,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
+	,UIClose: {_hx_name:"UIClose",_hx_index:5,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
+	,UICustomEvent: ($_=function(eventName,data) { return {_hx_index:6,eventName:eventName,data:data,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UICustomEvent",$_.__params__ = ["eventName","data"],$_)
+	,UIToggle: ($_=function(pressed) { return {_hx_index:7,pressed:pressed,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIToggle",$_.__params__ = ["pressed"],$_)
+	,UIChangeValue: ($_=function(value) { return {_hx_index:8,value:value,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeValue",$_.__params__ = ["value"],$_)
+	,UIChangeFloatValue: ($_=function(value) { return {_hx_index:9,value:value,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeFloatValue",$_.__params__ = ["value"],$_)
+	,UIChangeItem: ($_=function(index,items) { return {_hx_index:10,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIChangeItem",$_.__params__ = ["index","items"],$_)
+	,UIDoubleClickItem: ($_=function(index,items) { return {_hx_index:11,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIDoubleClickItem",$_.__params__ = ["index","items"],$_)
+	,UIClickItem: ($_=function(index,items) { return {_hx_index:12,index:index,items:items,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIClickItem",$_.__params__ = ["index","items"],$_)
+	,UIKeyPress: ($_=function(keyCode,release) { return {_hx_index:13,keyCode:keyCode,release:release,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIKeyPress",$_.__params__ = ["keyCode","release"],$_)
+	,UIOnControllerEvent: ($_=function(event) { return {_hx_index:14,event:event,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIOnControllerEvent",$_.__params__ = ["event"],$_)
+	,UIEntering: ($_=function(data) { return {_hx_index:15,data:data,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIEntering",$_.__params__ = ["data"],$_)
+	,UILeaving: {_hx_name:"UILeaving",_hx_index:16,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
+	,UIClickOutside: {_hx_name:"UIClickOutside",_hx_index:17,__enum__:"bh.ui.UIScreenEvent",toString:$estr}
+	,UIInteractiveEvent: ($_=function(event,id,metadata,pointer) { return {_hx_index:18,event:event,id:id,metadata:metadata,pointer:pointer,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIInteractiveEvent",$_.__params__ = ["event","id","metadata","pointer"],$_)
+	,UITextChange: ($_=function(text) { return {_hx_index:19,text:text,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UITextChange",$_.__params__ = ["text"],$_)
+	,UITextSubmit: ($_=function(text) { return {_hx_index:20,text:text,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UITextSubmit",$_.__params__ = ["text"],$_)
+	,UIFocusChange: ($_=function(focused) { return {_hx_index:21,focused:focused,__enum__:"bh.ui.UIScreenEvent",toString:$estr}; },$_._hx_name="UIFocusChange",$_.__params__ = ["focused"],$_)
 };
-bh_ui_UIScreenEvent.__constructs__ = [bh_ui_UIScreenEvent.UIClick,bh_ui_UIScreenEvent.UIPush,bh_ui_UIScreenEvent.UIHover,bh_ui_UIScreenEvent.UIOpen,bh_ui_UIScreenEvent.UIClose,bh_ui_UIScreenEvent.UICustomEvent,bh_ui_UIScreenEvent.UIToggle,bh_ui_UIScreenEvent.UIChangeValue,bh_ui_UIScreenEvent.UIChangeFloatValue,bh_ui_UIScreenEvent.UIChangeItem,bh_ui_UIScreenEvent.UIDoubleClickItem,bh_ui_UIScreenEvent.UIClickItem,bh_ui_UIScreenEvent.UIKeyPress,bh_ui_UIScreenEvent.UIOnControllerEvent,bh_ui_UIScreenEvent.UIEntering,bh_ui_UIScreenEvent.UILeaving,bh_ui_UIScreenEvent.UIClickOutside,bh_ui_UIScreenEvent.UIInteractiveEvent,bh_ui_UIScreenEvent.UITextChange,bh_ui_UIScreenEvent.UITextSubmit,bh_ui_UIScreenEvent.UIFocusChange];
+bh_ui_UIScreenEvent.__constructs__ = [bh_ui_UIScreenEvent.UIClick,bh_ui_UIScreenEvent.UIPush,bh_ui_UIScreenEvent.UIClickOther,bh_ui_UIScreenEvent.UIHover,bh_ui_UIScreenEvent.UIOpen,bh_ui_UIScreenEvent.UIClose,bh_ui_UIScreenEvent.UICustomEvent,bh_ui_UIScreenEvent.UIToggle,bh_ui_UIScreenEvent.UIChangeValue,bh_ui_UIScreenEvent.UIChangeFloatValue,bh_ui_UIScreenEvent.UIChangeItem,bh_ui_UIScreenEvent.UIDoubleClickItem,bh_ui_UIScreenEvent.UIClickItem,bh_ui_UIScreenEvent.UIKeyPress,bh_ui_UIScreenEvent.UIOnControllerEvent,bh_ui_UIScreenEvent.UIEntering,bh_ui_UIScreenEvent.UILeaving,bh_ui_UIScreenEvent.UIClickOutside,bh_ui_UIScreenEvent.UIInteractiveEvent,bh_ui_UIScreenEvent.UITextChange,bh_ui_UIScreenEvent.UITextSubmit,bh_ui_UIScreenEvent.UIFocusChange];
 bh_ui_UIScreenEvent.__empty_constructs__ = [bh_ui_UIScreenEvent.UIClick,bh_ui_UIScreenEvent.UIPush,bh_ui_UIScreenEvent.UIOpen,bh_ui_UIScreenEvent.UIClose,bh_ui_UIScreenEvent.UILeaving,bh_ui_UIScreenEvent.UIClickOutside];
 var bh_ui_UIElementRootSettings = function() { };
 $hxClasses["bh.ui.UIElementRootSettings"] = bh_ui_UIElementRootSettings;
@@ -62416,8 +64531,11 @@ bh_ui_UIElementBuilder.prototype = {
 		_g.h["title"] = item.name;
 		_g.h["status"] = item.baseStatus != null ? item.baseStatus : "normal";
 		_g.h["selected"] = "false";
-		_g.h["disabled"] = item.disabled == true ? "true" : "false";
 		var params = _g;
+		var this1 = this.builder.getParameterDefinitions(this.name);
+		if(Object.prototype.hasOwnProperty.call(this1.h,"disabled")) {
+			params.h["disabled"] = item.disabled == true ? "true" : "false";
+		}
 		if(item.params != null) {
 			var h = item.params.h;
 			var _g_h = h;
@@ -62455,13 +64573,13 @@ bh_ui_UIElementBuilder.prototype = {
 			case 3:
 				var w = _g.width;
 				var h = _g.height;
-				tileSource = bh_multianim_TileSource.TSGenerated(bh_multianim_GeneratedTileType.SolidColor(bh_multianim_ReferenceableValue.RVInteger(w),bh_multianim_ReferenceableValue.RVInteger(h),bh_multianim_ReferenceableValue.RVInteger(0)));
+				tileSource = bh_multianim_TileSource.TSGenerated(bh_multianim_GeneratedTileType.SolidColor(bh_multianim_ReferenceableValue.RVInteger(w),bh_multianim_ReferenceableValue.RVInteger(h),bh_multianim_ReferenceableValue.RVInteger(-16777216)));
 				break;
 			case 4:
 				var w = _g.width;
 				var h = _g.height;
 				var color = _g.color;
-				tileSource = bh_multianim_TileSource.TSGenerated(bh_multianim_GeneratedTileType.SolidColor(bh_multianim_ReferenceableValue.RVInteger(w),bh_multianim_ReferenceableValue.RVInteger(h),bh_multianim_ReferenceableValue.RVInteger(color)));
+				tileSource = bh_multianim_TileSource.TSGenerated(bh_multianim_GeneratedTileType.SolidColor(bh_multianim_ReferenceableValue.RVInteger(w),bh_multianim_ReferenceableValue.RVInteger(h),bh_multianim_ReferenceableValue.RVInteger(bh_ui_TileHelper.gameColor(color))));
 				break;
 			case 5:
 				var tile = _g.tile;
@@ -62521,6 +64639,9 @@ bh_ui_UIStatusTools.declaredStatus = function(source,wanted,param) {
 	return wanted;
 };
 var bh_ui_UIInteractiveWrapper = function(interactive,prefix,source) {
+	this.longPressControl = null;
+	this.pressControl = null;
+	this.pressHeld = -1;
 	this.hovered = false;
 	this.disabled = false;
 	this.interactive = interactive;
@@ -62539,7 +64660,7 @@ var bh_ui_UIInteractiveWrapper = function(interactive,prefix,source) {
 };
 $hxClasses["bh.ui.UIInteractiveWrapper"] = bh_ui_UIInteractiveWrapper;
 bh_ui_UIInteractiveWrapper.__name__ = "bh.ui.UIInteractiveWrapper";
-bh_ui_UIInteractiveWrapper.__interfaces__ = [bh_ui_UIElementPriority,bh_ui_UIElementCursor,bh_ui_UIElementDisablable,bh_ui_UIElementIdentifiable,bh_ui_StandardUIElementEvents,bh_ui_UIElement];
+bh_ui_UIInteractiveWrapper.__interfaces__ = [bh_ui_UIElementUpdatable,bh_ui_UIElementPriority,bh_ui_UIElementCursor,bh_ui_UIElementDisablable,bh_ui_UIElementIdentifiable,bh_ui_StandardUIElementEvents,bh_ui_UIElement];
 bh_ui_UIInteractiveWrapper.resolveCursorName = function(name,fallback) {
 	if(name == "") {
 		return fallback;
@@ -62677,37 +64798,93 @@ bh_ui_UIInteractiveWrapper.prototype = {
 		var _g = wrapper.event;
 		switch(_g._hx_index) {
 		case 0:
-			var _g1 = _g.button;
-			if((this.eventFlags & 4) != 0) {
-				wrapper.control.trackOutsideClick(true);
-				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIPush,this.id,this.metadata),this);
+			var button = _g.button;
+			if(button == 0) {
+				var timesLongPress = wrapper.control.pointer.kind == bh_ui_controllers_PointerKind.Touch && this.longPressLimit() > 0 && this.pressControl == null;
+				if(timesLongPress) {
+					this.pressHeld = 0;
+					this.pressControl = wrapper.control;
+				}
+				if(this.longPressControl == wrapper.control) {
+					this.longPressControl = null;
+				}
+				if((this.eventFlags & 4) != 0 || timesLongPress) {
+					wrapper.control.trackOutsideClick(true);
+				}
+				if((this.eventFlags & 4) != 0) {
+					wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIPush,this.id,this.metadata,wrapper.control.pointer),this);
+				}
 			}
 			break;
 		case 1:
-			var _g1 = _g.button;
-			if((this.eventFlags & 2) != 0) {
-				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClick,this.id,this.metadata),this);
+			var button = _g.button;
+			if(button == 0) {
+				if(this.pressControl == wrapper.control) {
+					this.pressHeld = -1;
+					this.pressControl = null;
+				}
+				if(this.longPressControl == wrapper.control) {
+					this.longPressControl = null;
+					return;
+				}
+				if((this.eventFlags & 2) != 0) {
+					wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClick,this.id,this.metadata,wrapper.control.pointer),this);
+				}
+			} else if((this.eventFlags & 2) != 0) {
+				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClickOther(button),this.id,this.metadata,wrapper.control.pointer),this);
 			}
 			break;
 		case 3:
 			var _g1 = _g.button;
+			if(this.pressControl == wrapper.control) {
+				this.pressHeld = -1;
+				this.pressControl = null;
+			}
+			if(this.longPressControl == wrapper.control) {
+				this.longPressControl = null;
+			}
 			if((this.eventFlags & 4) != 0) {
-				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClickOutside,this.id,this.metadata),this);
+				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClickOutside,this.id,this.metadata,wrapper.control.pointer),this);
 			}
 			break;
 		case 4:
 			if((this.eventFlags & 1) != 0) {
 				this.hovered = true;
-				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIEntering(),this.id,this.metadata),this);
+				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIEntering(),this.id,this.metadata,wrapper.control.pointer),this);
 			}
 			break;
 		case 5:
+			this.pressHeld = -1;
+			this.pressControl = null;
 			if((this.eventFlags & 1) != 0) {
 				this.hovered = false;
-				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UILeaving,this.id,this.metadata),this);
+				wrapper.control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UILeaving,this.id,this.metadata,wrapper.control.pointer),this);
 			}
 			break;
 		default:
+		}
+	}
+	,longPressLimit: function() {
+		return this.metadata.getFloatOrDefault("longPress",bh_ui_UIInteractiveWrapper.longPressSeconds);
+	}
+	,update: function(dt) {
+		if(this.pressHeld < 0) {
+			return;
+		}
+		var control = this.pressControl;
+		if(this.disabled || control == null) {
+			this.pressHeld = -1;
+			this.pressControl = null;
+			return;
+		}
+		if((this.pressHeld += dt) < this.longPressLimit()) {
+			return;
+		}
+		this.pressHeld = -1;
+		this.pressControl = null;
+		this.longPressControl = control;
+		if((this.eventFlags & 2) != 0) {
+			control.pushEvent(bh_ui_UIScreenEvent.UIInteractiveEvent(bh_ui_UIScreenEvent.UIClickOther(1),this.id,this.metadata,control.pointer),this);
 		}
 	}
 	,__class__: bh_ui_UIInteractiveWrapper
@@ -62719,8 +64896,11 @@ var bh_ui_UIStandardMultiAnimButton = function(builder,name,buttonText,extraPara
 	var _g = new haxe_ds_StringMap();
 	_g.h["buttonText"] = buttonText;
 	_g.h["status"] = "normal";
-	_g.h["disabled"] = "false";
 	var params = _g;
+	var this1 = builder.getParameterDefinitions(name);
+	if(Object.prototype.hasOwnProperty.call(this1.h,"disabled")) {
+		params.h["disabled"] = "false";
+	}
 	if(extraParams != null) {
 		var h = extraParams.h;
 		var _g_h = h;
@@ -62855,9 +65035,12 @@ var bh_ui_UIStandardMultiCheckbox = function(builder,name,startsChecked,extraPar
 	this.disabled = false;
 	var _g = new haxe_ds_StringMap();
 	_g.h["status"] = "normal";
-	_g.h["disabled"] = "false";
 	_g.h["checked"] = "" + (startsChecked == null ? "null" : "" + startsChecked);
 	var params = _g;
+	var this1 = builder.getParameterDefinitions(name);
+	if(Object.prototype.hasOwnProperty.call(this1.h,"disabled")) {
+		params.h["disabled"] = "false";
+	}
 	if(extraParams != null) {
 		var h = extraParams.h;
 		var _g_h = h;
@@ -63481,6 +65664,10 @@ bh_ui_UIMultiAnimDraggable.prototype = {
 			return;
 		}
 		if(this.state == bh_ui_DraggableState.Animating) {
+			return;
+		}
+		var owner = this.activeWrapper;
+		if(this.state == bh_ui_DraggableState.Dragging && owner != null && owner.control != wrapper.control) {
 			return;
 		}
 		var _g = wrapper.event;
@@ -64250,6 +66437,7 @@ var bh_ui_UIMultiAnimGrid = function(builder,config) {
 	this.cellDragOffsetY = 0;
 	this.cellDragOffsetX = 0;
 	this.cellDragParent = null;
+	this.cellDragPointer = bh_ui_controllers_Pointer.mouse;
 	this.cellDragObj = null;
 	this.activeDragHighlightedCells = [];
 	this.registeredDraggables = [];
@@ -64984,6 +67172,9 @@ bh_ui_UIMultiAnimGrid.prototype = {
 	}
 	,onMouseMove: function(sceneX,sceneY) {
 		if(this.cellDragObj != null && !this.cellDragSettling) {
+			if(bh_ui_controllers_PointerEvent.current != this.cellDragPointer) {
+				return false;
+			}
 			this.cellDragUpdateMove(sceneX,sceneY);
 			return true;
 		}
@@ -65030,7 +67221,7 @@ bh_ui_UIMultiAnimGrid.prototype = {
 		return false;
 	}
 	,onMouseRelease: function(sceneX,sceneY,button) {
-		if(this.cellDragObj != null && !this.cellDragSettling && (button == null || button == 0)) {
+		if(this.cellDragObj != null && !this.cellDragSettling && (button == null || button == 0) && bh_ui_controllers_PointerEvent.current == this.cellDragPointer) {
 			this.cellDragRelease(sceneX,sceneY);
 			return true;
 		}
@@ -65046,6 +67237,7 @@ bh_ui_UIMultiAnimGrid.prototype = {
 			return;
 		}
 		this.cellDragSourceCoord = new bh_ui_CellCoord(coord.col,coord.row);
+		this.cellDragPointer = bh_ui_controllers_PointerEvent.current;
 		this.cellDragSourceData = entry.data;
 		this.set(coord.col,coord.row,null);
 		this.rebuildCell(coord.col,coord.row);
@@ -67282,6 +69474,7 @@ bh_ui_ScrollbarDirection.__constructs__ = [bh_ui_ScrollbarDirection.Vertical,bh_
 bh_ui_ScrollbarDirection.__empty_constructs__ = [bh_ui_ScrollbarDirection.Vertical,bh_ui_ScrollbarDirection.Horizontal];
 var bh_ui_UIMultiAnimScrollbar = function(result,panelLength,scrollableLength,position,direction) {
 	this.hoverThumb = false;
+	this.dragControl = null;
 	this.dragOffset = 0;
 	this.isDragging = false;
 	this.pushesScreenEvents = true;
@@ -67350,6 +69543,7 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 	}
 	,clear: function() {
 		this.isDragging = false;
+		this.dragControl = null;
 	}
 	,getObject: function() {
 		return this.root;
@@ -67455,6 +69649,10 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 		var thumb = this.thumbBounds();
 		var overThumb = thumb != null && (pos.x >= thumb.xMin && pos.x < thumb.xMax && pos.y >= thumb.yMin && pos.y < thumb.yMax);
 		var capturing = wrapper.control.captureEvents.isCapturing();
+		var holder = this.dragControl;
+		if(this.isDragging && holder != null && holder != wrapper.control) {
+			return;
+		}
 		var _g = wrapper.event;
 		switch(_g._hx_index) {
 		case 0:
@@ -67464,6 +69662,7 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 			}
 			if(overThumb) {
 				this.isDragging = true;
+				this.dragControl = wrapper.control;
 				this.dragOffset = (this.direction == bh_ui_ScrollbarDirection.Vertical ? pos.y : pos.x) - (this.direction == bh_ui_ScrollbarDirection.Vertical ? thumb.yMin : thumb.xMin);
 				this.set_status(bh_ui_StandardUIElementStates.SUIPressed);
 				if(!capturing) {
@@ -67510,6 +69709,7 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 			var _g1 = _g.button;
 			if(this.isDragging) {
 				this.isDragging = false;
+				this.dragControl = null;
 				if(capturing) {
 					wrapper.control.captureEvents.stopCapture();
 				}
@@ -67533,6 +69733,7 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 			var _g1 = _g.button;
 			if(this.isDragging) {
 				this.isDragging = false;
+				this.dragControl = null;
 				if(capturing) {
 					wrapper.control.captureEvents.stopCapture();
 				}
@@ -67556,6 +69757,7 @@ bh_ui_UIMultiAnimScrollbar.prototype = {
 			var _g1 = _g.button;
 			if(this.isDragging) {
 				this.isDragging = false;
+				this.dragControl = null;
 				if(capturing) {
 					wrapper.control.captureEvents.stopCapture();
 				}
@@ -67616,6 +69818,7 @@ bh_ui_SliderDirection.__constructs__ = [bh_ui_SliderDirection.Auto,bh_ui_SliderD
 bh_ui_SliderDirection.__empty_constructs__ = [bh_ui_SliderDirection.Auto,bh_ui_SliderDirection.Horizontal,bh_ui_SliderDirection.Vertical];
 var bh_ui_UIStandardMultiAnimSlider = function(builder,name,size,initialValue,extraParams) {
 	this.lastSentValue = null;
+	this.dragControl = null;
 	this.tmpPoint = new h2d_col_PointImpl(0.,0.);
 	this.direction = bh_ui_SliderDirection.Auto;
 	this.step = 0;
@@ -67657,6 +69860,7 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 	,clear: function() {
 		this.currentResult = null;
 		this.builder = null;
+		this.dragControl = null;
 	}
 	,getCursor: function() {
 		if(this.disabled) {
@@ -67668,6 +69872,9 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 		if(this.disabled != value) {
 			this.disabled = value;
 			this.requestRedraw = true;
+			if(value) {
+				this.dragControl = null;
+			}
 		}
 		return value;
 	}
@@ -67723,8 +69930,11 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 			_g.h["size"] = this.size;
 			var value = this.externalToInternal(this.currentValue);
 			_g.h["value"] = value;
-			_g.h["disabled"] = "" + Std.string(this.disabled);
 			var params = _g;
+			var this1 = this.builder.getParameterDefinitions(this.buildName);
+			if(Object.prototype.hasOwnProperty.call(this1.h,"disabled")) {
+				params.h["disabled"] = "" + Std.string(this.disabled);
+			}
 			if(this.extraParams != null) {
 				var h = this.extraParams.h;
 				var _g_h = h;
@@ -67832,6 +70042,10 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 		if(this.disabled) {
 			return;
 		}
+		var holder = this.dragControl;
+		if(holder != null && holder != wrapper.control) {
+			return;
+		}
 		var isDragging = wrapper.control.captureEvents.isCapturing();
 		var _g = wrapper.event;
 		switch(_g._hx_index) {
@@ -67840,6 +70054,7 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 			this.currentValue = this.calculatePos(wrapper.eventPos);
 			this.triggerOnChange(this.currentValue,wrapper);
 			this.set_status(bh_ui_StandardUIElementStates.SUIPressed);
+			this.dragControl = wrapper.control;
 			if(!isDragging) {
 				wrapper.control.captureEvents.startCapture();
 			}
@@ -67847,6 +70062,7 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 		case 1:
 			var button = _g.button;
 			this.set_status(bh_ui_StandardUIElementStates.SUINormal);
+			this.dragControl = null;
 			if(isDragging) {
 				wrapper.control.captureEvents.stopCapture();
 			}
@@ -67854,6 +70070,7 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 		case 2:
 			var _g1 = _g.button;
 			this.set_status(bh_ui_StandardUIElementStates.SUINormal);
+			this.dragControl = null;
 			if(isDragging) {
 				wrapper.control.captureEvents.stopCapture();
 			}
@@ -67861,6 +70078,7 @@ bh_ui_UIStandardMultiAnimSlider.prototype = {
 		case 3:
 			var _g1 = _g.button;
 			this.set_status(bh_ui_StandardUIElementStates.SUINormal);
+			this.dragControl = null;
 			if(isDragging) {
 				wrapper.control.captureEvents.stopCapture();
 			}
@@ -67955,9 +70173,12 @@ var bh_ui_UIMultiAnimTabButton = function(builder,name,extraParams) {
 	this.disabled = false;
 	var _g = new haxe_ds_StringMap();
 	_g.h["status"] = "normal";
-	_g.h["disabled"] = "false";
 	_g.h["checked"] = "false";
 	var params = _g;
+	var this1 = builder.getParameterDefinitions(name);
+	if(Object.prototype.hasOwnProperty.call(this1.h,"disabled")) {
+		params.h["disabled"] = "false";
+	}
 	if(extraParams != null) {
 		var h = extraParams.h;
 		var _g_h = h;
@@ -68847,9 +71068,10 @@ bh_ui_UIPanelHelper.prototype = {
 	,handleOutsideClick: function(event) {
 		var closed = false;
 		if(this.isOpen() && this.activeCloseMode == bh_ui_PanelCloseMode.OutsideClick) {
-			if(event._hx_index == 17) {
+			if(event._hx_index == 18) {
 				var _g = event.id;
 				var _g1 = event.metadata;
+				var _g1 = event.pointer;
 				switch(event.event._hx_index) {
 				case 0:
 					var id = _g;
@@ -68861,7 +71083,7 @@ bh_ui_UIPanelHelper.prototype = {
 						closed = true;
 					}
 					break;
-				case 16:
+				case 17:
 					var id = _g;
 					if(id == this.activeInteractiveId) {
 						this._pendingClose = true;
@@ -68885,9 +71107,10 @@ bh_ui_UIPanelHelper.prototype = {
 			if(panel.closeMode != bh_ui_PanelCloseMode.OutsideClick) {
 				continue;
 			}
-			if(event._hx_index == 17) {
+			if(event._hx_index == 18) {
 				var _g = event.id;
 				var _g1 = event.metadata;
+				var _g2 = event.pointer;
 				switch(event.event._hx_index) {
 				case 0:
 					var id = _g;
@@ -68897,7 +71120,7 @@ bh_ui_UIPanelHelper.prototype = {
 						panel.pendingClose = true;
 					}
 					break;
-				case 16:
+				case 17:
 					var id1 = _g;
 					if(id1 == panel.interactiveId) {
 						panel.pendingClose = true;
@@ -69412,8 +71635,9 @@ bh_ui_UIRichInteractiveHelper.prototype = {
 		}
 	}
 	,handleEvent: function(event) {
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var _g = event.metadata;
+			var _g = event.pointer;
 			var innerEvent = event.event;
 			var id = event.id;
 			var binding = this.bindings.h[id];
@@ -69438,14 +71662,14 @@ bh_ui_UIRichInteractiveHelper.prototype = {
 					this.show(id,binding,bh_ui_InteractiveState.Pressed);
 				}
 				break;
-			case 14:
+			case 15:
 				var _g = innerEvent.data;
 				if(binding.currentState == bh_ui_InteractiveState.Normal) {
 					binding.currentState = bh_ui_InteractiveState.Hover;
 					this.show(id,binding,bh_ui_InteractiveState.Hover);
 				}
 				break;
-			case 15:
+			case 16:
 				if(binding.currentState == bh_ui_InteractiveState.Hover || binding.currentState == bh_ui_InteractiveState.Pressed) {
 					binding.currentState = bh_ui_InteractiveState.Normal;
 					this.show(id,binding,bh_ui_InteractiveState.Normal);
@@ -69796,9 +72020,58 @@ bh_ui_controllers_UIController.__isInterface__ = true;
 bh_ui_controllers_UIController.prototype = {
 	__class__: bh_ui_controllers_UIController
 };
+var bh_ui_controllers_PointerKind = $hxEnums["bh.ui.controllers.PointerKind"] = { __ename__:true,__constructs__:null
+	,Mouse: {_hx_name:"Mouse",_hx_index:0,__enum__:"bh.ui.controllers.PointerKind",toString:$estr}
+	,Touch: {_hx_name:"Touch",_hx_index:1,__enum__:"bh.ui.controllers.PointerKind",toString:$estr}
+};
+bh_ui_controllers_PointerKind.__constructs__ = [bh_ui_controllers_PointerKind.Mouse,bh_ui_controllers_PointerKind.Touch];
+bh_ui_controllers_PointerKind.__empty_constructs__ = [bh_ui_controllers_PointerKind.Mouse,bh_ui_controllers_PointerKind.Touch];
+var bh_ui_controllers_Pointer = function(id,kind) {
+	this.id = id;
+	this.kind = kind;
+};
+$hxClasses["bh.ui.controllers.Pointer"] = bh_ui_controllers_Pointer;
+bh_ui_controllers_Pointer.__name__ = "bh.ui.controllers.Pointer";
+bh_ui_controllers_Pointer.prototype = {
+	__class__: bh_ui_controllers_Pointer
+};
 var bh_ui_controllers_PointerEvent = function() { };
 $hxClasses["bh.ui.controllers.PointerEvent"] = bh_ui_controllers_PointerEvent;
 bh_ui_controllers_PointerEvent.__name__ = "bh.ui.controllers.PointerEvent";
+bh_ui_controllers_PointerEvent.note = function(event) {
+	switch(event.kind._hx_index) {
+	case 0:case 1:case 2:
+		bh_ui_controllers_PointerEvent.current = bh_ui_controllers_PointerEvent.pointerOf(event);
+		break;
+	default:
+	}
+};
+bh_ui_controllers_PointerEvent.lifted = function(event) {
+	if(event.kind == hxd_EventKind.ERelease && bh_ui_controllers_PointerEvent.isTouch(event)) {
+		bh_ui_controllers_PointerEvent.fingers.remove(event.touchId);
+	}
+};
+bh_ui_controllers_PointerEvent.pointerOf = function(event) {
+	var pointerKind;
+	switch(event.kind._hx_index) {
+	case 0:case 1:case 2:
+		pointerKind = true;
+		break;
+	default:
+		pointerKind = false;
+	}
+	if(!pointerKind || !bh_ui_controllers_PointerEvent.isTouch(event)) {
+		return bh_ui_controllers_Pointer.mouse;
+	}
+	var id = event.touchId;
+	var known = bh_ui_controllers_PointerEvent.fingers.h[id];
+	if(known != null) {
+		return known;
+	}
+	var finger = new bh_ui_controllers_Pointer(id,bh_ui_controllers_PointerKind.Touch);
+	bh_ui_controllers_PointerEvent.fingers.h[id] = finger;
+	return finger;
+};
 bh_ui_controllers_PointerEvent.isTouch = function(event) {
 	var id = event.touchId;
 	return id != null;
@@ -69826,10 +72099,64 @@ bh_ui_controllers__$UIDefaultController_CaptureEventsImpl.prototype = {
 	}
 	,__class__: bh_ui_controllers__$UIDefaultController_CaptureEventsImpl
 };
-var bh_ui_controllers__$UIDefaultController_ControllableImpl = function(controller) {
+var bh_ui_controllers__$UIDefaultController_OutsideClicks = function() {
+	this.owners = [];
+	this.elements = [];
+};
+$hxClasses["bh.ui.controllers._UIDefaultController.OutsideClicks"] = bh_ui_controllers__$UIDefaultController_OutsideClicks;
+bh_ui_controllers__$UIDefaultController_OutsideClicks.__name__ = "bh.ui.controllers._UIDefaultController.OutsideClicks";
+bh_ui_controllers__$UIDefaultController_OutsideClicks.prototype = {
+	track: function(element,owner,enabled) {
+		var i = this.elements.indexOf(element);
+		if(enabled) {
+			if(i < 0) {
+				this.elements.push(element);
+				this.owners.push(owner);
+			} else {
+				this.owners[i] = owner;
+			}
+		} else if(i >= 0) {
+			this.elements.splice(i,1);
+			this.owners.splice(i,1);
+		}
+	}
+	,release: function(pointer,top) {
+		var outside = [];
+		var i = 0;
+		while(i < this.elements.length) {
+			var owner = this.owners[i];
+			if(owner != null && owner != pointer) {
+				++i;
+			} else if(this.elements[i] == top) {
+				this.owners[i] = null;
+				++i;
+			} else {
+				outside.push(this.elements[i]);
+				this.elements.splice(i,1);
+				this.owners.splice(i,1);
+			}
+		}
+		return outside;
+	}
+	,forget: function(pointer) {
+		var _g = 0;
+		var _g1 = this.owners.length;
+		while(_g < _g1) {
+			var i = _g++;
+			if(this.owners[i] == pointer) {
+				this.owners[i] = null;
+			}
+		}
+	}
+	,__class__: bh_ui_controllers__$UIDefaultController_OutsideClicks
+};
+var bh_ui_controllers__$UIDefaultController_ControllableImpl = function(controller,outside,pointer) {
+	this.pressing = false;
 	this.currentElement = null;
-	this.subscribers = [];
+	this.over = null;
 	this.controller = controller;
+	this.outside = outside;
+	this.pointer = pointer;
 	this.captureEvents = new bh_ui_controllers__$UIDefaultController_CaptureEventsImpl();
 };
 $hxClasses["bh.ui.controllers._UIDefaultController.ControllableImpl"] = bh_ui_controllers__$UIDefaultController_ControllableImpl;
@@ -69837,35 +72164,19 @@ bh_ui_controllers__$UIDefaultController_ControllableImpl.__name__ = "bh.ui.contr
 bh_ui_controllers__$UIDefaultController_ControllableImpl.__interfaces__ = [bh_ui_Controllable];
 bh_ui_controllers__$UIDefaultController_ControllableImpl.prototype = {
 	trackOutsideClick: function(enabled) {
-		if(this.currentElement == null) {
+		var element = this.currentElement;
+		if(element == null) {
 			return;
 		}
-		if(enabled && this.subscribers.indexOf(this.currentElement) == -1) {
-			this.subscribers.push(this.currentElement);
-		} else if(!enabled) {
-			HxOverrides.remove(this.subscribers,this.currentElement);
-		}
+		this.outside.track(element,this.pressing ? this.pointer : null,enabled);
 	}
-	,setContext: function(element) {
+	,setContext: function(element,pressing) {
 		this.currentElement = element;
+		this.pressing = pressing;
 	}
 	,clearContext: function() {
 		this.currentElement = null;
-	}
-	,triggerOutsideEvents: function(notThisElement) {
-		if(notThisElement == null) {
-			var ret = this.subscribers;
-			this.subscribers = [];
-			return ret;
-		} else if(HxOverrides.remove(this.subscribers,notThisElement)) {
-			var ret = this.subscribers;
-			this.subscribers = [notThisElement];
-			return ret;
-		} else {
-			var ret = this.subscribers;
-			this.subscribers = [];
-			return ret;
-		}
+		this.pressing = false;
 	}
 	,pushEvent: function(event,source) {
 		this.controller.onScreenEvent(event,source);
@@ -69879,7 +72190,8 @@ var bh_ui_controllers_UIDefaultController = function(integration) {
 	this.exitResponse = null;
 	this.lastOverrideVersion = bh_base_CursorManager.getOverrideVersion();
 	this.lastCursor = bh_base_CursorManager.getDefaultCursor();
-	this.currentOver = null;
+	this.fingerControls = [];
+	this.outside = new bh_ui_controllers__$UIDefaultController_OutsideClicks();
 	var _gthis = this;
 	this.integration = integration;
 	this._updateCallback = function(element) {
@@ -69890,7 +72202,7 @@ var bh_ui_controllers_UIDefaultController = function(integration) {
 			_gthis._hits.push(element);
 		}
 	};
-	this.controllable = new bh_ui_controllers__$UIDefaultController_ControllableImpl(this);
+	this.mouseControl = new bh_ui_controllers__$UIDefaultController_ControllableImpl(this,this.outside,bh_ui_controllers_Pointer.mouse);
 };
 $hxClasses["bh.ui.controllers.UIDefaultController"] = bh_ui_controllers_UIDefaultController;
 bh_ui_controllers_UIDefaultController.__name__ = "bh.ui.controllers.UIDefaultController";
@@ -69958,30 +72270,33 @@ bh_ui_controllers_UIDefaultController.isShown = function(object) {
 	return true;
 };
 bh_ui_controllers_UIDefaultController.prototype = {
-	handleEvent: function(element,event,eventPos) {
+	getDebugName: function() {
+		return "default UI controller";
+	}
+	,handleEvent: function(element,event,eventPos,control) {
 		if(element == null) {
 			return false;
 		}
 		if(js_Boot.__implements(element,bh_ui_StandardUIElementEvents)) {
-			var wrapper = { event : event, eventPos : eventPos, control : this.controllable, consumed : true};
-			var captureEvents = this.controllable.captureEvents;
+			var wrapper = { event : event, eventPos : eventPos, control : control, consumed : true};
+			var captureEvents = control.captureEvents;
 			switch(event._hx_index) {
 			case 0:
 				var _g = event.button;
-				this.controllable.setContext(element);
+				control.setContext(element,true);
 				break;
 			case 1:
 				var _g = event.button;
-				this.controllable.setContext(element);
+				control.setContext(element,false);
 				break;
 			case 3:
 				var _g = event.button;
-				this.controllable.setContext(element);
+				control.setContext(element,false);
 				break;
 			default:
 			}
 			(js_Boot.__cast(element , bh_ui_StandardUIElementEvents)).onEvent(wrapper);
-			this.controllable.clearContext();
+			control.clearContext();
 			if(captureEvents.start == false && captureEvents.stop == false) {
 				return wrapper.consumed;
 			}
@@ -69996,77 +72311,123 @@ bh_ui_controllers_UIDefaultController.prototype = {
 		}
 		return false;
 	}
+	,controlOf: function(pointer) {
+		if(pointer.kind == bh_ui_controllers_PointerKind.Mouse) {
+			return this.mouseControl;
+		}
+		var _g = 0;
+		var _g1 = this.fingerControls;
+		while(_g < _g1.length) {
+			var control = _g1[_g];
+			++_g;
+			if(control.pointer == pointer) {
+				return control;
+			}
+		}
+		var control = new bh_ui_controllers__$UIDefaultController_ControllableImpl(this,this.outside,pointer);
+		this.fingerControls.push(control);
+		return control;
+	}
 	,handleClick: function(mousePoint,button,release,eventWrapper) {
-		var touch = bh_ui_controllers_PointerEvent.isTouch(eventWrapper.sourceEvent);
+		var control = this.controlOf(eventWrapper.pointer);
+		var touch = control.pointer.kind == bh_ui_controllers_PointerKind.Touch;
 		if(touch && !release) {
 			this.handleMove(mousePoint,eventWrapper);
 		}
-		var elements = this.getEventElements(mousePoint);
+		var elements = this.getEventElements(mousePoint,control);
 		var topElement = elements.length > 0 ? elements[0] : null;
 		if(this.integration.dispatchMouseClick(mousePoint,button,release) == false) {
 			if(release) {
-				var triggeredElements = this.controllable.triggerOutsideEvents(topElement);
 				var _g = 0;
-				while(_g < triggeredElements.length) {
-					var value = triggeredElements[_g];
+				var _g1 = this.outside.release(control.pointer,topElement);
+				while(_g < _g1.length) {
+					var value = _g1[_g];
 					++_g;
-					this.handleEvent(value,bh_ui_UIElementEvents.OnReleaseOutside(button),mousePoint);
+					this.handleEvent(value,bh_ui_UIElementEvents.OnReleaseOutside(button),mousePoint,control);
 				}
 			}
 			if(touch && release) {
-				this.endHover(mousePoint);
+				this.lift(control,mousePoint);
 			}
 			return;
 		}
 		if(release) {
-			var triggeredElements = this.controllable.triggerOutsideEvents(topElement);
 			var _g = 0;
-			while(_g < triggeredElements.length) {
-				var value = triggeredElements[_g];
+			var _g1 = this.outside.release(control.pointer,topElement);
+			while(_g < _g1.length) {
+				var value = _g1[_g];
 				++_g;
-				this.handleEvent(value,bh_ui_UIElementEvents.OnReleaseOutside(button),mousePoint);
+				this.handleEvent(value,bh_ui_UIElementEvents.OnReleaseOutside(button),mousePoint,control);
 			}
 		}
 		var _g = 0;
 		while(_g < elements.length) {
 			var element = elements[_g];
 			++_g;
-			if(this.handleEvent(element,release ? bh_ui_UIElementEvents.OnRelease(button) : bh_ui_UIElementEvents.OnPush(button),mousePoint)) {
+			if(this.handleEvent(element,release ? bh_ui_UIElementEvents.OnRelease(button) : bh_ui_UIElementEvents.OnPush(button),mousePoint,control)) {
 				break;
 			}
 		}
 		if(touch && release) {
-			this.endHover(mousePoint);
+			this.lift(control,mousePoint);
 		}
 	}
-	,endHover: function(pos) {
-		var over = this.currentOver;
-		if(over == null) {
-			return;
+	,lift: function(control,pos) {
+		var over = control.over;
+		control.over = null;
+		if(over != null) {
+			this.leave(over,control,pos);
 		}
-		this.currentOver = null;
-		this.handleEvent(over,bh_ui_UIElementEvents.OnLeave,pos);
+		control.captureEvents.target = null;
+		control.captureEvents.reset();
+		HxOverrides.remove(this.fingerControls,control);
+		this.outside.forget(control.pointer);
+	}
+	,overByAnother: function(element,control) {
+		if(this.mouseControl != control && this.mouseControl.over == element) {
+			return true;
+		}
+		var _g = 0;
+		var _g1 = this.fingerControls;
+		while(_g < _g1.length) {
+			var other = _g1[_g];
+			++_g;
+			if(other != control && other.over == element) {
+				return true;
+			}
+		}
+		return false;
+	}
+	,enter: function(element,control,pos) {
+		if(!this.overByAnother(element,control)) {
+			this.handleEvent(element,bh_ui_UIElementEvents.OnEnter,pos,control);
+		}
+	}
+	,leave: function(element,control,pos) {
+		if(!this.overByAnother(element,control)) {
+			this.handleEvent(element,bh_ui_UIElementEvents.OnLeave,pos,control);
+		}
 	}
 	,handleMouseWheel: function(mousePoint,wheelDelta,eventWrapper) {
 		if(this.integration.onMouseWheel(mousePoint,wheelDelta) == false) {
 			return;
 		}
 		var _g = 0;
-		var _g1 = this.getEventElements(mousePoint);
+		var _g1 = this.getEventElements(mousePoint,this.mouseControl);
 		while(_g < _g1.length) {
 			var element = _g1[_g];
 			++_g;
-			if(this.handleEvent(element,bh_ui_UIElementEvents.OnWheel(wheelDelta),mousePoint)) {
+			if(this.handleEvent(element,bh_ui_UIElementEvents.OnWheel(wheelDelta),mousePoint,this.mouseControl)) {
 				break;
 			}
 		}
 	}
-	,getEventElements: function(pos) {
+	,getEventElements: function(pos,control) {
 		this._hits.length = 0;
-		var captured = this.controllable.captureEvents.target;
+		var captured = control.captureEvents.target;
 		if(captured != null) {
 			if(js_Boot.__implements(captured,bh_ui_UIElementDisablable) && (js_Boot.__cast(captured , bh_ui_UIElementDisablable)).disabled) {
-				this.controllable.captureEvents.target = null;
+				control.captureEvents.target = null;
 			} else {
 				this._hits.push(captured);
 				return this._hits;
@@ -70081,29 +72442,31 @@ bh_ui_controllers_UIDefaultController.prototype = {
 		return this._hits;
 	}
 	,handleMove: function(mousePoint,eventWrapper) {
+		var control = this.controlOf(eventWrapper.pointer);
 		if(this.integration.dispatchMouseMove(mousePoint) == false) {
 			return;
 		}
-		var elements = this.getEventElements(mousePoint);
+		var elements = this.getEventElements(mousePoint,control);
 		var element = elements.length > 0 ? elements[0] : null;
 		if(element != null) {
-			this.handleEvent(element,bh_ui_UIElementEvents.OnMouseMove,mousePoint);
+			this.handleEvent(element,bh_ui_UIElementEvents.OnMouseMove,mousePoint,control);
 		}
-		if(element == null && this.currentOver != null) {
-			this.handleEvent(this.currentOver,bh_ui_UIElementEvents.OnLeave,mousePoint);
-			this.currentOver = null;
-		} else if(element != null && element != this.currentOver) {
-			if(this.currentOver != null) {
-				this.handleEvent(this.currentOver,bh_ui_UIElementEvents.OnLeave,mousePoint);
+		var over = control.over;
+		if(element != over) {
+			control.over = element;
+			if(over != null) {
+				this.leave(over,control,mousePoint);
 			}
-			this.handleEvent(element,bh_ui_UIElementEvents.OnEnter,mousePoint);
-			this.currentOver = element;
+			if(element != null) {
+				this.enter(element,control,mousePoint);
+			}
 		}
 		this.updateCursor();
 	}
 	,updateCursor: function() {
 		var overrideCursor = bh_base_CursorManager.getOverrideCursor();
-		var cursor = overrideCursor != null ? overrideCursor : this.currentOver != null && js_Boot.__implements(this.currentOver,bh_ui_UIElementCursor) ? (js_Boot.__cast(this.currentOver , bh_ui_UIElementCursor)).getCursor() : bh_base_CursorManager.getDefaultCursor();
+		var over = this.mouseControl.over;
+		var cursor = overrideCursor != null ? overrideCursor : over != null && js_Boot.__implements(over,bh_ui_UIElementCursor) ? (js_Boot.__cast(over , bh_ui_UIElementCursor)).getCursor() : bh_base_CursorManager.getDefaultCursor();
 		var version = bh_base_CursorManager.getOverrideVersion();
 		if(version == this.lastOverrideVersion && Type.enumEq(cursor,this.lastCursor)) {
 			return;
@@ -70135,9 +72498,17 @@ bh_ui_controllers_UIDefaultController.prototype = {
 		return bh_ui_controllers_UIControllerResult.UIControllerRunning;
 	}
 	,clearState: function() {
-		this.currentOver = null;
-		this.controllable.captureEvents.target = null;
-		this.controllable.captureEvents.reset();
+		this.mouseControl.over = null;
+		this.mouseControl.captureEvents.target = null;
+		this.mouseControl.captureEvents.reset();
+		var _g = 0;
+		var _g1 = this.fingerControls;
+		while(_g < _g1.length) {
+			var control = _g1[_g];
+			++_g;
+			this.outside.forget(control.pointer);
+		}
+		this.fingerControls.length = 0;
 	}
 	,lifecycleEvent: function(event) {
 	}
@@ -70145,13 +72516,13 @@ bh_ui_controllers_UIDefaultController.prototype = {
 		if(this.integration.onKey(keyCode,release) == false) {
 			return;
 		}
-		var elements = this.getEventElements(mousePoint);
+		var elements = this.getEventElements(mousePoint,this.mouseControl);
 		this.onScreenEvent(bh_ui_UIScreenEvent.UIKeyPress(keyCode,release),null);
 		var _g = 0;
 		while(_g < elements.length) {
 			var element = elements[_g];
 			++_g;
-			if(this.handleEvent(element,bh_ui_UIElementEvents.OnKey(keyCode,release),mousePoint)) {
+			if(this.handleEvent(element,bh_ui_UIElementEvents.OnKey(keyCode,release),mousePoint,this.mouseControl)) {
 				break;
 			}
 		}
@@ -70285,6 +72656,19 @@ bh_ui_screens_ScreenManager.takeExitResponse = function(dialog) {
 	var result = controller.exitResponse;
 	controller.exitResponse = null;
 	return result;
+};
+bh_ui_screens_ScreenManager.transformRestore = function(root) {
+	var scaleX = root.scaleX;
+	var scaleY = root.scaleY;
+	var rotation = root.rotation;
+	return function() {
+		root.posChanged = true;
+		root.scaleX = scaleX;
+		root.posChanged = true;
+		root.scaleY = scaleY;
+		root.posChanged = true;
+		root.rotation = rotation;
+	};
 };
 bh_ui_screens_ScreenManager.thrownValue = function(e) {
 	if(((e) instanceof haxe_ValueException)) {
@@ -70633,17 +73017,21 @@ bh_ui_screens_ScreenManager.prototype = {
 				break;
 			case 1:
 				var result1 = result.result;
-				this.finalizeTransition();
 				var _g2 = this.mode;
 				if(_g2._hx_index == 3) {
 					var dialog = _g2.dialog;
 					var caller = _g2.caller;
 					var previousMode = _g2.previousMode;
 					var dialogName = _g2.dialogName;
-					this.updateScreenMode(previousMode);
-					caller.onScreenEvent(bh_ui_UIScreenEvent.UIOnControllerEvent(bh_ui_ControllerEvents.OnDialogResult(dialogName,result1)),null);
+					if(dialog == screen) {
+						this.finalizeTransition();
+						this.updateScreenMode(previousMode);
+						caller.onScreenEvent(bh_ui_UIScreenEvent.UIOnControllerEvent(bh_ui_ControllerEvents.OnDialogResult(dialogName,result1)),null);
+					} else {
+						throw haxe_Exception.thrown("unhandled exit " + Std.string(result1) + " code from " + screen.getController().getDebugName() + (" in " + Std.string(this.mode)));
+					}
 				} else {
-					throw haxe_Exception.thrown("unhandled exit " + Std.string(result1) + " code in " + Std.string(this.mode));
+					throw haxe_Exception.thrown("unhandled exit " + Std.string(result1) + " code from " + screen.getController().getDebugName() + (" in " + Std.string(this.mode)));
 				}
 				break;
 			}
@@ -70850,6 +73238,7 @@ bh_ui_screens_ScreenManager.prototype = {
 	,modalDialog: function(dialog,caller,dialogName,data) {
 		this.finalizeTransition();
 		bh_ui_screens_ScreenManager.takeExitResponse(dialog);
+		dialog.clear();
 		dialog.load();
 		this.updateScreenMode(bh_ui_screens__$ScreenManager_ScreenManagerMode.Dialog(dialog,caller,this.mode,dialogName),data);
 		var overlayConfig = this.readOverlayConfig(dialog);
@@ -71232,6 +73621,31 @@ bh_ui_screens_ScreenManager.prototype = {
 		this.transitionTweens.length = 0;
 		this.transitionTweenGenerations.length = 0;
 	}
+	,screenOwnTween: function(screen,enter) {
+		if(!((screen) instanceof bh_ui_screens_UIScreenBase)) {
+			return null;
+		}
+		var base = screen;
+		if(enter) {
+			return base.onEnterTransition(this.tweens);
+		} else {
+			return base.onExitTransition(this.tweens);
+		}
+	}
+	,followTransitionTween: function(tween,ending) {
+		this.trackTransitionTween(tween);
+		if(tween.completed) {
+			return;
+		}
+		ending.pending++;
+		var own = tween.onComplete;
+		tween.setOnComplete(function() {
+			if(own != null) {
+				own();
+			}
+			ending.ended();
+		});
+	}
 	,switchScreen: function(newScreenMode,transition,data) {
 		var _gthis = this;
 		if(transition == null || (transition == null ? false : transition._hx_index == 0)) {
@@ -71247,6 +73661,7 @@ bh_ui_screens_ScreenManager.prototype = {
 			var _g1 = _g.previousMode;
 			var _g1 = _g.dialogName;
 			this.closeDialogWithTransition(bh_ui_screens_ScreenTransition.None);
+			this.removeModalOverlay();
 		}
 		switch(newScreenMode._hx_index) {
 		case 0:
@@ -71308,7 +73723,14 @@ bh_ui_screens_ScreenManager.prototype = {
 		}
 		this.isTransitioning = true;
 		var oldMode = this.mode;
+		var restores = [];
 		this.transitionCleanup = function() {
+			var _g = 0;
+			while(_g < restores.length) {
+				var restore = restores[_g];
+				++_g;
+				restore();
+			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
@@ -71338,13 +73760,14 @@ bh_ui_screens_ScreenManager.prototype = {
 			_g.push(s1);
 		}
 		this.notifyScreenChange(oldMode,newScreenMode,_g,screensToRemove);
-		this.executeTransition(transition,screensToRemove,screensToAdd);
+		this.executeTransition(transition,screensToRemove,screensToAdd,restores);
 	}
 	,switchTo: function(screen,data,transition) {
 		this.switchScreen(bh_ui_screens__$ScreenManager_ScreenManagerMode.Single(screen),transition,data);
 	}
 	,modalDialogWithTransition: function(dialog,caller,dialogName,data,transition) {
 		bh_ui_screens_ScreenManager.takeExitResponse(dialog);
+		dialog.clear();
 		dialog.load();
 		this.switchScreen(bh_ui_screens__$ScreenManager_ScreenManagerMode.Dialog(dialog,caller,this.mode,dialogName),transition,data);
 		var overlayConfig = this.readOverlayConfig(dialog);
@@ -71366,9 +73789,22 @@ bh_ui_screens_ScreenManager.prototype = {
 			var previousMode = _g.previousMode;
 			var dialogName = _g.dialogName;
 			var result = bh_ui_screens_ScreenManager.takeExitResponse(dialog);
+			var underneath;
+			if(previousMode._hx_index == 3) {
+				var _g = previousMode.caller;
+				var _g = previousMode.previousMode;
+				var _g = previousMode.dialogName;
+				var prevDialog = previousMode.dialog;
+				underneath = prevDialog;
+			} else {
+				underneath = null;
+			}
 			if(transition == null || (transition == null ? false : transition._hx_index == 0)) {
 				this.removeModalOverlay();
 				this.updateScreenMode(previousMode);
+				if(underneath != null) {
+					this.showOverlayOf(underneath);
+				}
 				caller.onScreenEvent(bh_ui_UIScreenEvent.UIOnControllerEvent(bh_ui_ControllerEvents.OnDialogResult(dialogName,result)),null);
 				return;
 			}
@@ -71410,11 +73846,29 @@ bh_ui_screens_ScreenManager.prototype = {
 			default:
 			}
 			var overlayConfig = this.readOverlayConfig(dialog);
+			var underneathConfig = underneath != null ? this.readOverlayConfig(underneath) : null;
 			if(overlayConfig != null) {
-				this.tweenOverlayOut(overlayConfig,transition);
+				var tmp;
+				if(underneathConfig != null) {
+					var tmp1 = underneathConfig.alpha;
+					tmp = tmp1 != null ? tmp1 : 0.5;
+				} else {
+					tmp = 0.0;
+				}
+				this.tweenOverlayOut(overlayConfig,transition,tmp);
 			}
+			var restores = [];
 			this.transitionCleanup = function() {
+				var _g = 0;
+				while(_g < restores.length) {
+					var restore = restores[_g];
+					++_g;
+					restore();
+				}
 				_gthis.removeModalOverlay();
+				if(underneath != null) {
+					_gthis.showOverlayOf(underneath);
+				}
 				dialog.getController().lifecycleEvent(bh_ui_controllers_UIControllerLifecycleEvent.LifecycleControllerFinished);
 				dialog.onScreenEvent(bh_ui_UIScreenEvent.UILeaving,null);
 				dialog.onScreenEvent(bh_ui_UIScreenEvent.UIOnControllerEvent(bh_ui_ControllerEvents.Leaving),null);
@@ -71431,7 +73885,7 @@ bh_ui_screens_ScreenManager.prototype = {
 			};
 			this.mode = previousMode;
 			this.notifyScreenChange(bh_ui_screens__$ScreenManager_ScreenManagerMode.Dialog(dialog,caller,previousMode,dialogName),previousMode,null,[dialog]);
-			this.executeExitTransition(transition,dialogRoot);
+			this.executeExitTransition(transition,dialog,restores);
 		} else {
 			throw haxe_Exception.thrown("closeDialogWithTransition called but not in Dialog mode");
 		}
@@ -71571,7 +74025,7 @@ bh_ui_screens_ScreenManager.prototype = {
 			break;
 		}
 	}
-	,executeTransition: function(transition,screensToRemove,screensToAdd) {
+	,executeTransition: function(transition,screensToRemove,screensToAdd,restores) {
 		var _gthis = this;
 		var screenWidth = this.app.s2d.width;
 		var screenHeight = this.app.s2d.height;
@@ -71595,7 +74049,7 @@ bh_ui_screens_ScreenManager.prototype = {
 		case 1:
 			var duration = transition.duration;
 			var easing = transition.easing;
-			var lastTween = null;
+			var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
 			var map = screensToAdd;
 			var _g_map = map;
 			var _g_keys = map.keys();
@@ -71606,30 +74060,38 @@ bh_ui_screens_ScreenManager.prototype = {
 				var screen = _g_key;
 				var _ = _g_value;
 				var root = screen.getSceneRoot();
+				var own = _gthis.screenOwnTween(screen,true);
+				if(own != null) {
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
 				root.alpha = 0.0;
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Alpha(1.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Alpha(1.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
 				++_g;
 				var root = screen.getSceneRoot();
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Alpha(0.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+				var own = _gthis.screenOwnTween(screen,false);
+				if(own != null) {
+					restores.push(restore);
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Alpha(0.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
-			if(lastTween != null) {
-				lastTween.setOnComplete(onComplete);
-			} else {
-				onComplete();
-			}
+			ending.started();
 			break;
 		case 2:
 			var duration = transition.duration;
 			var easing = transition.easing;
-			var lastTween = null;
+			var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
 			var map = screensToAdd;
 			var _g_map = map;
 			var _g_keys = map.keys();
@@ -71640,31 +74102,39 @@ bh_ui_screens_ScreenManager.prototype = {
 				var screen = _g_key;
 				var _ = _g_value;
 				var root = screen.getSceneRoot();
+				var own = _gthis.screenOwnTween(screen,true);
+				if(own != null) {
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
 				root.posChanged = true;
 				root.x = screenWidth;
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(0.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(0.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
 				++_g;
 				var root = screen.getSceneRoot();
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(-screenWidth)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+				var own = _gthis.screenOwnTween(screen,false);
+				if(own != null) {
+					restores.push(restore);
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(-screenWidth)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
-			if(lastTween != null) {
-				lastTween.setOnComplete(onComplete);
-			} else {
-				onComplete();
-			}
+			ending.started();
 			break;
 		case 3:
 			var duration = transition.duration;
 			var easing = transition.easing;
-			var lastTween = null;
+			var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
 			var map = screensToAdd;
 			var _g_map = map;
 			var _g_keys = map.keys();
@@ -71675,31 +74145,39 @@ bh_ui_screens_ScreenManager.prototype = {
 				var screen = _g_key;
 				var _ = _g_value;
 				var root = screen.getSceneRoot();
+				var own = _gthis.screenOwnTween(screen,true);
+				if(own != null) {
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
 				root.posChanged = true;
 				root.x = -screenWidth;
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(0.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(0.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
 				++_g;
 				var root = screen.getSceneRoot();
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(screenWidth)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+				var own = _gthis.screenOwnTween(screen,false);
+				if(own != null) {
+					restores.push(restore);
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.X(screenWidth)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
-			if(lastTween != null) {
-				lastTween.setOnComplete(onComplete);
-			} else {
-				onComplete();
-			}
+			ending.started();
 			break;
 		case 4:
 			var duration = transition.duration;
 			var easing = transition.easing;
-			var lastTween = null;
+			var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
 			var map = screensToAdd;
 			var _g_map = map;
 			var _g_keys = map.keys();
@@ -71710,31 +74188,39 @@ bh_ui_screens_ScreenManager.prototype = {
 				var screen = _g_key;
 				var _ = _g_value;
 				var root = screen.getSceneRoot();
+				var own = _gthis.screenOwnTween(screen,true);
+				if(own != null) {
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
 				root.posChanged = true;
 				root.y = screenHeight;
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(0.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(0.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
 				++_g;
 				var root = screen.getSceneRoot();
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(-screenHeight)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+				var own = _gthis.screenOwnTween(screen,false);
+				if(own != null) {
+					restores.push(restore);
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(-screenHeight)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
-			if(lastTween != null) {
-				lastTween.setOnComplete(onComplete);
-			} else {
-				onComplete();
-			}
+			ending.started();
 			break;
 		case 5:
 			var duration = transition.duration;
 			var easing = transition.easing;
-			var lastTween = null;
+			var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
 			var map = screensToAdd;
 			var _g_map = map;
 			var _g_keys = map.keys();
@@ -71745,26 +74231,34 @@ bh_ui_screens_ScreenManager.prototype = {
 				var screen = _g_key;
 				var _ = _g_value;
 				var root = screen.getSceneRoot();
+				var own = _gthis.screenOwnTween(screen,true);
+				if(own != null) {
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
 				root.posChanged = true;
 				root.y = -screenHeight;
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(0.0)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(0.0)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
 			var _g = 0;
 			while(_g < screensToRemove.length) {
 				var screen = screensToRemove[_g];
 				++_g;
 				var root = screen.getSceneRoot();
-				lastTween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(screenHeight)],easing);
-				lastTween.skipFirstDt = true;
-				_gthis.trackTransitionTween(lastTween);
+				var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+				var own = _gthis.screenOwnTween(screen,false);
+				if(own != null) {
+					restores.push(restore);
+					_gthis.followTransitionTween(own,ending);
+					continue;
+				}
+				var tween = _gthis.tweens.tween(root,duration,[bh_base_TweenProperty.Y(screenHeight)],easing);
+				tween.skipFirstDt = true;
+				_gthis.followTransitionTween(tween,ending);
 			}
-			if(lastTween != null) {
-				lastTween.setOnComplete(onComplete);
-			} else {
-				onComplete();
-			}
+			ending.started();
 			break;
 		case 6:
 			var fn = transition.fn;
@@ -71793,8 +74287,9 @@ bh_ui_screens_ScreenManager.prototype = {
 			break;
 		}
 	}
-	,executeExitTransition: function(transition,root) {
+	,executeExitTransition: function(transition,screen,restores) {
 		var _gthis = this;
+		var root = screen.getSceneRoot();
 		var screenWidth = this.app.s2d.width;
 		var screenHeight = this.app.s2d.height;
 		var serial = ++this.transitionSerial;
@@ -71810,6 +74305,74 @@ bh_ui_screens_ScreenManager.prototype = {
 				cleanup();
 			}
 		};
+		switch(transition._hx_index) {
+		case 1:
+			var _g = transition.duration;
+			var _g = transition.easing;
+			var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+			var own = this.screenOwnTween(screen,false);
+			if(own != null) {
+				restores.push(restore);
+				var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
+				this.followTransitionTween(own,ending);
+				ending.started();
+				return;
+			}
+			break;
+		case 2:
+			var _g = transition.duration;
+			var _g = transition.easing;
+			var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+			var own = this.screenOwnTween(screen,false);
+			if(own != null) {
+				restores.push(restore);
+				var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
+				this.followTransitionTween(own,ending);
+				ending.started();
+				return;
+			}
+			break;
+		case 3:
+			var _g = transition.duration;
+			var _g = transition.easing;
+			var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+			var own = this.screenOwnTween(screen,false);
+			if(own != null) {
+				restores.push(restore);
+				var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
+				this.followTransitionTween(own,ending);
+				ending.started();
+				return;
+			}
+			break;
+		case 4:
+			var _g = transition.duration;
+			var _g = transition.easing;
+			var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+			var own = this.screenOwnTween(screen,false);
+			if(own != null) {
+				restores.push(restore);
+				var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
+				this.followTransitionTween(own,ending);
+				ending.started();
+				return;
+			}
+			break;
+		case 5:
+			var _g = transition.duration;
+			var _g = transition.easing;
+			var restore = bh_ui_screens_ScreenManager.transformRestore(root);
+			var own = this.screenOwnTween(screen,false);
+			if(own != null) {
+				restores.push(restore);
+				var ending = new bh_ui_screens__$ScreenManager_TransitionEnding(onComplete);
+				this.followTransitionTween(own,ending);
+				ending.started();
+				return;
+			}
+			break;
+		default:
+		}
 		switch(transition._hx_index) {
 		case 0:
 			onComplete();
@@ -71844,6 +74407,18 @@ bh_ui_screens_ScreenManager.prototype = {
 			fn(this.tweens,root,root,onComplete);
 			break;
 		}
+	}
+	,showOverlayOf: function(dialog) {
+		var config = this.readOverlayConfig(dialog);
+		if(config == null) {
+			return;
+		}
+		this.removeModalOverlay();
+		this.modalOverlay = this.createModalOverlay(config);
+		if(config.blur != null && config.blur > 0 && this.activeScreens.indexOf(dialog) != -1) {
+			this.applyBlurToUnderlyingScreens(config.blur,dialog);
+		}
+		this.modalOverlay.alpha = this.modalOverlayTargetAlpha;
 	}
 	,readOverlayConfig: function(dialog) {
 		if(((dialog) instanceof bh_ui_screens_UIScreenBase)) {
@@ -71963,26 +74538,52 @@ bh_ui_screens_ScreenManager.prototype = {
 		var tween = this.tweens.tween(overlay,duration,[bh_base_TweenProperty.Alpha(targetAlpha)],te.easing);
 		tween.skipFirstDt = true;
 	}
-	,tweenOverlayOut: function(config,transition) {
+	,tweenOverlayOut: function(config,transition,toAlpha) {
+		if(toAlpha == null) {
+			toAlpha = 0.0;
+		}
 		var overlay = this.modalOverlay;
 		if(overlay == null) {
 			return;
 		}
+		var replaced = toAlpha > 0;
 		if(transition == null || (transition == null ? false : transition._hx_index == 0)) {
-			this.removeModalOverlay();
+			if(!replaced) {
+				this.removeModalOverlay();
+			}
 			return;
 		}
 		var te = this.getTransitionDurationAndEasing(transition);
 		var tmp = config.fadeOut;
 		var duration = tmp != null ? tmp : te.duration;
 		if(duration <= 0) {
-			this.removeModalOverlay();
+			if(!replaced) {
+				this.removeModalOverlay();
+			}
 			return;
 		}
 		this.tweens.cancelAll(overlay);
-		this.tweens.tween(overlay,duration,[bh_base_TweenProperty.Alpha(0.0)],te.easing);
+		this.tweens.tween(overlay,duration,[bh_base_TweenProperty.Alpha(toAlpha)],te.easing);
 	}
 	,__class__: bh_ui_screens_ScreenManager
+};
+var bh_ui_screens__$ScreenManager_TransitionEnding = function(onEnd) {
+	this.pending = 1;
+	this.onEnd = onEnd;
+};
+$hxClasses["bh.ui.screens._ScreenManager.TransitionEnding"] = bh_ui_screens__$ScreenManager_TransitionEnding;
+bh_ui_screens__$ScreenManager_TransitionEnding.__name__ = "bh.ui.screens._ScreenManager.TransitionEnding";
+bh_ui_screens__$ScreenManager_TransitionEnding.prototype = {
+	started: function() {
+		this.ended();
+	}
+	,ended: function() {
+		this.pending--;
+		if(this.pending == 0) {
+			this.onEnd();
+		}
+	}
+	,__class__: bh_ui_screens__$ScreenManager_TransitionEnding
 };
 var bh_ui_screens_ScreenTransition = $hxEnums["bh.ui.screens.ScreenTransition"] = { __ename__:true,__constructs__:null
 	,None: {_hx_name:"None",_hx_index:0,__enum__:"bh.ui.screens.ScreenTransition",toString:$estr}
@@ -80757,23 +83358,63 @@ h2d_RenderContext.prototype = $extend(h3d_impl_RenderContext.prototype,{
 		this.renderY = y;
 		this.renderW = w;
 		this.renderH = h;
-		var scaleX = this.scene.viewportA * this.engine.width / 2;
-		var scaleY = this.scene.viewportD * this.engine.height / 2;
-		if(this.inFilter != null) {
+		var x2 = x + w;
+		var y2 = y + h;
+		var ax;
+		var ay;
+		var bx;
+		var by;
+		if(this.curTarget != null) {
 			var fa = this.baseShader.filterMatrixA__;
 			var fb = this.baseShader.filterMatrixB__;
-			var x2 = x + w;
-			var y2 = y + h;
 			var rx1 = x * fa.x + y * fa.y + fa.z;
 			var ry1 = x * fb.x + y * fb.y + fb.z;
 			var rx2 = x2 * fa.x + y2 * fa.y + fa.z;
 			var ry2 = x2 * fb.x + y2 * fb.y + fb.z;
-			x = rx1;
-			y = ry1;
-			w = rx2 - rx1;
-			h = ry2 - ry1;
+			var halfW = this.curTarget.width / 2;
+			var halfH = this.curTarget.height / 2;
+			ax = (rx1 * this.viewA + this.viewX + 1) * halfW;
+			ay = (ry1 * this.viewD + this.viewY + 1) * halfH;
+			bx = (rx2 * this.viewA + this.viewX + 1) * halfW;
+			by = (ry2 * this.viewD + this.viewY + 1) * halfH;
+		} else if(this.inFilter == null) {
+			var target = this.engine.getCurrentTarget();
+			var halfW = (target != null ? target.width : this.engine.width) / 2;
+			var halfH = (target != null ? target.height : this.engine.height) / 2;
+			ax = (x * this.scene.viewportA + this.scene.viewportX + 1) * halfW;
+			ay = (y * this.scene.viewportD + this.scene.viewportY + 1) * halfH;
+			bx = (x2 * this.scene.viewportA + this.scene.viewportX + 1) * halfW;
+			by = (y2 * this.scene.viewportD + this.scene.viewportY + 1) * halfH;
+		} else {
+			this.hasRenderZone = true;
+			this.renderX = x;
+			this.renderY = y;
+			this.renderW = w;
+			this.renderH = h;
+			var scaleX = this.scene.viewportA * this.engine.width / 2;
+			var scaleY = this.scene.viewportD * this.engine.height / 2;
+			if(this.inFilter != null) {
+				var fa = this.baseShader.filterMatrixA__;
+				var fb = this.baseShader.filterMatrixB__;
+				var x2 = x + w;
+				var y2 = y + h;
+				var rx1 = x * fa.x + y * fa.y + fa.z;
+				var ry1 = x * fb.x + y * fb.y + fb.z;
+				var rx2 = x2 * fa.x + y2 * fa.y + fa.z;
+				var ry2 = x2 * fb.x + y2 * fb.y + fb.z;
+				x = rx1;
+				y = ry1;
+				w = rx2 - rx1;
+				h = ry2 - ry1;
+			}
+			this.engine.setRenderZone(x * scaleX + (this.scene.viewportX + 1) * (this.engine.width / 2) + 1e-10 | 0,y * scaleY + (this.scene.viewportY + 1) * (this.engine.height / 2) + 1e-10 | 0,w * scaleX + 1e-10 | 0,h * scaleY + 1e-10 | 0);
+			return;
 		}
-		this.engine.setRenderZone(x * scaleX + (this.scene.viewportX + 1) * (this.engine.width / 2) + 1e-10 | 0,y * scaleY + (this.scene.viewportY + 1) * (this.engine.height / 2) + 1e-10 | 0,w * scaleX + 1e-10 | 0,h * scaleY + 1e-10 | 0);
+		var px1 = Math.ceil(Math.min(ax,bx) - 0.5);
+		var py1 = Math.ceil(Math.min(ay,by) - 0.5);
+		var px2 = Math.ceil(Math.max(ax,bx) - 0.5);
+		var py2 = Math.ceil(Math.max(ay,by) - 0.5);
+		this.engine.setRenderZone(px1,py1,px2 - px1,py2 - py1);
 	}
 	,drawScene: function() {
 		this.scene.drawRec(this);
@@ -80783,7 +83424,19 @@ h2d_RenderContext.prototype = $extend(h3d_impl_RenderContext.prototype,{
 			this.texture = h3d_mat_Texture.fromColor(16711935);
 		}
 		this.baseShader.texture__ = this.texture;
-		this.texture.set_filter((this.currentObj.smooth == null ? this.defaultSmooth : this.currentObj.smooth) ? h3d_mat_Filter.Linear : h3d_mat_Filter.Nearest);
+		var tmp;
+		if(this.currentObj.smooth == null) {
+			var fallback = this.defaultSmooth;
+			if(!bh_base_SmoothTextures.any) {
+				tmp = fallback;
+			} else {
+				var asked = bh_base_SmoothTextures.pages.h[this.texture.__id__];
+				tmp = asked == null ? fallback : asked;
+			}
+		} else {
+			tmp = this.currentObj.smooth;
+		}
+		this.texture.set_filter(tmp ? h3d_mat_Filter.Linear : h3d_mat_Filter.Nearest);
 		this.texture.set_wrap(this.currentObj.tileWrap && (this.currentObj.filter == null || this.inFilter != null) ? h3d_mat_Wrap.Repeat : h3d_mat_Wrap.Clamp);
 		var blend = this.currentObj.blendMode;
 		if(this.inFilter != null && this.inFilter.spr == this.currentObj && blend == h2d_BlendMode.Erase) {
@@ -100866,13 +103519,6 @@ var haxe_CallStack = {};
 haxe_CallStack.callStack = function() {
 	return haxe_NativeStackTrace.toHaxe(haxe_NativeStackTrace.callStack());
 };
-var haxe_IMap = function() { };
-$hxClasses["haxe.IMap"] = haxe_IMap;
-haxe_IMap.__name__ = "haxe.IMap";
-haxe_IMap.__isInterface__ = true;
-haxe_IMap.prototype = {
-	__class__: haxe_IMap
-};
 var haxe_EntryPoint = function() { };
 $hxClasses["haxe.EntryPoint"] = haxe_EntryPoint;
 haxe_EntryPoint.__name__ = "haxe.EntryPoint";
@@ -102546,78 +105192,6 @@ $hxClasses["haxe.ds._List.ListNode"] = haxe_ds__$List_ListNode;
 haxe_ds__$List_ListNode.__name__ = "haxe.ds._List.ListNode";
 haxe_ds__$List_ListNode.prototype = {
 	__class__: haxe_ds__$List_ListNode
-};
-var haxe_ds_ObjectMap = function() {
-	this.h = { __keys__ : { }};
-};
-$hxClasses["haxe.ds.ObjectMap"] = haxe_ds_ObjectMap;
-haxe_ds_ObjectMap.__name__ = "haxe.ds.ObjectMap";
-haxe_ds_ObjectMap.__interfaces__ = [haxe_IMap];
-haxe_ds_ObjectMap.prototype = {
-	set: function(key,value) {
-		var id = key.__id__;
-		if(id == null) {
-			id = (key.__id__ = $global.$haxeUID++);
-		}
-		this.h[id] = value;
-		this.h.__keys__[id] = key;
-	}
-	,get: function(key) {
-		return this.h[key.__id__];
-	}
-	,remove: function(key) {
-		var id = key.__id__;
-		if(this.h.__keys__[id] == null) {
-			return false;
-		}
-		delete(this.h[id]);
-		delete(this.h.__keys__[id]);
-		return true;
-	}
-	,keys: function() {
-		var a = [];
-		for( var key in this.h.__keys__ ) {
-		if(this.h.hasOwnProperty(key)) {
-			a.push(this.h.__keys__[key]);
-		}
-		}
-		return new haxe_iterators_ArrayIterator(a);
-	}
-	,iterator: function() {
-		return { ref : this.h, it : this.keys(), hasNext : function() {
-			return this.it.hasNext();
-		}, next : function() {
-			var i = this.it.next();
-			return this.ref[i.__id__];
-		}};
-	}
-	,copy: function() {
-		var copied = new haxe_ds_ObjectMap();
-		var key = this.keys();
-		while(key.hasNext()) {
-			var key1 = key.next();
-			copied.set(key1,this.h[key1.__id__]);
-		}
-		return copied;
-	}
-	,toString: function() {
-		var s_b = "";
-		s_b += "[";
-		var it = this.keys();
-		var i = it;
-		while(i.hasNext()) {
-			var i1 = i.next();
-			s_b += Std.string(Std.string(i1));
-			s_b += " => ";
-			s_b += Std.string(Std.string(this.h[i1.__id__]));
-			if(it.hasNext()) {
-				s_b += ", ";
-			}
-		}
-		s_b += "]";
-		return s_b;
-	}
-	,__class__: haxe_ds_ObjectMap
 };
 var haxe_ds_StringMap = function() {
 	this.h = Object.create(null);
@@ -105521,6 +108095,31 @@ hxd_Pixels.prototype = {
 	}
 	,invalidFormat: function() {
 		throw haxe_Exception.thrown("Unsupported format for this operation : " + Std.string(this.innerFormat));
+	}
+	,blit: function(x,y,src,srcX,srcY,width,height) {
+		if(x < 0 || y < 0 || x + width > this.width || y + height > this.height) {
+			throw haxe_Exception.thrown("Pixels.blit() outside bounds");
+		}
+		if(srcX < 0 || srcX < 0 || srcX + width > src.width || srcY + height > src.height) {
+			throw haxe_Exception.thrown("Pixels.blit() outside src bounds");
+		}
+		if((this.flags & 1 << hxd_Flags.ReadOnly._hx_index) != 0) {
+			this.copyInner();
+		}
+		src.convert(this.innerFormat);
+		var bpp = this.bytesPerPixel;
+		if(bpp == 0) {
+			throw haxe_Exception.thrown("assert");
+		}
+		var stride = hxd_Pixels.calcStride(width,this.innerFormat);
+		var _g = 0;
+		var _g1 = height;
+		while(_g < _g1) {
+			var dy = _g++;
+			var srcP = (srcX + (dy + srcY) * src.width) * bpp + src.offset;
+			var dstP = (x + (dy + y) * this.width) * bpp + this.offset;
+			this.bytes.blit(dstP,src.bytes,srcP,stride);
+		}
 	}
 	,toVector: function() {
 		var vec = new Array(this.width * this.height);
@@ -140510,19 +143109,19 @@ screens_ColorPickerDialog.prototype = $extend(bh_ui_screens_UIScreenBase.prototy
 				}
 			}
 			break;
-		case 7:
-			var value = event.value;
-			if(source == this.sliderR || source == this.sliderG || source == this.sliderB) {
-				this.updatePreview();
-			}
-			break;
 		case 8:
 			var value = event.value;
 			if(source == this.sliderR || source == this.sliderG || source == this.sliderB) {
 				this.updatePreview();
 			}
 			break;
-		case 12:
+		case 9:
+			var value = event.value;
+			if(source == this.sliderR || source == this.sliderG || source == this.sliderB) {
+				this.updatePreview();
+			}
+			break;
+		case 13:
 			var keyCode = event.keyCode;
 			var release = event.release;
 			if(keyCode == 13) {
@@ -140603,7 +143202,7 @@ screens_OkCancelDialog.prototype = $extend(bh_ui_screens_UIScreenBase.prototype,
 				this.closeWith(false);
 			}
 			break;
-		case 12:
+		case 13:
 			if(event.release == false) {
 				var keyCode = event.keyCode;
 				if(keyCode == 13) {
@@ -140663,7 +143262,7 @@ screens_advanced_ConditionalsDemoScreen.prototype = $extend(DemoScreenBase.proto
 		this.addObjectToLayer(this.statusText,bh_ui_screens_LayersEnum.DefaultLayer);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var val = event.value;
 			if(source == this.valueSlider) {
 				this.currentValue = val;
@@ -140721,7 +143320,7 @@ screens_advanced_ExpressionsDemoScreen.prototype = $extend(DemoScreenBase.protot
 		this.addBuilderResult(this.demoResult);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var val = event.value;
 			if(source == this.valueSlider) {
 				if(this.demoResult != null) {
@@ -140801,7 +143400,7 @@ screens_advanced_IncrementalDemoScreen.prototype = $extend(DemoScreenBase.protot
 		this.addObjectToLayer(this.statusText,bh_ui_screens_LayersEnum.DefaultLayer);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var val = event.value;
 			if(source == this.valueSlider) {
 				this.currentValue = val;
@@ -140849,23 +143448,24 @@ screens_advanced_InteractivesDemoScreen.prototype = $extend(DemoScreenBase.proto
 		if(this.richHelper != null) {
 			this.richHelper.handleEvent(event);
 		}
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var _g = event.event;
 			var _g1 = event.id;
 			var _g2 = event.metadata;
+			var _g3 = event.pointer;
 			switch(_g._hx_index) {
 			case 0:
 				var id = _g1;
 				var metadata = _g2;
 				this.handleClick(id,metadata);
 				break;
-			case 14:
+			case 15:
 				var _g3 = _g.data;
 				var id = _g1;
 				var metadata = _g2;
 				this.updateStatus("statusText","Hovering: " + id + " " + this.formatMeta(metadata));
 				break;
-			case 15:
+			case 16:
 				this.updateStatus("statusText","Hover or click any interactive region");
 				break;
 			default:
@@ -141113,26 +143713,27 @@ screens_advanced_LoadoutLabDemoBase.prototype = $extend(DemoScreenBase.prototype
 		case 0:
 			this.handleWidgetClick(src);
 			break;
-		case 7:
+		case 8:
 			var value = event.value;
 			this.handleSliderChange(src,value);
 			break;
-		case 17:
+		case 18:
 			var _g = event.event;
 			var _g1 = event.id;
 			var _g2 = event.metadata;
+			var _g3 = event.pointer;
 			switch(_g._hx_index) {
 			case 0:
 				var id = _g1;
 				this.handleClick(id);
 				break;
-			case 14:
+			case 15:
 				var _g3 = _g.data;
 				var id = _g1;
 				var metadata = _g2;
 				this.showHover(id,metadata);
 				break;
-			case 15:
+			case 16:
 				this.clearHover();
 				break;
 			default:
@@ -141366,6 +143967,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	if(theme == null) {
 		theme = 1;
 	}
+	this.__instTweens = null;
 	this._rebuildListeners = [];
 	this.__applying = false;
 	this.__exprBatch = null;
@@ -141377,8 +143979,8 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._pb = _pb;
 	var _theme = theme;
 	var _layout = layout;
-	var _countX = countX;
-	var _countY = countY;
+	var _countX = bh_multianim_ParamValues.checkUnsigned("countX",countX);
+	var _countY = bh_multianim_ParamValues.checkUnsigned("countY",countY);
 	this._theme = _theme;
 	this._layout = _layout;
 	this._countX = _countX;
@@ -141406,7 +144008,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e2 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e2.set_textAlign(h2d_Align.Left);
 	this._e2.set_lineBreak(true);
-	this._e2.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e2,-1);
 	this._e2.set_text("Theme:");
 	var _this = this._e2;
 	_this.posChanged = true;
@@ -141459,7 +144061,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e6 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e6.set_textAlign(h2d_Align.Left);
 	this._e6.set_lineBreak(true);
-	this._e6.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e6,-1);
 	this._e6.set_text("Layout:");
 	var _this = this._e6;
 	_this.posChanged = true;
@@ -141512,7 +144114,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e10 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e10.set_textAlign(h2d_Align.Left);
 	this._e10.set_lineBreak(true);
-	this._e10.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e10,-1);
 	this._e10.set_text("X:");
 	var _this = this._e10;
 	_this.posChanged = true;
@@ -141535,7 +144137,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e12.set_textAlign(h2d_Align.Center);
 	this._e12.set_maxWidth(40.);
 	this._e12.set_lineBreak(true);
-	this._e12.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e12,-1);
 	this._e12.set_text("8");
 	var _this = this._e12;
 	_this.posChanged = true;
@@ -141546,7 +144148,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e13 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e13.set_textAlign(h2d_Align.Left);
 	this._e13.set_lineBreak(true);
-	this._e13.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e13,-1);
 	this._e13.set_text("Y:");
 	var _this = this._e13;
 	_this.posChanged = true;
@@ -141569,7 +144171,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e15.set_textAlign(h2d_Align.Center);
 	this._e15.set_maxWidth(40.);
 	this._e15.set_lineBreak(true);
-	this._e15.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e15,-1);
 	this._e15.set_text("5");
 	var _this = this._e15;
 	_this.posChanged = true;
@@ -141577,7 +144179,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	_this.posChanged = true;
 	_this.y = 85;
 	this._e0.addChild(this._e15);
-	var tile = bh_base_HeapsUtils_solidTile(-12285748,80,24);
+	var tile = bh_base_HeapsUtils_colorTile(-12285748,80,24);
 	this._e16 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e16;
 	_this.posChanged = true;
@@ -141589,7 +144191,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e17.set_textAlign(h2d_Align.Center);
 	this._e17.set_maxWidth(80.);
 	this._e17.set_lineBreak(true);
-	this._e17.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e17,-1);
 	this._e17.set_text("Reset");
 	var _this = this._e17;
 	_this.posChanged = true;
@@ -141606,7 +144208,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	_this.posChanged = true;
 	_this.y = 70;
 	this._e0.addChild(this._e18);
-	var tile = bh_base_HeapsUtils_solidTile(-12303292,540,1);
+	var tile = bh_base_HeapsUtils_colorTile(-12303292,540,1);
 	this._e19 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e19;
 	_this.posChanged = true;
@@ -141623,7 +144225,8 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e0.addChild(this._e20);
 	this._sw21 = new h2d_Object();
 	this._e20.addChild(this._sw21);
-	this._swSink0 = new bh_multianim_SwitchArmResults();
+	this._swSink0 = new bh_multianim_SwitchArmResults($bind(this,this._fireRebuildListeners));
+	this._swSink0.tweenManager = this._pb.tweenManager;
 	this._sw21_armIdx = this._layout == 0 ? 0 : this._layout == 1 ? 1 : this._layout == 2 ? 2 : -1;
 	var tmp = this._pb;
 	var tmp1 = this._sw21_armIdx;
@@ -141638,7 +144241,7 @@ var screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance = function(
 	this._e22.set_textAlign(h2d_Align.Left);
 	this._e22.set_maxWidth(540.);
 	this._e22.set_lineBreak(true);
-	this._e22.set_textColor(-10066330);
+	bh_base_HeapsUtils_setTextColor(this._e22,-10066330);
 	this._e22.set_text("Drag X/Y to resize. Theme + Layout pick constructs.");
 	var _this = this._e22;
 	_this.posChanged = true;
@@ -141771,6 +144374,7 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 		}
 	}
 	,setCountX: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("countX",v);
 		if(this._countX == v && (this._failedParams == null || this._failedParams.indexOf("countX") < 0)) {
 			return;
 		}
@@ -141803,6 +144407,7 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 		}
 	}
 	,setCountY: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("countY",v);
 		if(this._countY == v && (this._failedParams == null || this._failedParams.indexOf("countY") < 0)) {
 			return;
 		}
@@ -141923,38 +144528,10 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 	,setParameter: function(_name,_value) {
 		switch(_name) {
 		case "countX":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "countX" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "countX" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setCountX(_i);
+			this.setCountX(bh_multianim_ParamValues.toInt("countX",_value));
 			break;
 		case "countY":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "countY" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "countY" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setCountY(_i);
+			this.setCountY(bh_multianim_ParamValues.toInt("countY",_value));
 			break;
 		case "layout":
 			var _idx;
@@ -141979,7 +144556,7 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 					throw new bh_multianim_BuilderError("setParameter(\"" + "layout" + "\", \"" + Std.string(_value) + "\") rejected: the enum has no value \"" + Std.string(_value) + "\" (" + "row, grid, nested" + ")",null,"invalid_param_value");
 				}
 			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "layout" + ("\", ...) requires Int or String, got " + Std.string(_value)));
+				throw bh_multianim_ParamValues.refused("layout",_value,"an enum takes one of its values, by name or index");
 			}
 			this.setLayout(_idx);
 			break;
@@ -142006,12 +144583,12 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 					throw new bh_multianim_BuilderError("setParameter(\"" + "theme" + "\", \"" + Std.string(_value) + "\") rejected: the enum has no value \"" + Std.string(_value) + "\" (" + "a, b, c" + ")",null,"invalid_param_value");
 				}
 			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "theme" + ("\", ...) requires Int or String, got " + Std.string(_value)));
+				throw bh_multianim_ParamValues.refused("theme",_value,"an enum takes one of its values, by name or index");
 			}
 			this.setTheme(_idx);
 			break;
 		default:
-			throw haxe_Exception.thrown("unknown parameter \"" + _name + "\" on " + "LoadoutCodegenProgrammables_LoadoutLabInstance");
+			throw new bh_multianim_BuilderError("setParameter(\"" + _name + "\", ...) rejected: unknown parameter. Available: " + "theme, layout, countX, countY",null,"unknown_param");
 		}
 	}
 	,hasParameter: function(_name) {
@@ -142080,6 +144657,30 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 			return false;
 		}
 	}
+	,setTweenManager: function(tm) {
+		this.__instTweens = tm;
+		if(this._swSink0 != null) {
+			this._swSink0.tweenManager = tm;
+		}
+		var _g = 0;
+		var _g1 = this.getDynamicRefResults();
+		while(_g < _g1.length) {
+			var _r = _g1[_g];
+			++_g;
+			if(_r.incrementalContext != null) {
+				_r.setTweenManager(tm);
+			}
+		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			if(_e.handle.incrementalContext != null) {
+				_e.handle.incrementalContext.setTweenManager(tm);
+			}
+		}
+	}
 	,get_yValue: function() {
 		return this._e15;
 	}
@@ -142090,11 +144691,11 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 		return this._e22;
 	}
 	,getSlot: function(name,index,indexY) {
-		var _r = this._swSink0.getSlot(name,index,indexY);
+		var _r = this._swSink0.findSlot(name,index,indexY);
 		if(_r != null) {
 			return _r;
 		}
-		throw haxe_Exception.thrown("Slot \"" + name + "\" not found");
+		throw new bh_multianim_BuilderError("Slot \"" + name + "\" not found");
 	}
 	,hasSlot: function(name,index,indexY) {
 		if(this._swSink0.hasSlot(name,index,indexY)) {
@@ -142103,32 +144704,41 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 		return false;
 	}
 	,getUpdatable: function(name) {
-		var _r = this._swSink0.getUpdatable(name);
+		var _r = this._swSink0.findUpdatable(name);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + "\" not found");
 	}
 	,getUpdatableByIndex: function(name,index) {
-		var _r = this._swSink0.getUpdatableByIndex(name,index);
+		var _r = this._swSink0.findUpdatableByIndex(name,index);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + " " + index + "\" not found");
 	}
 	,getUpdatable2D: function(name,x,y) {
-		var _r = this._swSink0.getUpdatable2D(name,x,y);
+		var _r = this._swSink0.findUpdatable2D(name,x,y);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + " " + x + " " + y + "\" not found");
+	}
+	,hasName: function(name) {
+		if(this._swSink0.findUpdatable(name) != null) {
+			return true;
+		}
+		return false;
+	}
+	,hasNameByIndex: function(name,index) {
+		return this.hasName(name + " " + index);
 	}
 	,getDynamicRef: function(name) {
-		var _r = this._swSink0.getDynamicRef(name);
+		var _r = this._swSink0.findDynamicRef(name);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("DynamicRef \"" + name + "\" not found");
 	}
 	,getDynamicRefByIndex: function(name,index) {
 		return this.getDynamicRef(name + " " + index);
@@ -142221,6 +144831,19 @@ screens_advanced_LoadoutCodegenProgrammables_$LoadoutLabInstance.prototype = $ex
 			var _r = _g1[_g];
 			++_g;
 			_out.push(_r);
+		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = _e.handle.dynamicRefResults();
+			while(_g2 < _g3.length) {
+				var _r = _g3[_g2];
+				++_g2;
+				_out.push(_r);
+			}
 		}
 		return _out;
 	}
@@ -142933,7 +145556,7 @@ screens_advanced_MacroPerformanceDemoScreen.prototype = $extend(DemoScreenBase.p
 				this.clearObjects();
 			}
 			break;
-		case 9:
+		case 10:
 			var _g = event.items;
 			var index = event.index;
 			if(source == this.countDropdown && index >= 0 && index < screens_advanced_MacroPerformanceDemoScreen.COUNT_VALUES.length) {
@@ -143077,6 +145700,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	if(hp == null) {
 		hp = 100;
 	}
+	this.__instTweens = null;
 	this._rebuildListeners = [];
 	this.__applying = false;
 	this.__exprBatch = null;
@@ -143085,19 +145709,19 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	this._batchMode = false;
 	h2d_Object.call(this);
 	this._pb = _pb;
-	var _hp = hp;
-	var _maxHp = maxHp;
-	var _mp = mp;
-	var _maxMp = maxMp;
+	var _hp = bh_multianim_ParamValues.checkUnsigned("hp",hp);
+	var _maxHp = bh_multianim_ParamValues.checkUnsigned("maxHp",maxHp);
+	var _mp = bh_multianim_ParamValues.checkUnsigned("mp",mp);
+	var _maxMp = bh_multianim_ParamValues.checkUnsigned("maxMp",maxMp);
 	var _name = name;
-	var _level = level;
+	var _level = bh_multianim_ParamValues.checkUnsigned("level",level);
 	this._hp = _hp;
 	this._maxHp = _maxHp;
 	this._mp = _mp;
 	this._maxMp = _maxMp;
 	this._name = _name;
 	this._level = _level;
-	var tile = bh_base_HeapsUtils_solidTile(-13417387,40,40);
+	var tile = bh_base_HeapsUtils_colorTile(-13417387,40,40);
 	this._e0 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e0;
 	_this.posChanged = true;
@@ -143108,7 +145732,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	this._e1 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e1.set_textAlign(h2d_Align.Left);
 	this._e1.set_lineBreak(true);
-	this._e1.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e1,-1);
 	this._e1.set_text(Std.string(this._name));
 	var _this = this._e1;
 	_this.posChanged = true;
@@ -143119,7 +145743,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	this._e2 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e2.set_textAlign(h2d_Align.Left);
 	this._e2.set_lineBreak(true);
-	this._e2.set_textColor(-5592406);
+	bh_base_HeapsUtils_setTextColor(this._e2,-5592406);
 	this._e2.set_text(Std.string("Lv." + Std.string(this._level)));
 	var _this = this._e2;
 	_this.posChanged = true;
@@ -143127,7 +145751,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	_this.posChanged = true;
 	_this.y = 12;
 	this.addChild(this._e2);
-	var tile = bh_base_HeapsUtils_solidTile(-15066598,100,6);
+	var tile = bh_base_HeapsUtils_colorTile(-15066598,100,6);
 	this._e3 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e3;
 	_this.posChanged = true;
@@ -143135,7 +145759,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	_this.posChanged = true;
 	_this.y = 24;
 	this.addChild(this._e3);
-	var tile = bh_base_HeapsUtils_solidTile(-48060,(this._hp | 0) * 100 / (this._maxHp | 0) | 0,6);
+	var tile = bh_base_HeapsUtils_colorTile(-48060,(this._hp | 0) * 100 / (this._maxHp | 0) | 0,6);
 	this._e4 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e4;
 	_this.posChanged = true;
@@ -143147,7 +145771,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	this._e5.set_textAlign(h2d_Align.Left);
 	this._e5.set_maxWidth(100.);
 	this._e5.set_lineBreak(true);
-	this._e5.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e5,-1);
 	this._e5.set_text(Std.string(Std.string(this._hp) + "/" + Std.string(this._maxHp)));
 	var _this = this._e5;
 	_this.posChanged = true;
@@ -143155,7 +145779,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	_this.posChanged = true;
 	_this.y = 22;
 	this.addChild(this._e5);
-	var tile = bh_base_HeapsUtils_solidTile(-15066598,100,6);
+	var tile = bh_base_HeapsUtils_colorTile(-15066598,100,6);
 	this._e6 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e6;
 	_this.posChanged = true;
@@ -143163,7 +145787,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	_this.posChanged = true;
 	_this.y = 32;
 	this.addChild(this._e6);
-	var tile = bh_base_HeapsUtils_solidTile(-12285748,(this._mp | 0) * 100 / (this._maxMp | 0) | 0,6);
+	var tile = bh_base_HeapsUtils_colorTile(-12285748,(this._mp | 0) * 100 / (this._maxMp | 0) | 0,6);
 	this._e7 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e7;
 	_this.posChanged = true;
@@ -143175,7 +145799,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	this._e8.set_textAlign(h2d_Align.Left);
 	this._e8.set_maxWidth(100.);
 	this._e8.set_lineBreak(true);
-	this._e8.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e8,-1);
 	this._e8.set_text(Std.string(Std.string(this._mp) + "/" + Std.string(this._maxMp)));
 	var _this = this._e8;
 	_this.posChanged = true;
@@ -143183,7 +145807,7 @@ var screens_advanced_PerfProgrammables_$PerfComplexInstance = function(_pb,hp,ma
 	_this.posChanged = true;
 	_this.y = 30;
 	this.addChild(this._e8);
-	var tile = bh_base_HeapsUtils_solidTile(-12268476,8,8);
+	var tile = bh_base_HeapsUtils_colorTile(-12268476,8,8);
 	this._e9 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e9;
 	_this.posChanged = true;
@@ -143209,14 +145833,14 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 			this._e2.set_text(Std.string("Lv." + Std.string(this._level)));
 		}
 		if(_changedParam == null ? this.__exprBatch == null || (this.__exprBatch.indexOf("hp") >= 0 || this.__exprBatch.indexOf("maxHp") >= 0) : _changedParam == "hp" || _changedParam == "maxHp") {
-			var tile = bh_base_HeapsUtils_solidTile(-48060,(this._hp | 0) * 100 / (this._maxHp | 0) | 0,6);
+			var tile = bh_base_HeapsUtils_colorTile(-48060,(this._hp | 0) * 100 / (this._maxHp | 0) | 0,6);
 			this._e4.set_tile(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 		}
 		if(_changedParam == null ? this.__exprBatch == null || (this.__exprBatch.indexOf("hp") >= 0 || this.__exprBatch.indexOf("maxHp") >= 0) : _changedParam == "hp" || _changedParam == "maxHp") {
 			this._e5.set_text(Std.string(Std.string(this._hp) + "/" + Std.string(this._maxHp)));
 		}
 		if(_changedParam == null ? this.__exprBatch == null || (this.__exprBatch.indexOf("mp") >= 0 || this.__exprBatch.indexOf("maxMp") >= 0) : _changedParam == "mp" || _changedParam == "maxMp") {
-			var tile = bh_base_HeapsUtils_solidTile(-12285748,(this._mp | 0) * 100 / (this._maxMp | 0) | 0,6);
+			var tile = bh_base_HeapsUtils_colorTile(-12285748,(this._mp | 0) * 100 / (this._maxMp | 0) | 0,6);
 			this._e7.set_tile(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 		}
 		if(_changedParam == null ? this.__exprBatch == null || (this.__exprBatch.indexOf("mp") >= 0 || this.__exprBatch.indexOf("maxMp") >= 0) : _changedParam == "mp" || _changedParam == "maxMp") {
@@ -143224,6 +145848,7 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 		}
 	}
 	,setHp: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("hp",v);
 		if(this._hp == v && (this._failedParams == null || this._failedParams.indexOf("hp") < 0)) {
 			return;
 		}
@@ -143257,6 +145882,7 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 		}
 	}
 	,setMaxHp: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("maxHp",v);
 		if(this._maxHp == v && (this._failedParams == null || this._failedParams.indexOf("maxHp") < 0)) {
 			return;
 		}
@@ -143290,6 +145916,7 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 		}
 	}
 	,setMp: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("mp",v);
 		if(this._mp == v && (this._failedParams == null || this._failedParams.indexOf("mp") < 0)) {
 			return;
 		}
@@ -143323,6 +145950,7 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 		}
 	}
 	,setMaxMp: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("maxMp",v);
 		if(this._maxMp == v && (this._failedParams == null || this._failedParams.indexOf("maxMp") < 0)) {
 			return;
 		}
@@ -143389,6 +146017,7 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 		}
 	}
 	,setLevel: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("level",v);
 		if(this._level == v && (this._failedParams == null || this._failedParams.indexOf("level") < 0)) {
 			return;
 		}
@@ -143504,98 +146133,25 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 	,setParameter: function(_name,_value) {
 		switch(_name) {
 		case "hp":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "hp" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "hp" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setHp(_i);
+			this.setHp(bh_multianim_ParamValues.toInt("hp",_value));
 			break;
 		case "level":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "level" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "level" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setLevel(_i);
+			this.setLevel(bh_multianim_ParamValues.toInt("level",_value));
 			break;
 		case "maxHp":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "maxHp" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "maxHp" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setMaxHp(_i);
+			this.setMaxHp(bh_multianim_ParamValues.toInt("maxHp",_value));
 			break;
 		case "maxMp":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "maxMp" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "maxMp" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setMaxMp(_i);
+			this.setMaxMp(bh_multianim_ParamValues.toInt("maxMp",_value));
 			break;
 		case "mp":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "mp" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "mp" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setMp(_i);
+			this.setMp(bh_multianim_ParamValues.toInt("mp",_value));
 			break;
 		case "name":
-			if(typeof(_value) != "string") {
-				throw haxe_Exception.thrown("setParameter(\"" + "name" + ("\", ...) requires String, got " + Std.string(_value)));
-			}
-			this.setName(_value);
+			this.setName(bh_multianim_ParamValues.toText(_value));
 			break;
 		default:
-			throw haxe_Exception.thrown("unknown parameter \"" + _name + "\" on " + "PerfProgrammables_PerfComplexInstance");
+			throw new bh_multianim_BuilderError("setParameter(\"" + _name + "\", ...) rejected: unknown parameter. Available: " + "hp, maxHp, mp, maxMp, name, level",null,"unknown_param");
 		}
 	}
 	,hasParameter: function(_name) {
@@ -143634,6 +146190,27 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 			return false;
 		}
 	}
+	,setTweenManager: function(tm) {
+		this.__instTweens = tm;
+		var _g = 0;
+		var _g1 = this.getDynamicRefResults();
+		while(_g < _g1.length) {
+			var _r = _g1[_g];
+			++_g;
+			if(_r.incrementalContext != null) {
+				_r.setTweenManager(tm);
+			}
+		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			if(_e.handle.incrementalContext != null) {
+				_e.handle.incrementalContext.setTweenManager(tm);
+			}
+		}
+	}
 	,getRoot: function() {
 		return this;
 	}
@@ -143657,6 +146234,19 @@ screens_advanced_PerfProgrammables_$PerfComplexInstance.prototype = $extend(h2d_
 	}
 	,getDynamicRefResults: function() {
 		var _out = [];
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = _e.handle.dynamicRefResults();
+			while(_g2 < _g3.length) {
+				var _r = _g3[_g2];
+				++_g2;
+				_out.push(_r);
+			}
+		}
 		return _out;
 	}
 	,getParameterValues: function() {
@@ -143709,6 +146299,7 @@ var screens_advanced_PerfProgrammables_$PerfRepeatableInstance = function(_pb,va
 	if(value == null) {
 		value = 3;
 	}
+	this.__instTweens = null;
 	this._rebuildListeners = [];
 	this.__applying = false;
 	this.__exprBatch = null;
@@ -143722,11 +146313,12 @@ var screens_advanced_PerfProgrammables_$PerfRepeatableInstance = function(_pb,va
 	this._rebuildRepeat__e0_n = -1;
 	h2d_Object.call(this);
 	this._pb = _pb;
-	var _value = value;
+	var _value = bh_multianim_ParamValues.checkUnsigned("value",value);
 	this._value = _value;
 	this._e0 = new h2d_Object();
 	this.addChild(this._e0);
-	this._e0_sink = new bh_multianim_SwitchArmResults();
+	this._e0_sink = new bh_multianim_SwitchArmResults($bind(this,this._fireRebuildListeners));
+	this._e0_sink.tweenManager = this._pb.tweenManager;
 	this._rebuildRepeat__e0(this._value | 0 | 0,0,1,6,0,false);
 	this._applyVisibility();
 	this._updateExpressions();
@@ -143756,7 +146348,7 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 			var _rt_i = _g++;
 			var _rt_cont = this._e0;
 			var _rt_first = _rt_cont.children.length;
-			var _rt_tile = bh_base_HeapsUtils_solidTile(-12294520,5,5);
+			var _rt_tile = bh_base_HeapsUtils_colorTile(-12294520,5,5);
 			var _rt_bmp = new h2d_Bitmap(_rt_tile.sub(0,0,_rt_tile.width,_rt_tile.height,0.0,0.0));
 			_rt_cont.addChild(_rt_bmp);
 			_rt_bmp.posChanged = true;
@@ -143783,6 +146375,7 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 	,_updateExpressions: function(_changedParam) {
 	}
 	,setValue: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("value",v);
 		if(this._value == v && (this._failedParams == null || this._failedParams.indexOf("value") < 0)) {
 			return;
 		}
@@ -143896,23 +146489,9 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 	}
 	,setParameter: function(_name,_value) {
 		if(_name == "value") {
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "value" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "value" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setValue(_i);
+			this.setValue(bh_multianim_ParamValues.toInt("value",_value));
 		} else {
-			throw haxe_Exception.thrown("unknown parameter \"" + _name + "\" on " + "PerfProgrammables_PerfRepeatableInstance");
+			throw new bh_multianim_BuilderError("setParameter(\"" + _name + "\", ...) rejected: unknown parameter. Available: " + "value",null,"unknown_param");
 		}
 	}
 	,hasParameter: function(_name) {
@@ -143929,12 +146508,36 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 			return false;
 		}
 	}
+	,setTweenManager: function(tm) {
+		this.__instTweens = tm;
+		if(this._e0_sink != null) {
+			this._e0_sink.tweenManager = tm;
+		}
+		var _g = 0;
+		var _g1 = this.getDynamicRefResults();
+		while(_g < _g1.length) {
+			var _r = _g1[_g];
+			++_g;
+			if(_r.incrementalContext != null) {
+				_r.setTweenManager(tm);
+			}
+		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			if(_e.handle.incrementalContext != null) {
+				_e.handle.incrementalContext.setTweenManager(tm);
+			}
+		}
+	}
 	,getSlot: function(name,index,indexY) {
-		var _r = this._e0_sink.getSlot(name,index,indexY);
+		var _r = this._e0_sink.findSlot(name,index,indexY);
 		if(_r != null) {
 			return _r;
 		}
-		throw haxe_Exception.thrown("Slot \"" + name + "\" not found");
+		throw new bh_multianim_BuilderError("Slot \"" + name + "\" not found");
 	}
 	,hasSlot: function(name,index,indexY) {
 		if(this._e0_sink.hasSlot(name,index,indexY)) {
@@ -143943,32 +146546,41 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 		return false;
 	}
 	,getUpdatable: function(name) {
-		var _r = this._e0_sink.getUpdatable(name);
+		var _r = this._e0_sink.findUpdatable(name);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + "\" not found");
 	}
 	,getUpdatableByIndex: function(name,index) {
-		var _r = this._e0_sink.getUpdatableByIndex(name,index);
+		var _r = this._e0_sink.findUpdatableByIndex(name,index);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + " " + index + "\" not found");
 	}
 	,getUpdatable2D: function(name,x,y) {
-		var _r = this._e0_sink.getUpdatable2D(name,x,y);
+		var _r = this._e0_sink.findUpdatable2D(name,x,y);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("Name \"" + name + " " + x + " " + y + "\" not found");
+	}
+	,hasName: function(name) {
+		if(this._e0_sink.findUpdatable(name) != null) {
+			return true;
+		}
+		return false;
+	}
+	,hasNameByIndex: function(name,index) {
+		return this.hasName(name + " " + index);
 	}
 	,getDynamicRef: function(name) {
-		var _r = this._e0_sink.getDynamicRef(name);
+		var _r = this._e0_sink.findDynamicRef(name);
 		if(_r != null) {
 			return _r;
 		}
-		return null;
+		throw new bh_multianim_BuilderError("DynamicRef \"" + name + "\" not found");
 	}
 	,getDynamicRefByIndex: function(name,index) {
 		return this.getDynamicRef(name + " " + index);
@@ -144044,6 +146656,19 @@ screens_advanced_PerfProgrammables_$PerfRepeatableInstance.prototype = $extend(h
 			++_g;
 			_out.push(_r);
 		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = _e.handle.dynamicRefResults();
+			while(_g2 < _g3.length) {
+				var _r = _g3[_g2];
+				++_g2;
+				_out.push(_r);
+			}
+		}
 		return _out;
 	}
 	,getParameterValues: function() {
@@ -144082,6 +146707,7 @@ var screens_advanced_PerfProgrammables_$PerfSimpleInstance = function(_pb,value,
 	if(value == null) {
 		value = 0;
 	}
+	this.__instTweens = null;
 	this._rebuildListeners = [];
 	this.__applying = false;
 	this.__exprBatch = null;
@@ -144090,11 +146716,11 @@ var screens_advanced_PerfProgrammables_$PerfSimpleInstance = function(_pb,value,
 	this._batchMode = false;
 	h2d_Object.call(this);
 	this._pb = _pb;
-	var _value = value;
+	var _value = bh_multianim_ParamValues.checkUnsigned("value",value);
 	var _color = color;
 	this._value = _value;
 	this._color = _color;
-	var tile = bh_base_HeapsUtils_solidTile(this._color,30,12);
+	var tile = bh_base_HeapsUtils_colorTile(this._color,30,12);
 	this._e0 = new h2d_Bitmap(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 	var _this = this._e0;
 	_this.posChanged = true;
@@ -144105,7 +146731,7 @@ var screens_advanced_PerfProgrammables_$PerfSimpleInstance = function(_pb,value,
 	this._e1 = new h2d_Text(this._pb.loadFont("m6x11"));
 	this._e1.set_textAlign(h2d_Align.Left);
 	this._e1.set_lineBreak(true);
-	this._e1.set_textColor(-1);
+	bh_base_HeapsUtils_setTextColor(this._e1,-1);
 	this._e1.set_text(Std.string(Std.string(this._value)));
 	var _this = this._e1;
 	_this.posChanged = true;
@@ -144125,7 +146751,7 @@ screens_advanced_PerfProgrammables_$PerfSimpleInstance.prototype = $extend(h2d_O
 	}
 	,_updateExpressions: function(_changedParam) {
 		if(_changedParam == null ? this.__exprBatch == null || this.__exprBatch.indexOf("color") >= 0 : _changedParam == "color") {
-			var tile = bh_base_HeapsUtils_solidTile(this._color,30,12);
+			var tile = bh_base_HeapsUtils_colorTile(this._color,30,12);
 			this._e0.set_tile(tile.sub(0,0,tile.width,tile.height,0.0,0.0));
 		}
 		if(_changedParam == null ? this.__exprBatch == null || this.__exprBatch.indexOf("value") >= 0 : _changedParam == "value") {
@@ -144133,6 +146759,7 @@ screens_advanced_PerfProgrammables_$PerfSimpleInstance.prototype = $extend(h2d_O
 		}
 	}
 	,setValue: function(v) {
+		bh_multianim_ParamValues.checkUnsigned("value",v);
 		if(this._value == v && (this._failedParams == null || this._failedParams.indexOf("value") < 0)) {
 			return;
 		}
@@ -144294,34 +146921,20 @@ screens_advanced_PerfProgrammables_$PerfSimpleInstance.prototype = $extend(h2d_O
 				} else {
 					var _p = Std.parseInt(_s);
 					if(_p == null) {
-						throw haxe_Exception.thrown("setParameter(\"" + "color" + "\", ...) could not parse String as color: " + Std.string(_value));
+						throw bh_multianim_ParamValues.refused("color",_value,"not a colour");
 					}
 					_i = _p;
 				}
 			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "color" + ("\", ...) requires Int or color String, got " + Std.string(_value)));
+				throw bh_multianim_ParamValues.refused("color",_value,"not a colour");
 			}
 			this.setColor(_i);
 			break;
 		case "value":
-			var _i;
-			if(typeof(_value) == "number" && ((_value | 0) === _value)) {
-				_i = _value;
-			} else if(typeof(_value) == "number") {
-				_i = _value | 0;
-			} else if(typeof(_value) == "string") {
-				var _p = Std.parseInt(_value);
-				if(_p == null) {
-					throw haxe_Exception.thrown("setParameter(\"" + "value" + "\", ...) could not parse String as Int: " + Std.string(_value));
-				}
-				_i = _p;
-			} else {
-				throw haxe_Exception.thrown("setParameter(\"" + "value" + ("\", ...) requires Int, got " + Std.string(_value)));
-			}
-			this.setValue(_i);
+			this.setValue(bh_multianim_ParamValues.toInt("value",_value));
 			break;
 		default:
-			throw haxe_Exception.thrown("unknown parameter \"" + _name + "\" on " + "PerfProgrammables_PerfSimpleInstance");
+			throw new bh_multianim_BuilderError("setParameter(\"" + _name + "\", ...) rejected: unknown parameter. Available: " + "value, color",null,"unknown_param");
 		}
 	}
 	,hasParameter: function(_name) {
@@ -144342,6 +146955,27 @@ screens_advanced_PerfProgrammables_$PerfSimpleInstance.prototype = $extend(h2d_O
 			return true;
 		default:
 			return false;
+		}
+	}
+	,setTweenManager: function(tm) {
+		this.__instTweens = tm;
+		var _g = 0;
+		var _g1 = this.getDynamicRefResults();
+		while(_g < _g1.length) {
+			var _r = _g1[_g];
+			++_g;
+			if(_r.incrementalContext != null) {
+				_r.setTweenManager(tm);
+			}
+		}
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			if(_e.handle.incrementalContext != null) {
+				_e.handle.incrementalContext.setTweenManager(tm);
+			}
 		}
 	}
 	,getRoot: function() {
@@ -144367,6 +147001,19 @@ screens_advanced_PerfProgrammables_$PerfSimpleInstance.prototype = $extend(h2d_O
 	}
 	,getDynamicRefResults: function() {
 		var _out = [];
+		var _g = 0;
+		var _g1 = this.getSlotEntries();
+		while(_g < _g1.length) {
+			var _e = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = _e.handle.dynamicRefResults();
+			while(_g2 < _g3.length) {
+				var _r = _g3[_g2];
+				++_g2;
+				_out.push(_r);
+			}
+		}
 		return _out;
 	}
 	,getParameterValues: function() {
@@ -145153,7 +147800,7 @@ screens_animation_AnimPathDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 				return;
 			}
 			break;
-		case 6:
+		case 7:
 			var checked = event.pressed;
 			if(source == this.alphaChk) {
 				this.applyAlpha = checked;
@@ -145172,7 +147819,7 @@ screens_animation_AnimPathDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 				this.rebuildCircles();
 			}
 			break;
-		case 7:
+		case 8:
 			var val = event.value;
 			if(source == this.speedSlider) {
 				this.speedPct = val;
@@ -145185,7 +147832,7 @@ screens_animation_AnimPathDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 				this.rebuildCircles();
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.countDropdown && index >= 0 && index < screens_animation_AnimPathDemoScreen.COUNT_VALUES.length) {
@@ -145198,7 +147845,7 @@ screens_animation_AnimPathDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 				this.rebuildCircles();
 			}
 			break;
-		case 10:
+		case 11:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.pathList && index >= 0 && index < screens_animation_AnimPathDemoScreen.PATH_NAMES.length) {
@@ -145527,7 +148174,7 @@ screens_animation_CurvesDemoScreen.prototype = $extend(DemoScreenBase.prototype,
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var checked = event.pressed;
 			if(source == this.inverseCheckbox) {
 				this.inverse = checked;
@@ -145535,14 +148182,14 @@ screens_animation_CurvesDemoScreen.prototype = $extend(DemoScreenBase.prototype,
 				this.drawCurveGraph();
 			}
 			break;
-		case 7:
+		case 8:
 			var val = event.value;
 			if(source == this.speedSlider) {
 				this.speedPct = val;
 				this.updateText("speedValue","" + val + "%");
 			}
 			break;
-		case 10:
+		case 11:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.curveList && index >= 0 && index < screens_animation_CurvesDemoScreen.CURVE_TYPES.length) {
@@ -146135,22 +148782,11 @@ screens_animation_FiltersDemoScreen.prototype = $extend(DemoScreenBase.prototype
 				this.openColorPicker(ci);
 			}
 			break;
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			var cellIdx = this.findCellForSource(source);
 			if(cellIdx >= 0) {
 				this.buildPreview(cellIdx);
-			}
-			break;
-		case 7:
-			var value = event.value;
-			var cellIdx = this.findCellForSource(source);
-			if(cellIdx >= 0) {
-				this.buildPreview(cellIdx);
-				var sIdx = this.findSliderIdx(cellIdx,source);
-				if(sIdx >= 0) {
-					this.setCellText(cellIdx,screens_animation_FiltersDemoScreen.VALUE_LABELS[cellIdx][sIdx],this.formatFloat(this.cellSliders[cellIdx][sIdx].getFloatValue()));
-				}
 			}
 			break;
 		case 8:
@@ -146164,7 +148800,18 @@ screens_animation_FiltersDemoScreen.prototype = $extend(DemoScreenBase.prototype
 				}
 			}
 			break;
-		case 10:
+		case 9:
+			var value = event.value;
+			var cellIdx = this.findCellForSource(source);
+			if(cellIdx >= 0) {
+				this.buildPreview(cellIdx);
+				var sIdx = this.findSliderIdx(cellIdx,source);
+				if(sIdx >= 0) {
+					this.setCellText(cellIdx,screens_animation_FiltersDemoScreen.VALUE_LABELS[cellIdx][sIdx],this.formatFloat(this.cellSliders[cellIdx][sIdx].getFloatValue()));
+				}
+			}
+			break;
+		case 11:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.scrollableList && index >= 0 && index < TestBitmaps.ALL_TYPES.length) {
@@ -146183,7 +148830,7 @@ screens_animation_FiltersDemoScreen.prototype = $extend(DemoScreenBase.prototype
 				}
 			}
 			break;
-		case 13:
+		case 14:
 			var controllerEvent = event.event;
 			if(controllerEvent._hx_index == 2) {
 				var dialogName = controllerEvent.dialogName;
@@ -146366,7 +149013,7 @@ screens_animation_FloatingTextDemoScreen.prototype = $extend(DemoScreenBase.prot
 				this.updateStatusText();
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.styleDropdown && index >= 0 && index < screens_animation_FloatingTextDemoScreen.STYLE_ITEMS.length) {
@@ -146599,7 +149246,7 @@ screens_animation_ParticlesDemoScreen.prototype = $extend(DemoScreenBase.prototy
 		}
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 9) {
+		if(event._hx_index == 10) {
 			var index = event.index;
 			var items = event.items;
 			if(source == this.tabs) {
@@ -146807,7 +149454,7 @@ screens_animation_PathsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 7:
+		case 8:
 			var val = event.value;
 			if(source == this.speedSlider) {
 				this.speed = 0.8 * val;
@@ -147632,7 +150279,7 @@ screens_animation_StateAnimDemoScreen.prototype = $extend(DemoScreenBase.prototy
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var checked = event.pressed;
 			if(source == this.extDrivenChk) {
 				this.isExtDriven = checked;
@@ -147656,7 +150303,7 @@ screens_animation_StateAnimDemoScreen.prototype = $extend(DemoScreenBase.prototy
 				}
 			}
 			break;
-		case 7:
+		case 8:
 			var value = event.value;
 			if(source == this.speedSlider) {
 				this.speedPct = value;
@@ -147669,7 +150316,7 @@ screens_animation_StateAnimDemoScreen.prototype = $extend(DemoScreenBase.prototy
 				this.setUpdatable(this.interactiveResult,"progressValue","" + value + "%");
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.tabs) {
@@ -147681,7 +150328,7 @@ screens_animation_StateAnimDemoScreen.prototype = $extend(DemoScreenBase.prototy
 				}
 			}
 			break;
-		case 10:
+		case 11:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.animList && index >= 0 && index < screens_animation_StateAnimDemoScreen.MARINE_ANIMS.length) {
@@ -149636,7 +152283,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 		this.updateHandUI();
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 9) {
+		if(event._hx_index == 10) {
 			var index = event.index;
 			var items = event.items;
 			if(source == this.tabs) {
@@ -149654,12 +152301,13 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 			}
 		}
 		if(this.activeTab == 0) {
-			if(event._hx_index == 17) {
+			if(event._hx_index == 18) {
 				var _g = event.event;
 				var _g1 = event.id;
 				var _g2 = event.metadata;
+				var _g2 = event.pointer;
 				switch(_g._hx_index) {
-				case 14:
+				case 15:
 					var _g2 = _g.data;
 					var id = _g1;
 					var data = this.getTooltipData(id);
@@ -149674,7 +152322,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 						this.updateOnResult(this.statesResult,"statusText","State: " + data.title);
 					}
 					break;
-				case 15:
+				case 16:
 					var id = _g1;
 					if(this.tooltipHelper != null) {
 						this.tooltipHelper.cancelHover(id);
@@ -149710,7 +152358,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 					this.toggleDisableCard();
 				}
 				break;
-			case 6:
+			case 7:
 				var pressed = event.pressed;
 				if(source == this.arrowToggle && this.cardHand != null) {
 					this.cardHand.setArrowVisible(pressed);
@@ -149720,7 +152368,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 					this.recreateCardHand();
 				}
 				break;
-			case 7:
+			case 8:
 				var value = event.value;
 				if(this.cardHand != null) {
 					if(source == this.drawSlider) {
@@ -149756,7 +152404,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 					}
 				}
 				break;
-			case 9:
+			case 10:
 				var index = event.index;
 				var items = event.items;
 				if(this.cardHand != null && index >= 0 && index < items.length) {
@@ -149802,12 +152450,13 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 					}
 				}
 				break;
-			case 17:
+			case 18:
 				var _g = event.event;
 				var _g1 = event.id;
 				var _g2 = event.metadata;
+				var _g2 = event.pointer;
 				switch(_g._hx_index) {
-				case 14:
+				case 15:
 					var _g2 = _g.data;
 					var id = _g1;
 					var desc = this.getHelpText(id);
@@ -149817,7 +152466,7 @@ screens_gamelike_CardsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 						this.handTooltipHelper.startHover(id,"helpTip",params);
 					}
 					break;
-				case 15:
+				case 16:
 					var id = _g1;
 					if(this.handTooltipHelper != null) {
 						this.handTooltipHelper.cancelHover(id);
@@ -151455,7 +154104,7 @@ screens_gamelike_GridDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.snapCheckbox) {
 				this.setArrowSnap(pressed);
@@ -152335,7 +154984,7 @@ screens_gamelike_ProjectListDemoScreen.prototype = $extend(DemoScreenBase.protot
 				}
 			}
 			break;
-		case 9:
+		case 10:
 			var _g = event.items;
 			var index = event.index;
 			if(source == this.scrollableList) {
@@ -152343,7 +154992,7 @@ screens_gamelike_ProjectListDemoScreen.prototype = $extend(DemoScreenBase.protot
 				this.updateButtons(index);
 			}
 			break;
-		case 10:
+		case 11:
 			var _g = event.items;
 			var index = event.index;
 			if(source == this.scrollableList) {
@@ -152733,10 +155382,11 @@ screens_gamelike_SkillTreeDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 				this.addSkillPoint();
 			}
 			break;
-		case 17:
+		case 18:
 			var _g = event.event;
 			var _g1 = event.id;
 			var _g2 = event.metadata;
+			var _g2 = event.pointer;
 			switch(_g._hx_index) {
 			case 0:
 				var id = _g1;
@@ -152745,7 +155395,7 @@ screens_gamelike_SkillTreeDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 					this.onNodeClick(nodeIdx);
 				}
 				break;
-			case 14:
+			case 15:
 				var _g2 = _g.data;
 				var id = _g1;
 				var nodeIdx = Std.parseInt(id);
@@ -152753,7 +155403,7 @@ screens_gamelike_SkillTreeDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 					this.onNodeHover(nodeIdx);
 				}
 				break;
-			case 15:
+			case 16:
 				this.clearHover();
 				this.updateInfoText("Hover over equipment to see details");
 				break;
@@ -152947,7 +155597,7 @@ screens_gamelike_SoundDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var _g = event.pressed;
 			var on = _g;
 			if(source == this.engineBox) {
@@ -152971,7 +155621,7 @@ screens_gamelike_SoundDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 8:
+		case 9:
 			var _g = event.value;
 			var v = _g;
 			if(source == this.throttleSlider) {
@@ -153996,7 +156646,7 @@ screens_gamelike_TilemapFillDemoScreen.prototype = $extend(DemoScreenBase.protot
 				this.setTerrain("grass");
 			}
 			break;
-		case 7:
+		case 8:
 			var value = event.value;
 			if(this.demoResult == null) {
 				return;
@@ -154742,17 +157392,9 @@ screens_graphics_RichTextAutofitDemoScreen.prototype = $extend(DemoScreenBase.pr
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.chkPixellari || source == this.chkDd || source == this.chkM6x11 || source == this.chkM5x7 || source == this.chkM3x6 || source == this.chkF7x5 || source == this.chkRichText) {
-				this.needsRebuild = true;
-			}
-			break;
-		case 7:
-			var value = event.value;
-			if(source == this.widthSlider || source == this.heightSlider) {
-				this.updateWidthLabel();
-				this.updateHeightLabel();
 				this.needsRebuild = true;
 			}
 			break;
@@ -154765,6 +157407,14 @@ screens_graphics_RichTextAutofitDemoScreen.prototype = $extend(DemoScreenBase.pr
 			}
 			break;
 		case 9:
+			var value = event.value;
+			if(source == this.widthSlider || source == this.heightSlider) {
+				this.updateWidthLabel();
+				this.updateHeightLabel();
+				this.needsRebuild = true;
+			}
+			break;
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.modeRadio && index >= 0 && index < screens_graphics_RichTextAutofitDemoScreen.MODE_ITEMS.length) {
@@ -154773,14 +157423,14 @@ screens_graphics_RichTextAutofitDemoScreen.prototype = $extend(DemoScreenBase.pr
 				this.needsRebuild = true;
 			}
 			break;
-		case 18:
+		case 19:
 			var text = event.text;
 			if(source == this.textInput) {
 				this.currentTextStr = text;
 				this.needsRebuild = true;
 			}
 			break;
-		case 19:
+		case 20:
 			var text = event.text;
 			if(source == this.textInput) {
 				this.currentTextStr = text;
@@ -154995,7 +157645,7 @@ screens_graphics_TextCentringDemoScreen.prototype = $extend(DemoScreenBase.proto
 		this.addBuilderResult(this.demoResult);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var value = event.value;
 			if(this.demoResult != null && source == this.heightSlider) {
 				this.demoResult.setParameter("h",value);
@@ -155172,7 +157822,7 @@ screens_layout_DynamicRefsDemoScreen.prototype = $extend(DemoScreenBase.prototyp
 		this.addBuilderResult(this.demoResult);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var value = event.value;
 			if(source == this.slider && this.demoResult != null) {
 				this.demoResult.setParameter("barValue",value);
@@ -155241,7 +157891,7 @@ screens_layout_FlowLayoutDemoScreen.prototype = $extend(DemoScreenBase.prototype
 		this.addBuilderResult(this.showcaseResult);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var value = event.value;
 			if(source == this.countSlider) {
 				this.buildShowcase(value);
@@ -155323,7 +157973,7 @@ screens_layout_RepeatableDemoScreen.prototype = $extend(DemoScreenBase.prototype
 		this.addBuilderResult(this.showcaseResult);
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 7) {
+		if(event._hx_index == 8) {
 			var value = event.value;
 			if(source == this.countSlider) {
 				this.buildShowcase(value);
@@ -156144,7 +158794,7 @@ screens_ui_ButtonsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableCheckbox) {
 				var _g = 0;
@@ -156309,7 +158959,7 @@ screens_ui_CheckboxesDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 		this.updateCount();
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 6) {
+		if(event._hx_index == 7) {
 			var pressed = event.pressed;
 			if(source == this.disableToggle) {
 				this.disabledCheckbox1.set_disabled(pressed);
@@ -156438,18 +159088,19 @@ screens_ui_CursorsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 		}
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var _g = event.event;
 			var _g1 = event.id;
 			var _g2 = event.metadata;
+			var _g3 = event.pointer;
 			switch(_g._hx_index) {
-			case 14:
+			case 15:
 				var _g3 = _g.data;
 				var id = _g1;
 				var metadata = _g2;
 				this.updateStatus("Hovering " + id + ": " + screens_ui_CursorsDemoScreen.describe(metadata));
 				break;
-			case 15:
+			case 16:
 				this.updateStatus("Hover a region");
 				break;
 			default:
@@ -156573,7 +159224,7 @@ screens_ui_DialogsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				this.openDialog("redWarning","dialogRedOverlay","Red warning overlay with slide",bh_ui_screens_ScreenTransition.SlideUp(0.3,bh_multianim_EasingType.EaseOutCubic),bh_ui_screens_ScreenTransition.SlideDown(0.2,bh_multianim_EasingType.EaseInQuad));
 			}
 			break;
-		case 13:
+		case 14:
 			var controllerEvent = event.event;
 			if(controllerEvent._hx_index == 2) {
 				var dialogName = controllerEvent.dialogName;
@@ -156857,7 +159508,7 @@ screens_ui_DraggableDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 		}
 	}
 	,onScreenEvent: function(event,source) {
-		if(event._hx_index == 6) {
+		if(event._hx_index == 7) {
 			var pressed = event.pressed;
 			if(source == this.disableCheckbox) {
 				var _g = 0;
@@ -157005,7 +159656,7 @@ screens_ui_DropdownsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableCheckbox) {
 				var _g = 0;
@@ -157017,7 +159668,7 @@ screens_ui_DropdownsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.dropdownScrollable) {
@@ -157360,13 +160011,13 @@ screens_ui_RadioDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableToggle) {
 				this.disabledRadio.set_disabled(pressed);
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.radioVertical) {
@@ -157455,7 +160106,7 @@ screens_ui_ScrollableListDemoScreen.prototype = $extend(DemoScreenBase.prototype
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableCheckbox) {
 				if(this.scrollableList != null) {
@@ -157463,14 +160114,14 @@ screens_ui_ScrollableListDemoScreen.prototype = $extend(DemoScreenBase.prototype
 				}
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.scrollableList) {
 				this.updateSelectedText(index);
 			}
 			break;
-		case 10:
+		case 11:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.scrollableList) {
@@ -157709,7 +160360,7 @@ screens_ui_SlidersDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableCheckbox) {
 				var _g = 0;
@@ -157721,7 +160372,7 @@ screens_ui_SlidersDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 7:
+		case 8:
 			var value = event.value;
 			if(source == this.slider1) {
 				this.updateValueDisplay("value1",value);
@@ -157858,7 +160509,7 @@ screens_ui_TabsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.disableToggle) {
 				if(this.basicTabs != null) {
@@ -157872,7 +160523,7 @@ screens_ui_TabsDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				}
 			}
 			break;
-		case 9:
+		case 10:
 			var index = event.index;
 			var items = event.items;
 			if(source == this.basicTabs) {
@@ -158143,7 +160794,7 @@ screens_ui_TextInputDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 	}
 	,onScreenEvent: function(event,source) {
 		switch(event._hx_index) {
-		case 6:
+		case 7:
 			var pressed = event.pressed;
 			if(source == this.enterAdvancesToggle) {
 				if(this.myTabGroup != null) {
@@ -158155,15 +160806,15 @@ screens_ui_TextInputDemoScreen.prototype = $extend(DemoScreenBase.prototype,{
 				this.updateEventLog("All inputs disabled: " + (pressed == null ? "null" : "" + pressed));
 			}
 			break;
-		case 18:
+		case 19:
 			var text = event.text;
 			this.updateEventLog("TextChange: \"" + text + "\"");
 			break;
-		case 19:
+		case 20:
 			var text = event.text;
 			this.updateEventLog("TextSubmit (Enter): \"" + text + "\"");
 			break;
-		case 20:
+		case 21:
 			var focused = event.focused;
 			var name = this.getInputName(source);
 			this.updateEventLog("FocusChange: " + name + " " + (focused ? "focused" : "blurred"));
@@ -158327,23 +160978,24 @@ screens_ui_TooltipsPanelsDemoScreen.prototype = $extend(DemoScreenBase.prototype
 				return;
 			}
 		}
-		if(event._hx_index == 17) {
+		if(event._hx_index == 18) {
 			var _g = event.event;
 			var _g1 = event.id;
 			var _g2 = event.metadata;
+			var _g3 = event.pointer;
 			switch(_g._hx_index) {
 			case 0:
 				var id = _g1;
 				var metadata = _g2;
 				this.handleClick(id,metadata);
 				break;
-			case 14:
+			case 15:
 				var _g3 = _g.data;
 				var id = _g1;
 				var metadata = _g2;
 				this.handleEnter(id,metadata);
 				break;
-			case 15:
+			case 16:
 				var id = _g1;
 				this.handleLeave(id);
 				break;
@@ -158665,6 +161317,7 @@ bh_base_FilterManager.filterRegistry = new haxe_ds_StringMap();
 bh_base_FilterManager.builtinRegistry = new haxe_ds_StringMap();
 bh_base_FontManager.fontRegistry = new haxe_ds_StringMap();
 bh_base_FontManager.fontOffsets = new haxe_ds_StringMap();
+bh_base_GridDirection.totalDirections = 6;
 bh_base_GridDirection.directions = [new bh_base_Hex(1,0,-1),new bh_base_Hex(1,-1,0),new bh_base_Hex(0,-1,1),new bh_base_Hex(-1,0,1),new bh_base_Hex(-1,1,0),new bh_base_Hex(0,1,-1)];
 bh_base_GridDirection.allEnumDirections = [0,1,2,3,4,5];
 bh_base_OffsetCoord.EVEN = 1;
@@ -158672,6 +161325,8 @@ bh_base_OffsetCoord.ODD = -1;
 bh_base_HexLayout.pointy = new bh_base_HexOrientationData(Math.sqrt(3.0),Math.sqrt(3.0) / 2.0,0.0,1.5,Math.sqrt(3.0) / 3.0,-0.3333333333333333,0.0,0.6666666666666666,0.5);
 bh_base_HexLayout.flat = new bh_base_HexOrientationData(1.5,0.0,Math.sqrt(3.0) / 2.0,Math.sqrt(3.0),0.6666666666666666,0.0,-0.3333333333333333,Math.sqrt(3.0) / 3.0,0.0);
 bh_base_ShaderClock.seconds = 0;
+bh_base_SmoothTextures.any = false;
+bh_base_SmoothTextures.pages = new haxe_ds_ObjectMap();
 bh_base_TileGrid.SQUARE_DX = [0,1,1,1,0,-1,-1,-1];
 bh_base_TileGrid.SQUARE_DY = [-1,-1,0,1,1,1,0,-1];
 bh_base_TileGrid.POINTY_DX = [0,1,0,-1,-1,-1];
@@ -158771,6 +161426,19 @@ bh_multianim_MacroManimParser.defaultLayoutNodeName = "#defaultLayout";
 bh_multianim_MacroManimParser.defaultPathNodeName = "#defaultPaths";
 bh_multianim_MacroManimParser.defaultCurveNodeName = "#defaultCurves";
 bh_multianim_MacroManimParser.implicitRefs = ["ctx","grid","hex"];
+bh_multianim_MacroManimParser.FORMAT_MAJOR = 1;
+bh_multianim_MacroManimParser.FORMAT_MINOR = 0;
+bh_multianim_MultiAnimBuilder.RPG_FLOOR_FILL = [[2,4],[1,4],[2,3],[1,3]];
+bh_multianim_MultiAnimBuilder.RPG_FLOOR_INNER = [[2,0],[3,0],[2,1],[3,1]];
+bh_multianim_MultiAnimBuilder.RPG_FLOOR_SIDE = [[0,4],[3,4],[0,3],[3,3]];
+bh_multianim_MultiAnimBuilder.RPG_FLOOR_END = [[2,2],[1,2],[2,5],[1,5]];
+bh_multianim_MultiAnimBuilder.RPG_FLOOR_OUTER = [[0,2],[3,2],[0,5],[3,5]];
+bh_multianim_MultiAnimBuilder.RPG_WALL_BOTH = [[2,2],[1,2],[2,1],[1,1]];
+bh_multianim_MultiAnimBuilder.RPG_WALL_SIDE = [[0,2],[3,2],[0,1],[3,1]];
+bh_multianim_MultiAnimBuilder.RPG_WALL_END = [[2,0],[1,0],[2,3],[1,3]];
+bh_multianim_MultiAnimBuilder.RPG_WALL_NONE = [[0,0],[3,0],[0,3],[3,3]];
+bh_multianim_MultiAnimBuilder.RPG_FALL_BOTH = [[2,0],[1,0],[2,1],[1,1]];
+bh_multianim_MultiAnimBuilder.RPG_FALL_NONE = [[0,0],[3,0],[0,1],[3,1]];
 bh_multianim_MultiAnimParser.defaultLayoutNodeName = "#defaultLayout";
 bh_multianim_MultiAnimParser.defaultPathNodeName = "#defaultPaths";
 bh_multianim_MultiAnimParser.defaultCurveNodeName = "#defaultCurves";
@@ -158821,6 +161489,7 @@ bh_ui_UICardHandLayout._scratchSampleLengths = [];
 bh_ui_UICardHandLayout._scratchRates = [];
 bh_ui_UICardHandLayout._scratchAdjustedRates = [];
 bh_ui_UIInteractiveWrapper.VALID_CURSOR_SUFFIXES = ["hover","disabled"];
+bh_ui_UIInteractiveWrapper.longPressSeconds = 0.5;
 bh_ui_UIMultiAnimGrid._scratchPoint = (function($this) {
 	var $r;
 	var x = 0;
@@ -158840,6 +161509,9 @@ bh_ui_UIMultiAnimGrid._scratchHex = new bh_base_Hex(0,0,0);
 bh_ui_UIMultiAnimGrid._scratchHex2 = new bh_base_Hex(0,0,0);
 bh_ui_UIMultiAnimGrid._scratchSceneToLocalFP = new bh_base_FPoint(0,0);
 bh_ui_UIMultiAnimGrid.cardTargetCounter = 0;
+bh_ui_controllers_Pointer.mouse = new bh_ui_controllers_Pointer(-1,bh_ui_controllers_PointerKind.Mouse);
+bh_ui_controllers_PointerEvent.current = bh_ui_controllers_Pointer.mouse;
+bh_ui_controllers_PointerEvent.fingers = new haxe_ds_IntMap();
 format_mp3_MPEG.Reserved = 1;
 format_mp3_MPEG.V1_Bitrates = [[format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_40,format_mp3_Bitrate.BR_48,format_mp3_Bitrate.BR_56,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_80,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_112,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_192,format_mp3_Bitrate.BR_224,format_mp3_Bitrate.BR_256,format_mp3_Bitrate.BR_320,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_48,format_mp3_Bitrate.BR_56,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_80,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_112,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_192,format_mp3_Bitrate.BR_224,format_mp3_Bitrate.BR_256,format_mp3_Bitrate.BR_320,format_mp3_Bitrate.BR_384,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_192,format_mp3_Bitrate.BR_224,format_mp3_Bitrate.BR_256,format_mp3_Bitrate.BR_288,format_mp3_Bitrate.BR_320,format_mp3_Bitrate.BR_352,format_mp3_Bitrate.BR_384,format_mp3_Bitrate.BR_416,format_mp3_Bitrate.BR_448,format_mp3_Bitrate.BR_Bad]];
 format_mp3_MPEG.V2_Bitrates = [[format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_8,format_mp3_Bitrate.BR_16,format_mp3_Bitrate.BR_24,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_40,format_mp3_Bitrate.BR_48,format_mp3_Bitrate.BR_56,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_80,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_112,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_144,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_8,format_mp3_Bitrate.BR_16,format_mp3_Bitrate.BR_24,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_40,format_mp3_Bitrate.BR_48,format_mp3_Bitrate.BR_56,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_80,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_112,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_144,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_Bad],[format_mp3_Bitrate.BR_Free,format_mp3_Bitrate.BR_32,format_mp3_Bitrate.BR_48,format_mp3_Bitrate.BR_56,format_mp3_Bitrate.BR_64,format_mp3_Bitrate.BR_80,format_mp3_Bitrate.BR_96,format_mp3_Bitrate.BR_112,format_mp3_Bitrate.BR_128,format_mp3_Bitrate.BR_144,format_mp3_Bitrate.BR_160,format_mp3_Bitrate.BR_176,format_mp3_Bitrate.BR_192,format_mp3_Bitrate.BR_224,format_mp3_Bitrate.BR_256,format_mp3_Bitrate.BR_Bad]];

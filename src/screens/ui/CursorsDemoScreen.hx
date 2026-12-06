@@ -35,9 +35,9 @@ class CursorsDemoScreen extends DemoScreenBase {
 
 	override public function onScreenEvent(event:UIScreenEvent, source:Null<UIElement>):Void {
 		switch event {
-			case UIInteractiveEvent(UIEntering(_), id, metadata):
+			case UIInteractiveEvent(UIEntering(_), id, metadata, _):
 				updateStatus('Hovering $id: ' + describe(metadata));
-			case UIInteractiveEvent(UILeaving, _, _):
+			case UIInteractiveEvent(UILeaving, _, _, _):
 				updateStatus("Hover a region");
 			default:
 		}

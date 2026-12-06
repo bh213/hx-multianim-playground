@@ -38,11 +38,11 @@ class InteractivesDemoScreen extends DemoScreenBase {
 			richHelper.handleEvent(event);
 
 		switch event {
-			case UIInteractiveEvent(UIClick, id, metadata):
+			case UIInteractiveEvent(UIClick, id, metadata, _):
 				handleClick(id, metadata);
-			case UIInteractiveEvent(UIEntering(_), id, metadata):
+			case UIInteractiveEvent(UIEntering(_), id, metadata, _):
 				updateStatus("statusText", 'Hovering: $id ${formatMeta(metadata)}');
-			case UIInteractiveEvent(UILeaving, _, _):
+			case UIInteractiveEvent(UILeaving, _, _, _):
 				updateStatus("statusText", "Hover or click any interactive region");
 			default:
 		}

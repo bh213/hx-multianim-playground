@@ -217,11 +217,11 @@ class LoadoutLabDemoBase extends DemoScreenBase {
 
 	override public function onScreenEvent(event:UIScreenEvent, src:Null<UIElement>):Void {
 		switch event {
-			case UIInteractiveEvent(UIClick, id, _):
+			case UIInteractiveEvent(UIClick, id, _, _):
 				handleClick(id);
-			case UIInteractiveEvent(UIEntering(_), id, metadata):
+			case UIInteractiveEvent(UIEntering(_), id, metadata, _):
 				showHover(id, metadata);
-			case UIInteractiveEvent(UILeaving, _, _):
+			case UIInteractiveEvent(UILeaving, _, _, _):
 				clearHover();
 			case UIClick:
 				handleWidgetClick(src);

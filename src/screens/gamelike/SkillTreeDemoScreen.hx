@@ -196,13 +196,13 @@ class SkillTreeDemoScreen extends DemoScreenBase {
 				} else if (source == addPointButton) {
 					addSkillPoint();
 				}
-			case UIInteractiveEvent(UIClick, id, _):
+			case UIInteractiveEvent(UIClick, id, _, _):
 				final nodeIdx = Std.parseInt(id);
 				if (nodeIdx != null) onNodeClick(nodeIdx);
-			case UIInteractiveEvent(UIEntering(_), id, _):
+			case UIInteractiveEvent(UIEntering(_), id, _, _):
 				final nodeIdx = Std.parseInt(id);
 				if (nodeIdx != null) onNodeHover(nodeIdx);
-			case UIInteractiveEvent(UILeaving, _, _):
+			case UIInteractiveEvent(UILeaving, _, _, _):
 				clearHover();
 				updateInfoText("Hover over equipment to see details");
 			default:

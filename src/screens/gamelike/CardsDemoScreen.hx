@@ -790,7 +790,7 @@ class CardsDemoScreen extends DemoScreenBase {
 		// Tab 0: Card States events
 		if (activeTab == 0) {
 			switch event {
-				case UIInteractiveEvent(UIEntering(_), id, _):
+				case UIInteractiveEvent(UIEntering(_), id, _, _):
 					var data = getTooltipData(id);
 					if (data != null && tooltipHelper != null) {
 						var params = new Map<String, Dynamic>();
@@ -801,7 +801,7 @@ class CardsDemoScreen extends DemoScreenBase {
 					}
 					if (statesResult != null && data != null)
 						updateOnResult(statesResult, "statusText", 'State: ${data.title}');
-				case UIInteractiveEvent(UILeaving, id, _):
+				case UIInteractiveEvent(UILeaving, id, _, _):
 					if (tooltipHelper != null)
 						tooltipHelper.cancelHover(id);
 					if (statesResult != null)
@@ -910,14 +910,14 @@ class CardsDemoScreen extends DemoScreenBase {
 							updateLabel("fanRadiusLabel", '$value');
 						}
 					}
-				case UIInteractiveEvent(UIEntering(_), id, _):
+				case UIInteractiveEvent(UIEntering(_), id, _, _):
 					var desc = getHelpText(id);
 					if (desc != null && handTooltipHelper != null) {
 						var params = new Map<String, Dynamic>();
 						params.set("desc", desc);
 						handTooltipHelper.startHover(id, "helpTip", params);
 					}
-				case UIInteractiveEvent(UILeaving, id, _):
+				case UIInteractiveEvent(UILeaving, id, _, _):
 					if (handTooltipHelper != null)
 						handTooltipHelper.cancelHover(id);
 				default:

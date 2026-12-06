@@ -104,11 +104,11 @@ class TooltipsPanelsDemoScreen extends DemoScreenBase {
 		}
 
 		switch event {
-			case UIInteractiveEvent(UIEntering(_), id, metadata):
+			case UIInteractiveEvent(UIEntering(_), id, metadata, _):
 				handleEnter(id, metadata);
-			case UIInteractiveEvent(UILeaving, id, _):
+			case UIInteractiveEvent(UILeaving, id, _, _):
 				handleLeave(id);
-			case UIInteractiveEvent(UIClick, id, metadata):
+			case UIInteractiveEvent(UIClick, id, metadata, _):
 				handleClick(id, metadata);
 			default:
 		}

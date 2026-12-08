@@ -1,0 +1,131 @@
+version: 1.0
+
+// Tile Walk Demo
+// A map a game walks on. The tileset says what stops a walker (collide:) and what the game reads
+// (metadata); the game asks the map: solidAt for a step, levelAt and bridgeAt for which level it
+// is on, metadataAt for what is under it. The hero is an actor, sorted with the bridges by its
+// feet; on a bridge it is drawn on the deck (setActorLevel), the boat passes under. marks say where
+// the hero starts and where the boat's route turns.
+// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts).
+
+#br atlas2("bridges/bridges.png") {
+    water: 0, 0, 16, 16, index: 0
+    water: 16, 0, 16, 16, index: 1
+    plank: 32, 0, 16, 16
+    plankL: 48, 0, 16, 16
+    plankR: 64, 0, 16, 16
+    legs: 80, 0, 16, 16
+    plankV: 96, 0, 16, 16
+    plankT: 112, 0, 16, 16
+    plankB: 128, 0, 16, 16
+    stone: 0, 16, 16, 16, index: 0
+    stone: 0, 32, 16, 16, index: 1
+    stoneL: 16, 16, 16, 16, index: 0
+    stoneL: 16, 32, 16, 16, index: 1
+    stoneR: 32, 16, 16, 16, index: 0
+    stoneR: 32, 32, 16, 16, index: 1
+    arch: 48, 16, 16, 16
+    archL: 64, 16, 16, 16
+    archR: 80, 16, 16, 16
+    grass: 0, 48, 16, 16, index: 0
+    grass: 16, 48, 16, 16, index: 1
+    faceL: 32, 48, 16, 16
+    face: 48, 48, 16, 16
+    faceR: 64, 48, 16, 16
+}
+
+#top autotile {
+    format: cross
+    tileSize: 16
+    file: "cuts/cuts.png"
+    region: [0, 0, 208, 16]
+}
+
+#river tileset {
+    tileSize: 16
+    atlas: "br"
+    edge: top
+    // water stops a walker; a bridge's deck over it does not (for a walker on the deck's level)
+    terrain water { cells: "water" collide: full metadata { swim:bool => true } }
+    terrain grass { cells: "grass" metadata { walk:bool => true } }
+    rise 1 { side: "face" left: "faceL" right: "faceR" span: 1 collide: full metadata { cliff:bool => true } }
+    bridge planks {
+        ew: "plank" left: "plankL" right: "plankR" under: "legs"
+        ns: "plankV" top: "plankT" bottom: "plankB"
+        collide: none
+        metadata { walk:bool => true, bridge => "planks" }
+    }
+    bridge stone {
+        ew: "stone" left: "stoneL" right: "stoneR"
+        under: "arch" underLeft: "archL" underRight: "archR" span: 1
+        collide: none
+        metadata { walk:bool => true, bridge => "stone" }
+    }
+}
+
+#land tilemap {
+    tileset: river
+    size: 26, 15
+    legend { ".": grass, "~": water }
+    terrain: [
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~......~~",
+        "~~~~~~~~~~~~~~~~~~......~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ]
+    levels {
+        legend { "=": bridge planks, "#": bridge stone }
+        rows: [
+            "00000000000000000000000000",
+            "01111111110000011111111110",
+            "01111111110000011111111110",
+            "0111111111=====11111111110",
+            "01111111110000011111111110",
+            "01111111110000011111111110",
+            "0111111111#####11111111110",
+            "0111111111#####11111111110",
+            "01111111110000011111111110",
+            "00000000000000000000=00000",
+            "00000000000000000000=00000",
+            "00000000000000000000=00000",
+            "00000000000000000011111100",
+            "00000000000000000011111100",
+            "00000000000000000000000000"
+        ]
+    }
+    marks { spawn: 4, 4  boatTop: 12, 0  boatBottom: 12, 10 }
+}
+
+#tileWalkDemo programmable() {
+    pos: 50, 80
+
+    text(exo2_16, "Tile Walk", #7fdbda): 0, 0
+    #statusText(updatable) text(exo2_14, "", #aaaaaa, left, 640): 150, 4
+    bitmap(generated(color(840, 1, #7fdbda33))): 0, 22
+
+    placeholder(generated(cross(110, 20, white)), builderParameter("collisionBtn")) {
+        pos: 0, 30
+        settings{width:int=>110, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(80, 20, white)), builderParameter("resetBtn")) {
+        pos: 120, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    text(exo2_light_14, "Arrow keys or WASD walk the hero. Water and cliff faces stop it; bridges carry it over the river at the plateaus' level.", #aaaaaa, left, 620): 220, 36
+
+    #mapContainer(updatable) point: 0, 70
+
+    #cellText(updatable) text(exo2_light_14, "", #aaaaaa, left, 840): 0, 560
+    #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
+}

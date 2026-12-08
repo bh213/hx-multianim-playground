@@ -114,14 +114,49 @@ class TilemapDemoScreen extends DemoScreenBase {
 		if (!map.inside(c.x, c.y))
 			return;
 		switch brush {
+			// The sheet's cliff has no pieces for a ledge one cell wide (a border on both sides of a
+			// cell), so the brush never makes one: it raises 2 x 2, and lowering takes away what is
+			// left too thin. A game with this art keeps the same rule.
 			case "+":
-				if (map.levelAt(c.x, c.y) < 1) map.setLevel(c.x, c.y, 1);
+				final x0 = Std.int(Math.min(c.x, map.width - 2));
+				final y0 = Std.int(Math.min(c.y, map.height - 2));
+				for (y in y0...y0 + 2)
+					for (x in x0...x0 + 2)
+						if (map.levelAt(x, y) < 1) map.setLevel(x, y, 1);
 			case "-":
-				if (map.levelAt(c.x, c.y) > 0) map.setLevel(c.x, c.y, 0);
+				if (map.levelAt(c.x, c.y) > 0) {
+					map.setLevel(c.x, c.y, 0);
+					lowerThinCells();
+				}
 			default:
 				if (map.terrainAt(c.x, c.y) != terrainOf(brush)) map.setTerrain(c.x, c.y, brush);
 		}
 		describeAt(relX, relY);
+	}
+
+	/** Lowers every raised cell that is in no 2 x 2 block of raised cells, until none is left. **/
+	function lowerThinCells():Void {
+		inline function raised(x:Int, y:Int):Bool
+			return map.inside(x, y) && map.levelAt(x, y) > 0;
+		var changed = true;
+		while (changed) {
+			changed = false;
+			for (y in 0...map.height)
+				for (x in 0...map.width) {
+					if (!raised(x, y))
+						continue;
+					var inBlock = false;
+					for (dy in -1...1)
+						for (dx in -1...1)
+							if (raised(x + dx, y + dy) && raised(x + dx + 1, y + dy) && raised(x + dx, y + dy + 1)
+								&& raised(x + dx + 1, y + dy + 1))
+								inBlock = true;
+					if (!inBlock) {
+						map.setLevel(x, y, 0);
+						changed = true;
+					}
+				}
+		}
 	}
 
 	static function terrainOf(brush:String):String {

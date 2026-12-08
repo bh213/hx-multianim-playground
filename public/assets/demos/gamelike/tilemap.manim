@@ -15,10 +15,15 @@ version: 1.0
     grass: 32, 48, 8, 8, index: 2
     grass: 32, 32, 8, 8, index: 3
     flower: 16, 8, 8, 8
-    face: 296, 112, 8, 8, index: 0
-    face: 296, 120, 8, 8, index: 1
-    faceEnd: 288, 112, 8, 8, index: 0
-    faceEnd: 288, 120, 8, 8, index: 1
+    // the cliff face under the sheet's grass plateau (the plus-shaped sample at 268, 64, on a grid
+    // 4 px off the sheet's): its row below the plateau's lip, with both ends
+    cliffL: 268, 104, 8, 8
+    cliff: 276, 104, 8, 8
+    cliffR: 324, 104, 8, 8
+    // where the face stops against higher ground: in the sample, the face running into the lower
+    // arm's border, from its left (276) and its right (316)
+    cliffInR: 276, 104, 8, 8
+    cliffInL: 316, 104, 8, 8
     stairs: 88, 160, 8, 8
 }
 
@@ -36,17 +41,44 @@ version: 1.0
 #waterB autotile { format: corner tileSize: 8 demo: #2A4A9A, #5A88E0 }
 #shore autotile { format: corner tileSize: 8 demo: #D8C47A, #4A78D0 }
 #shoreB autotile { format: corner tileSize: 8 demo: #D8C47A, #5A88E0 }
-#rim autotile { format: corner tileSize: 8 demo: #3A2A1A, #00000000 }
+// The plateau's top: the sheet's plus-shaped grass plateau read as a cross set (its bordered back
+// and sides, the lip along the front, outer and inner corners). Drawn on the rim of a higher level
+// only, so the terrains inside it show. Region [268, 64, 64, 40] (the sample is on a grid 4 px off
+// the sheet's): 8 tiles a row, the plus's wide bar in rows 2 to 4.
+#cliffTop autotile {
+    format: cross
+    tileSize: 8
+    file: "Tileset/Minifantasy_ForgottenPlainsTiles.png"
+    region: [268, 64, 64, 40]
+    mapping: [
+        0: 17,   // N edge: the back
+        1: 24,   // W edge
+        2: 27,   // centre
+        3: 31,   // E edge
+        4: 33,   // S edge: the lip over the face
+        5: 16,   // NW outer
+        6: 23,   // NE outer
+        7: 32,   // SW outer
+        8: 39,   // SE outer
+        9: 21,   // inner NE
+        10: 18,  // inner NW
+        11: 37,  // inner SE
+        12: 34   // inner SW
+    ]
+}
 
 #plains tileset {
     tileSize: 8
     atlas: "fp"
-    edge: rim
+    edge: cliffTop
     terrain grass { cells: "grass" metadata { cost:int => 1 } }
     terrain dirt { autotile: dirtCorner metadata { cost:int => 2 } }
     terrain water { autotile: water, waterB duration: 600 metadata { swim:bool => true, cost:int => 4 } }
     transition grass, water { autotile: shore, shoreB }
-    rise 1 { side: "face" left: "faceEnd" span: 2 metadata { wall:bool => true } }
+    rise 1 {
+        side: "cliff" left: "cliffL" right: "cliffR" innerLeft: "cliffInL" innerRight: "cliffInR" span: 1
+        metadata { wall:bool => true }
+    }
     cell stairs { metadata { wall:bool => false, climb:bool => true } }
 }
 
@@ -126,8 +158,8 @@ version: 1.0
             "                          f             ",
             " f                                      ",
             "                                        ",
-            "                                        ",
             "              s                         ",
+            "                                        ",
             "                                        ",
             "     f                                  ",
             "                      f                 ",
@@ -180,5 +212,5 @@ version: 1.0
     text(exo2_14, "What is in the file", #7fdbda): 660, 70
     text(exo2_light_14, "A tileset says what to draw with: terrains bottom first, a transition for the shore, the rim of a higher level and the side below it, and metadata the game reads. A map is rows of characters: terrain, levels, layers of cells, marks.", #aaaaaa, left, 220): 660, 90
     text(exo2_14, "Painting", #7fdbda): 660, 240
-    text(exo2_light_14, "setTerrain and setLevel change the map's own rows. The map is drawn in chunks of 8 cells here: only the chunk a cell is in is drawn again. Raise a cell next to the plateau and watch its side follow.", #aaaaaa, left, 220): 660, 260
+    text(exo2_light_14, "setTerrain and setLevel change the map's own rows. The map is drawn in chunks of 8 cells here: only the chunk a cell is in is drawn again. Raise next to the plateau and watch its side follow. The brush raises 2 x 2 and lowering takes away what is left too thin: this cliff has no art for a ledge 1 cell wide.", #aaaaaa, left, 220): 660, 260
 }

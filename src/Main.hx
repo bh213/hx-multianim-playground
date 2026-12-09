@@ -34,7 +34,7 @@ class Main extends hxd.App {
 		"staticRefs", "dynamicRefs", "flowLayout", "repeatable", "slots", "comboStates",
 		"bitmapsAtlas", "ninepatch", "textFonts", "textCentring", "richText", "richTextAutofit", "pixelsGraphics",
 		"stateAnim", "animLayers", "particles", "paths", "curves", "animPath", "filters", "floatingText", "screenShake", "transitions",
-		"inventory", "characterSheet", "autotile", "tilemap", "tilemapFill", "tilemapGrids", "tileHeights", "tileLayers", "tileWalk", "battleHud", "skillTree", "dialogue", "statusEffects", "cards", "gridComponent", "projectList",
+		"inventory", "characterSheet", "autotile", "tilemap", "tilemapFill", "tilemapGrids", "tileHeights", "tileLayers", "tileWalk", "tiles3d", "battleHud", "skillTree", "dialogue", "statusEffects", "cards", "gridComponent", "projectList",
 		"sound",
 	];
 
@@ -237,6 +237,7 @@ class Main extends hxd.App {
 		screenManager.addScreen("tilemapFill", new TilemapFillDemoScreen(screenManager));
 		screenManager.addScreen("tilemapGrids", new TilemapGridsDemoScreen(screenManager));
 		screenManager.addScreen("tileHeights", new TileHeightsDemoScreen(screenManager));
+		screenManager.addScreen("tiles3d", new Tiles3DDemoScreen(screenManager));
 		screenManager.addScreen("tileLayers", new TileLayersDemoScreen(screenManager));
 		screenManager.addScreen("tileWalk", new TileWalkDemoScreen(screenManager));
 		screenManager.addScreen("battleHud", new BattleHudDemoScreen(screenManager));

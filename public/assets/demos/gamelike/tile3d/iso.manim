@@ -1,0 +1,60 @@
+version: 1.0
+
+// Isometric: diamonds 32 x 16, lifted 8 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
+// Written by `test.bat 3d export`; every case of the check is in cases.json.
+
+#genA atlas2("tile3d/iso.png") {
+    grass: 0, 96, 32, 16
+    water: 32, 96, 32, 16, index: 0
+    heath: 64, 96, 32, 16, index: 0
+    rock: 96, 96, 32, 16, index: 0
+    snow: 128, 96, 32, 16, index: 0
+    s: 160, 96, 32, 16, index: 0
+    s: 192, 96, 32, 16, index: 1
+    sL: 224, 96, 32, 16, index: 0
+    sL: 256, 96, 32, 16, index: 1
+    sR: 288, 96, 32, 16, index: 0
+    sR: 320, 96, 32, 16, index: 1
+    s1: 352, 96, 32, 16, index: 0
+    s1: 384, 96, 32, 16, index: 1
+    door: 416, 96, 32, 16, index: 0
+    door: 448, 96, 32, 16, index: 1
+    c: 480, 96, 32, 16, index: 0
+    c: 0, 128, 32, 16, index: 1
+    cL: 32, 128, 32, 16, index: 0
+    cL: 64, 128, 32, 16, index: 1
+    cR: 96, 128, 32, 16, index: 0
+    cR: 128, 128, 32, 16, index: 1
+    c1: 160, 128, 32, 16, index: 0
+    c1: 192, 128, 32, 16, index: 1
+}
+#genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 0, 512, 96] }
+#genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 160, 512, 96] }
+#genEdgeHeath autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 256, 512, 96] }
+#genEdgeRock autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 352, 512, 96] }
+#genEdgeSnow autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 448, 512, 96] }
+#genSand autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 544, 512, 96] }
+#genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 640, 512, 32] }
+#genPath autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 672, 512, 32] }
+#genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 704, 512, 96] }
+#gen tileset {
+    grid: isometric, 32, 16
+    lift: 8
+    atlas: "genA"
+    edge: genEdge
+    edge heath: genEdgeHeath
+    edge rock: genEdgeRock
+    edge snow: genEdgeSnow
+    terrain grass { cells: "grass" }
+    terrain heath { cells: "heath" }
+    terrain rock { cells: "rock" }
+    terrain snow { cells: "snow" }
+    terrain water { cells: "water" }
+    terrain sand { autotile: genSand }
+    terrain dirt { autotile: genDirt }
+    terrain path { autotile: genPath over: true }
+    transition grass, sand { autotile: genShore }
+    rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
+    cell door { draw: side }
+    platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
+}

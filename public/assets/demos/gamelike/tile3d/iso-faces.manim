@@ -1,0 +1,68 @@
+version: 1.0
+
+// Isometric, a rise for each face (sw, se): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
+// Written by `test.bat 3d export`; every case of the check is in cases.json.
+
+#genA atlas2("tile3d/iso-faces.png") {
+    grass: 0, 96, 32, 16
+    water: 32, 96, 32, 16, index: 0
+    heath: 64, 96, 32, 16, index: 0
+    rock: 96, 96, 32, 16, index: 0
+    snow: 128, 96, 32, 16, index: 0
+    ssw: 160, 96, 32, 16, index: 0
+    ssw: 192, 96, 32, 16, index: 1
+    sswL: 224, 96, 32, 16, index: 0
+    sswL: 256, 96, 32, 16, index: 1
+    sswR: 288, 96, 32, 16, index: 0
+    sswR: 320, 96, 32, 16, index: 1
+    ssw1: 352, 96, 32, 16, index: 0
+    ssw1: 384, 96, 32, 16, index: 1
+    sse: 416, 96, 32, 16, index: 0
+    sse: 448, 96, 32, 16, index: 1
+    sseL: 480, 96, 32, 16, index: 0
+    sseL: 0, 128, 32, 16, index: 1
+    sseR: 32, 128, 32, 16, index: 0
+    sseR: 64, 128, 32, 16, index: 1
+    sse1: 96, 128, 32, 16, index: 0
+    sse1: 128, 128, 32, 16, index: 1
+    door: 160, 128, 32, 16, index: 0
+    door: 192, 128, 32, 16, index: 1
+    c: 224, 128, 32, 16, index: 0
+    c: 256, 128, 32, 16, index: 1
+    cL: 288, 128, 32, 16, index: 0
+    cL: 320, 128, 32, 16, index: 1
+    cR: 352, 128, 32, 16, index: 0
+    cR: 384, 128, 32, 16, index: 1
+    c1: 416, 128, 32, 16, index: 0
+    c1: 448, 128, 32, 16, index: 1
+}
+#genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 0, 512, 96] }
+#genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 160, 512, 96] }
+#genEdgeHeath autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 256, 512, 96] }
+#genEdgeRock autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 352, 512, 96] }
+#genEdgeSnow autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 448, 512, 96] }
+#genSand autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 544, 512, 96] }
+#genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 640, 512, 32] }
+#genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 672, 512, 32] }
+#genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 704, 512, 96] }
+#gen tileset {
+    grid: isometric, 32, 16
+    lift: 8
+    atlas: "genA"
+    edge: genEdge
+    edge heath: genEdgeHeath
+    edge rock: genEdgeRock
+    edge snow: genEdgeSnow
+    terrain grass { cells: "grass" }
+    terrain heath { cells: "heath" }
+    terrain rock { cells: "rock" }
+    terrain snow { cells: "snow" }
+    terrain water { cells: "water" }
+    terrain sand { autotile: genSand }
+    terrain dirt { autotile: genDirt }
+    terrain path { autotile: genPath over: true }
+    transition grass, sand { autotile: genShore }
+    rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
+    rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
+    cell door { draw: side }
+}

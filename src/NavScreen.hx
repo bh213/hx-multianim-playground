@@ -168,6 +168,7 @@ class NavScreen extends UIScreenBase {
 				{id: "tileHeights", title: "Tile Heights"},
 				{id: "tileLayers", title: "Tile Layers"},
 				{id: "tileWalk", title: "Tile Walk"},
+				{id: "tiles3d", title: "Tiles from 3D"},
 				{id: "battleHud", title: "Battle HUD"},
 				{id: "skillTree", title: "Equipment Tree"},
 				{id: "dialogue", title: "Dialogue Box"},

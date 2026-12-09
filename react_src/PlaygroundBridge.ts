@@ -84,6 +84,7 @@ export const CATEGORIES: CategoryInfo[] = [
             { name: 'tileHeights', displayName: 'Tile Heights', category: 'Game-Like Demos', manimFile: 'demos/gamelike/tile-heights.manim' },
             { name: 'tileLayers', displayName: 'Tile Layers', category: 'Game-Like Demos', manimFile: 'demos/gamelike/tile-layers.manim' },
             { name: 'tileWalk', displayName: 'Tile Walk', category: 'Game-Like Demos', manimFile: 'demos/gamelike/tile-walk.manim' },
+            { name: 'tiles3d', displayName: 'Tiles from 3D', category: 'Game-Like Demos', manimFile: 'demos/gamelike/tiles-3d.manim' },
             { name: 'battleHud', displayName: 'Battle HUD', category: 'Game-Like Demos', manimFile: 'demos/gamelike/battle-hud.manim' },
             { name: 'skillTree', displayName: 'Skill Tree', category: 'Game-Like Demos', manimFile: 'demos/gamelike/skill-tree.manim' },
             { name: 'dialogue', displayName: 'Dialogue Box', category: 'Game-Like Demos', manimFile: 'demos/gamelike/dialogue.manim' },

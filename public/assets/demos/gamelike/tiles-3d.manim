@@ -1,0 +1,83 @@
+version: 1.0
+
+// Tiles from 3D
+// Every case hx-multianim's tile map check (test/tile3d) draws, with the tiles it captured from 3D
+// renders of the same solids: a raised cell with every set of neighbours, stairs, cut corners,
+// bridges, roads, terrains meeting, overlays, transitions, fences, doors, objects of several cells,
+// on the square grid and on the isometric and hex grids. Each pixel of a captured piece is the
+// colour the 3D shows there most often, so the art is plain: every piece reads at a glance.
+//
+// The tilesets are in demos/gamelike/tile3d/<grid>.manim, the cases in tile3d/cases.json (both
+// written by `test.bat 3d export`). Haxe builds each case's map from its rows and draws the 3D of
+// the map as it stands (the check's own model), then the pixels where the two differ.
+//
+// Browse goes case by case; Gallery shows a page of a category; Tour visits every category in a
+// random order, a few of its cases each, one after another. With Morph on, the map is changed into
+// the next case by its setters (setLevel, setTerrain, setCell, setCornerCell) a cell at a time,
+// drawing only the chunks each change touches; the 3D follows. Click a cell to raise it, right
+// click to lower it.
+
+#tiles3dDemo programmable() {
+    pos: 50, 80
+
+    text(exo2_16, "Tiles from 3D", #7fdbda): 0, 0
+    #statusText(updatable) text(exo2_14, "", #aaaaaa, left, 1000): 150, 4
+    bitmap(generated(color(1180, 1, #7fdbda33))): 0, 22
+
+    // Which grid, category and case
+    placeholder(generated(cross(84, 20, white)), builderParameter("gridPrevBtn")) {
+        pos: 0, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("gridNextBtn")) {
+        pos: 88, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(100, 20, white)), builderParameter("catPrevBtn")) {
+        pos: 188, 30
+        settings{width:int=>100, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(100, 20, white)), builderParameter("catNextBtn")) {
+        pos: 292, 30
+        settings{width:int=>100, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("casePrevBtn")) {
+        pos: 408, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("caseNextBtn")) {
+        pos: 496, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    // What is shown, and how
+    placeholder(generated(cross(84, 20, white)), builderParameter("browseBtn")) {
+        pos: 640, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("galleryBtn")) {
+        pos: 728, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("tourBtn")) {
+        pos: 816, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("morphBtn")) {
+        pos: 940, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(84, 20, white)), builderParameter("threeDBtn")) {
+        pos: 1028, 30
+        settings{width:int=>84, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    #titleText(updatable) text(exo2_14, "", #7fdbda, left, 1180): 0, 72
+
+    // The maps, the 3D and the differences go here, built in Haxe
+    #mapContainer(updatable) point: 0, 96
+
+    #cellText(updatable) text(exo2_light_14, "", #aaaaaa, left, 1180): 0, 560
+    #notesText(updatable) text(exo2_light_14, "", #888888, left, 1180): 0, 582
+    #sourceText(updatable) text(exo2_light_12, "", #666666, left, 1180): 0, 626
+}

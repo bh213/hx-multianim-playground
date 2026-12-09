@@ -1,6 +1,8 @@
 -lib heaps
 -lib hx-multianim
 -cp src
+# the 3D tile check's model (SquareCheck, GridCheck, Model3D), for the Tiles from 3D demo
+-cp ../hx-multianim/test/tile3d
 -main Main
 --macro bh.base.AtlasMacroInit.init()
 -D message.reporting=pretty

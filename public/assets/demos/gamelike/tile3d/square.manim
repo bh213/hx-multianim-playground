@@ -1,0 +1,235 @@
+version: 1.0
+
+// The square grid: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
+// Written by `test.bat 3d export`; every case of the check is in cases.json.
+
+#genA atlas2("tile3d/square.png") {
+    grass: 0, 64, 16, 16
+    water: 16, 64, 16, 16
+    r1side: 32, 64, 16, 16
+    r1left: 48, 64, 16, 16
+    r1right: 64, 64, 16, 16
+    r1single: 80, 64, 16, 16
+    r1inL: 96, 64, 16, 16
+    r1inR: 112, 64, 16, 16
+    r2side: 128, 64, 16, 16, index: 0
+    r2side: 144, 64, 16, 16, index: 1
+    r2left: 160, 64, 16, 16, index: 0
+    r2left: 176, 64, 16, 16, index: 1
+    r2right: 192, 64, 16, 16, index: 0
+    r2right: 208, 64, 16, 16, index: 1
+    r2single: 224, 64, 16, 16, index: 0
+    r2single: 240, 64, 16, 16, index: 1
+    r2inL: 0, 80, 16, 16, index: 0
+    r2inL: 16, 80, 16, 16, index: 1
+    r2inR: 32, 80, 16, 16, index: 0
+    r2inR: 48, 80, 16, 16, index: 1
+    r1sInL: 64, 80, 16, 16
+    r1sInR: 80, 80, 16, 16
+    r1sIn: 96, 80, 16, 16
+    r2sInL: 112, 80, 16, 16, index: 0
+    r2sInL: 128, 80, 16, 16, index: 1
+    r2sInR: 144, 80, 16, 16, index: 0
+    r2sInR: 160, 80, 16, 16, index: 1
+    r2sIn: 176, 80, 16, 16, index: 0
+    r2sIn: 192, 80, 16, 16, index: 1
+    st: 208, 80, 16, 16
+    stL: 224, 80, 16, 16
+    stR: 240, 80, 16, 16
+    st1: 0, 96, 16, 16
+    stTop: 16, 96, 16, 16
+    stTopL: 32, 96, 16, 16
+    stTopR: 48, 96, 16, 16
+    st1Top: 64, 96, 16, 16
+    ovOutL: 80, 96, 16, 16
+    ovOutR: 96, 96, 16, 16
+    ovTopOutL: 112, 96, 16, 16
+    ovTopOutR: 128, 96, 16, 16
+    ovBesL: 144, 96, 16, 16
+    ovBesR: 160, 96, 16, 16
+    ovTopBesL: 176, 96, 16, 16
+    ovTopBesR: 192, 96, 16, 16
+    nw: 208, 96, 16, 16
+    ne: 224, 96, 16, 16
+    sw: 240, 96, 16, 16
+    se: 0, 112, 16, 16
+    faceSW: 16, 112, 16, 16
+    faceSE: 32, 112, 16, 16
+    swJ: 48, 112, 16, 16
+    seJ: 64, 112, 16, 16
+    nw2a: 80, 112, 16, 16
+    nw2b: 96, 112, 16, 16
+    ne2a: 112, 112, 16, 16
+    ne2b: 128, 112, 16, 16
+    sw2a: 144, 112, 16, 16
+    sw2b: 160, 112, 16, 16
+    se2a: 176, 112, 16, 16
+    se2b: 192, 112, 16, 16
+    faceSW2a: 208, 112, 16, 16
+    faceSW2b: 224, 112, 16, 16
+    faceSE2a: 240, 112, 16, 16
+    faceSE2b: 0, 128, 16, 16
+    sw2aJ: 16, 128, 16, 16
+    sw2bJ: 32, 128, 16, 16
+    se2aJ: 48, 128, 16, 16
+    se2bJ: 64, 128, 16, 16
+    pk: 80, 128, 16, 16
+    pkL: 96, 128, 16, 16
+    pkR: 112, 128, 16, 16
+    pkU: 128, 128, 16, 16
+    pkUL: 144, 128, 16, 16
+    pkUR: 160, 128, 16, 16
+    pkV: 176, 128, 16, 16
+    pkT: 192, 128, 16, 16
+    pkB: 208, 128, 16, 16
+    sn: 224, 128, 16, 16, index: 0
+    sn: 240, 128, 16, 16, index: 1
+    snL: 0, 144, 16, 16, index: 0
+    snL: 16, 144, 16, 16, index: 1
+    snR: 32, 144, 16, 16, index: 0
+    snR: 48, 144, 16, 16, index: 1
+    snU: 64, 144, 16, 16
+    snUL: 80, 144, 16, 16
+    snUR: 96, 144, 16, 16
+    snV: 112, 144, 16, 16
+    snT: 128, 144, 16, 16
+    snB: 144, 144, 16, 16
+    c1side: 160, 144, 16, 16
+    c1left: 176, 144, 16, 16
+    c1right: 192, 144, 16, 16
+    c1single: 208, 144, 16, 16
+    c1inL: 224, 144, 16, 16
+    c1inR: 240, 144, 16, 16
+    c1sInL: 0, 160, 16, 16
+    c1sInR: 16, 160, 16, 16
+    c1sIn: 32, 160, 16, 16
+    c2side: 48, 160, 16, 16, index: 0
+    c2side: 64, 160, 16, 16, index: 1
+    c2left: 80, 160, 16, 16, index: 0
+    c2left: 96, 160, 16, 16, index: 1
+    c2right: 112, 160, 16, 16, index: 0
+    c2right: 128, 160, 16, 16, index: 1
+    c2single: 144, 160, 16, 16, index: 0
+    c2single: 160, 160, 16, 16, index: 1
+    c2inL: 176, 160, 16, 16, index: 0
+    c2inL: 192, 160, 16, 16, index: 1
+    c2inR: 208, 160, 16, 16, index: 0
+    c2inR: 224, 160, 16, 16, index: 1
+    c2sInL: 240, 160, 16, 16, index: 0
+    c2sInL: 0, 176, 16, 16, index: 1
+    c2sInR: 16, 176, 16, 16, index: 0
+    c2sInR: 32, 176, 16, 16, index: 1
+    c2sIn: 48, 176, 16, 16, index: 0
+    c2sIn: 64, 176, 16, 16, index: 1
+    doorA: 80, 176, 16, 16
+    doorB: 96, 176, 16, 16
+    doorC: 112, 176, 16, 16
+    duney: 128, 176, 16, 16
+    muddy: 144, 176, 16, 16
+    heath: 160, 176, 16, 16
+    rock: 176, 176, 16, 16
+}
+#genEdge autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 0, 256, 48] }
+#genRoad autotile { format: connect16 tileSize: 16 file: "tile3d/square.png" region: [0, 48, 256, 16] }
+#genSand autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 192, 256, 48] }
+#genSnow autotile { format: cross tileSize: 16 file: "tile3d/square.png" region: [0, 240, 256, 16] }
+#genDirt autotile { format: corner tileSize: 16 file: "tile3d/square.png" region: [0, 256, 256, 16] }
+#genPath autotile { format: corner tileSize: 16 file: "tile3d/square.png" region: [0, 272, 256, 16] }
+#genDune autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 288, 256, 48] }
+#genMud autotile { format: corner tileSize: 16 file: "tile3d/square.png" region: [0, 336, 256, 16] }
+#genShore autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 352, 256, 48] }
+#genRim autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 400, 256, 48] }
+#genMoss autotile { format: corner tileSize: 16 file: "tile3d/square.png" region: [0, 448, 256, 16] }
+#genCanopy autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 464, 256, 48] }
+#genEdgeHeath autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 512, 256, 48] }
+#genEdgeRock autotile { format: blob47 tileSize: 16 file: "tile3d/square.png" region: [0, 560, 256, 48] }
+#genFence autotile { format: connect16 tileSize: 16 file: "tile3d/square.png" region: [0, 608, 256, 16]
+    collide { 0: poly(6.5, 6.5, 9.5, 6.5, 9.5, 9.5, 6.5, 9.5)  1: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 9.5, 6.5, 9.5)  2: poly(6.5, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 6.5, 9.5)  3: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 6.5, 9.5)  4: poly(6.5, 6.5, 9.5, 6.5, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5)  5: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5)  6: poly(6.5, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5)  7: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5)  8: poly(6.5, 6.5, 9.5, 6.5, 9.5, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  9: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  10: poly(6.5, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  11: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  12: poly(6.5, 6.5, 9.5, 6.5, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  13: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  14: poly(6.5, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7)  15: poly(6.5, 6.5, 7, 6.5, 7, 0, 9, 0, 9, 6.5, 9.5, 6.5, 9.5, 7, 16, 7, 16, 9, 9.5, 9, 9.5, 9.5, 9, 9.5, 9, 16, 7, 16, 7, 9.5, 6.5, 9.5, 6.5, 9, 0, 9, 0, 7, 6.5, 7) }
+}
+#genO atlas2("tile3d/square.png") {
+    hut: 0, 624, 32, 48
+    hutB: 32, 624, 32, 48
+    log: 64, 624, 32, 22
+    pole: 96, 624, 16, 60
+}
+#genB atlas2("tile3d/square.png") {
+    stump: 112, 624, 16, 16
+}
+
+#gen tileset {
+    tileSize: 16
+    atlas: "genA"
+    edge: genEdge
+    edge heath: genEdgeHeath
+    edge rock: genEdgeRock
+    terrain grass { cells: "grass" }
+    terrain snow { autotile: genSnow }
+    terrain dirt { autotile: genDirt }
+    terrain heath { cells: "heath" }
+    terrain rock { cells: "rock" }
+    terrain water { cells: "water" collide: full }
+    terrain sand { autotile: genSand }
+    terrain dune { autotile: genDune }
+    terrain mud { autotile: genMud }
+    terrain path { autotile: genPath over: true }
+    transition grass, sand { autotile: genShore }
+    transition water, sand { autotile: genRim ignore: grass }
+    rise 1 { side: "r1side" left: "r1left" right: "r1right" single: "r1single" innerLeft: "r1inL" innerRight: "r1inR"
+        singleInnerLeft: "r1sInL" singleInnerRight: "r1sInR" singleInner: "r1sIn" span: 1 collide: full }
+    rise 2 { side: "r2side" left: "r2left" right: "r2right" single: "r2single" innerLeft: "r2inL" innerRight: "r2inR"
+        singleInnerLeft: "r2sInL" singleInnerRight: "r2sInR" singleInner: "r2sIn" span: 2 collide: full }
+    ramp stairs {
+        piece: "st" left: "stL" right: "stR" single: "st1"
+        top: "stTop" topLeft: "stTopL" topRight: "stTopR" topSingle: "st1Top"
+        outerLeft: "ovOutL" outerRight: "ovOutR" topOuterLeft: "ovTopOutL" topOuterRight: "ovTopOutR"
+        besideLeft: "ovBesL" besideRight: "ovBesR" topBesideLeft: "ovTopBesL" topBesideRight: "ovTopBesR"
+    }
+    cut slope { nw: "nw" ne: "ne" sw: "sw" se: "se" faceSW: "faceSW" faceSE: "faceSE" swJoin: "swJ" seJoin: "seJ" }
+    cut gentle {
+        nw: "nw2a", "nw2b"
+        ne: "ne2a", "ne2b"
+        sw: "sw2a", "sw2b"
+        se: "se2a", "se2b"
+        faceSW: "faceSW2a", "faceSW2b"
+        faceSE: "faceSE2a", "faceSE2b"
+        swJoin: "sw2aJ", "sw2bJ"
+        seJoin: "se2aJ", "se2bJ"
+    }
+    bridge planks {
+        ew: "pk" left: "pkL" right: "pkR" under: "pkU" underLeft: "pkUL" underRight: "pkUR"
+        ns: "pkV" top: "pkT" bottom: "pkB" collide: none
+    }
+    bridge stone {
+        ew: "sn" left: "snL" right: "snR" under: "snU" underLeft: "snUL" underRight: "snUR"
+        ns: "snV" top: "snT" bottom: "snB" span: 1 collide: none
+    }
+    cell road { autotile: genRoad }
+    platform canopy {
+        edge: genCanopy
+        rise 1 { side: "c1side" left: "c1left" right: "c1right" single: "c1single" innerLeft: "c1inL" innerRight: "c1inR"
+            singleInnerLeft: "c1sInL" singleInnerRight: "c1sInR" singleInner: "c1sIn" span: 1 collide: full }
+        rise 2 { side: "c2side" left: "c2left" right: "c2right" single: "c2single" innerLeft: "c2inL" innerRight: "c2inR"
+            singleInnerLeft: "c2sInL" singleInnerRight: "c2sInR" singleInner: "c2sIn" span: 2 collide: full }
+    }
+    cell doorA { draw: side }
+    cell doorB { draw: side }
+    cell doorC { draw: side }
+    cell duney { countsAs: dune }
+    cell muddy { countsAs: mud }
+    cell fence { autotile: genFence }
+}
+
+#gen2 tileset {
+    tileSize: 16
+    atlas: "genB"
+    terrain moss { autotile: genMoss }
+    cell stump { draw: under collide: poly(4, 6, 12, 6, 12, 14, 4, 14) }
+}
+#genObjects tileset {
+    tileSize: 16
+    atlas: "genO"
+    cell hut { size: 2, 2 draw: sorted offset: 0, -16 collide: full }
+    cell hutB { size: 2, 2 anchor: 1, 0 draw: sorted offset: 0, -16 collide: full }
+    cell log { size: 2, 1 draw: sorted offset: 0, -6 collide: full }
+    cell pole { size: 1, 2 draw: sorted offset: 0, -28 collide: full }
+}

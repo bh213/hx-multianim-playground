@@ -19,14 +19,15 @@ version: 1.0
     s1: 384, 96, 32, 16, index: 1
     door: 416, 96, 32, 16, index: 0
     door: 448, 96, 32, 16, index: 1
-    c: 480, 96, 32, 16, index: 0
-    c: 0, 128, 32, 16, index: 1
-    cL: 32, 128, 32, 16, index: 0
-    cL: 64, 128, 32, 16, index: 1
-    cR: 96, 128, 32, 16, index: 0
-    cR: 128, 128, 32, 16, index: 1
-    c1: 160, 128, 32, 16, index: 0
-    c1: 192, 128, 32, 16, index: 1
+    duney: 480, 96, 32, 16, index: 0
+    c: 0, 128, 32, 16, index: 0
+    c: 32, 128, 32, 16, index: 1
+    cL: 64, 128, 32, 16, index: 0
+    cL: 96, 128, 32, 16, index: 1
+    cR: 128, 128, 32, 16, index: 0
+    cR: 160, 128, 32, 16, index: 1
+    c1: 192, 128, 32, 16, index: 0
+    c1: 224, 128, 32, 16, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 0, 512, 96] }
 #genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 160, 512, 96] }
@@ -37,6 +38,8 @@ version: 1.0
 #genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 640, 512, 32] }
 #genPath autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 672, 512, 32] }
 #genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 704, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 800, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso.png" region: [0, 832, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 8
@@ -52,9 +55,12 @@ version: 1.0
     terrain water { cells: "water" }
     terrain sand { autotile: genSand }
     terrain dirt { autotile: genDirt }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
+    cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }

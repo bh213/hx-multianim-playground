@@ -27,14 +27,15 @@ version: 1.0
     sse1: 128, 160, 32, 16, index: 1
     door: 160, 160, 32, 16, index: 0
     door: 192, 160, 32, 16, index: 1
-    c: 224, 160, 32, 16, index: 0
-    c: 256, 160, 32, 16, index: 1
-    cL: 288, 160, 32, 16, index: 0
-    cL: 320, 160, 32, 16, index: 1
-    cR: 352, 160, 32, 16, index: 0
-    cR: 384, 160, 32, 16, index: 1
-    c1: 416, 160, 32, 16, index: 0
-    c1: 448, 160, 32, 16, index: 1
+    duney: 224, 160, 32, 32, index: 0
+    c: 256, 160, 32, 16, index: 0
+    c: 288, 160, 32, 16, index: 1
+    cL: 320, 160, 32, 16, index: 0
+    cL: 352, 160, 32, 16, index: 1
+    cR: 384, 160, 32, 16, index: 0
+    cR: 416, 160, 32, 16, index: 1
+    c1: 448, 160, 32, 16, index: 0
+    c1: 480, 160, 32, 16, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 192, 512, 128] }
@@ -46,6 +47,7 @@ version: 1.0
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, pointy, odd, 16
     lift: 8
@@ -61,10 +63,12 @@ version: 1.0
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
     rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
 }

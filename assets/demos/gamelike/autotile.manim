@@ -6,7 +6,11 @@ version: 1.0
 //            dirt patch IS a corner set, so every shape renders cleanly.
 //   blob47 - one tile per cell from its 8 neighbours, using the tileset's larger dirt
 //            collection (caps, 1-wide strips, junctions) - 35 of the 47 tiles exist.
-// Tileset: Minifantasy - Forgotten Plains by Krishna Palacio
+//   cross  - one tile per cell from its 8 neighbours, 13 pieces: the same dirt patch.
+//   connect16 - one tile per cell from its 4 sides: a road (Kenney's Sci-Fi roads).
+// The screen writes each tile's index over it and says how the one under the mouse is picked,
+// with the engine's own functions (bh.base.Autotile).
+// Tileset: Minifantasy - Forgotten Plains by Krishna Palacio; roads: Kenney (CC0)
 
 // Grass under the terrain: a few plain-grass variants of the same tileset
 #fp atlas2("Tileset/Minifantasy_ForgottenPlainsTiles.png") {
@@ -98,11 +102,32 @@ version: 1.0
     ]
 }
 
+// cross reads a cell's 8 neighbours into 13 pieces (4 edges, the centre, 4 outer and 4 inner
+// corners): the same dirt patch, each cross index -> its patch tile. A 1-wide strip or a lone cell
+// has no piece of its own and takes the closest.
+#dirtCross autotile {
+    format: cross
+    tileSize: 8
+    file: "Tileset/Minifantasy_ForgottenPlainsTiles.png"
+    region: [56, 24, 24, 40]
+    mapping: [0: 1, 1: 3, 2: 4, 3: 5, 4: 7, 5: 0, 6: 2, 7: 6, 8: 8, 9: 10, 10: 9, 11: 13, 12: 12]
+}
+
+// connect16 reads a cell's 4 sides (N 1, E 2, S 4, W 8): a road joining its neighbours.
+// Kenney's Sci-Fi roads (CC0), 64px tiles drawn at the demo's cell size.
+#road autotile {
+    format: connect16
+    tileSize: 64
+    file: "kenney/scifi-roads.png"
+    allowPartialMapping: true
+    mapping: [1: 13, 2: 12, 3: 10, 4: 14, 5: 0, 6: 5, 7: 9, 8: 7, 9: 11, 10: 1, 11: 4, 12: 6, 13: 8, 14: 3, 15: 2]
+}
+
 #autotileDemo programmable() {
     pos: 50, 80
 
     // Title
-    text(exo2_16, "Autotile Terrain", #7fdbda): 0, 0
+    text(exo2_16, "Autotile Lab", #7fdbda): 0, 0
     #statusText(updatable) text(exo2_14, "", #aaaaaa, left, 400): 240, 4
     bitmap(generated(color(700, 1, #7fdbda33))): 0, 22
 
@@ -129,20 +154,33 @@ version: 1.0
 
     // Format
     text(exo2_14, "Format:", #aaaaaa): 335, 38
-    placeholder(generated(cross(80, 20, white)), builderParameter("cornerBtn")) {
+    placeholder(generated(cross(70, 20, white)), builderParameter("cornerBtn")) {
         pos: 395, 30
-        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+        settings{width:int=>70, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
     }
-    placeholder(generated(cross(80, 20, white)), builderParameter("blob47Btn")) {
-        pos: 485, 30
+    placeholder(generated(cross(70, 20, white)), builderParameter("blob47Btn")) {
+        pos: 470, 30
+        settings{width:int=>70, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(70, 20, white)), builderParameter("crossBtn")) {
+        pos: 545, 30
+        settings{width:int=>70, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(70, 20, white)), builderParameter("roadBtn")) {
+        pos: 620, 30
+        settings{width:int=>70, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    // Each tile's index written over it
+    placeholder(generated(cross(80, 20, white)), builderParameter("labelsBtn")) {
+        pos: 710, 30
         settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
     }
 
-    // Map: grass background (40x28 cells, 8px tiles at 2x) baked into one TileGroup
+    // Map: grass background (26x18 cells, 8px tiles at 3x) baked into one TileGroup
     point {
         pos: 0, 70
-        @scale(2) tileGroup {
-            repeatable2d($gx, $gy, step(40, dx: 8), step(28, dy: 8)) {
+        @scale(3) tileGroup {
+            repeatable2d($gx, $gy, step(26, dx: 8), step(18, dy: 8)) {
                 bitmap(sheet("fp", "grass", ($gx * 7 + $gy * 13) % 6)): 0, 0
             }
         }
@@ -152,11 +190,11 @@ version: 1.0
     #mapContainer(updatable) point: 0, 70
 
     // Instructions
-    text(exo2_light_14, "Click or drag to paint | Pick a brush and a format above", #666666): 0, 525
+    text(exo2_light_14, "Click or drag to paint | Pick a brush and a format above | Move over the map to see how a tile is picked", #666666): 0, 525
 
-    // Format notes
-    text(exo2_14, "corner (16 tiles)", #7fdbda): 660, 70
-    text(exo2_light_14, "One tile per grid corner, offset by half a tile. The 15-tile dirt patch alone is a complete corner set: every shape renders, diagonal touches connect.", #aaaaaa, left, 220): 660, 90
-    text(exo2_14, "blob47 (47 tiles)", #7fdbda): 660, 190
-    text(exo2_light_14, "One tile per cell from its 8 neighbours, using the tileset's larger dirt collection (single blob, strip caps, 1-wide paths and junctions). 35 of the 47 tiles exist; the rest use the closest one. Diagonal-only touches do not connect.", #aaaaaa, left, 220): 660, 210
+    // The format shown, and how the tile under the mouse is picked
+    #formatTitle(updatable) text(exo2_14, "", #7fdbda): 660, 70
+    #formatNotes(updatable) text(exo2_light_14, "", #aaaaaa, left, 220): 660, 90
+    text(exo2_14, "Under the mouse", #7fdbda): 660, 290
+    #readoutText(updatable) text(exo2_light_14, "", #aaaaaa, left, 220): 660, 310
 }

@@ -1,0 +1,79 @@
+version: 1.0
+
+// Hex, flat, a rise for each face (sw, s, se): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
+// Written by `test.bat 3d export`; every case of the check is in cases.json.
+
+#genA atlas2("tile3d/flat-faces.png") {
+    grass: 0, 128, 32, 32
+    water: 32, 128, 32, 32, index: 0
+    heath: 64, 128, 32, 32, index: 0
+    rock: 96, 128, 32, 32, index: 0
+    snow: 128, 128, 32, 32, index: 0
+    ssw: 160, 128, 32, 24, index: 0
+    ssw: 192, 128, 32, 24, index: 1
+    sswL: 224, 128, 32, 24, index: 0
+    sswL: 256, 128, 32, 24, index: 1
+    sswR: 288, 128, 32, 24, index: 0
+    sswR: 320, 128, 32, 24, index: 1
+    ssw1: 352, 128, 32, 24, index: 0
+    ssw1: 384, 128, 32, 24, index: 1
+    ss: 416, 128, 32, 24, index: 0
+    ss: 448, 128, 32, 24, index: 1
+    ssL: 480, 128, 32, 24, index: 0
+    ssL: 0, 160, 32, 24, index: 1
+    ssR: 32, 160, 32, 24, index: 0
+    ssR: 64, 160, 32, 24, index: 1
+    ss1: 96, 160, 32, 24, index: 0
+    ss1: 128, 160, 32, 24, index: 1
+    sse: 160, 160, 32, 24, index: 0
+    sse: 192, 160, 32, 24, index: 1
+    sseL: 224, 160, 32, 24, index: 0
+    sseL: 256, 160, 32, 24, index: 1
+    sseR: 288, 160, 32, 24, index: 0
+    sseR: 320, 160, 32, 24, index: 1
+    sse1: 352, 160, 32, 24, index: 0
+    sse1: 384, 160, 32, 24, index: 1
+    door: 416, 160, 32, 24, index: 0
+    door: 448, 160, 32, 24, index: 1
+    c: 480, 160, 32, 24, index: 0
+    c: 0, 192, 32, 24, index: 1
+    cL: 32, 192, 32, 24, index: 0
+    cL: 64, 192, 32, 24, index: 1
+    cR: 96, 192, 32, 24, index: 0
+    cR: 128, 192, 32, 24, index: 1
+    c1: 160, 192, 32, 24, index: 0
+    c1: 192, 192, 32, 24, index: 1
+}
+#genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 0, 512, 128] }
+#genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 224, 512, 128] }
+#genEdgeHeath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 352, 512, 128] }
+#genEdgeRock autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 480, 512, 128] }
+#genEdgeSnow autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 608, 512, 128] }
+#genSand autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 736, 512, 128] }
+#genDirt autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 864, 512, 128] }
+#genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 992, 512, 128] }
+#genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1120, 512, 128] }
+#genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1248, 512, 128] }
+#gen tileset {
+    grid: hex, 32, 32, flat, odd, 16
+    lift: 8
+    atlas: "genA"
+    edge: genEdge
+    edge heath: genEdgeHeath
+    edge rock: genEdgeRock
+    edge snow: genEdgeSnow
+    terrain grass { cells: "grass" }
+    terrain sand { autotile: genSand }
+    terrain dirt { autotile: genDirt }
+    terrain heath { cells: "heath" }
+    terrain rock { cells: "rock" }
+    terrain snow { cells: "snow" }
+    terrain water { cells: "water" }
+    terrain path { autotile: genPath over: true }
+    terrain river { autotile: genRiver over: true mouth: water }
+    transition grass, sand { autotile: genShore }
+    rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
+    rise any { toward: s side: "ss" left: "ssL" right: "ssR" single: "ss1" collide: full }
+    rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
+    cell door { draw: side }
+}

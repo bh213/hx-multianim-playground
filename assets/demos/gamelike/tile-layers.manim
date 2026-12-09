@@ -1,0 +1,323 @@
+version: 1.0
+
+// Tile Layers Demo
+// What is not ground: cells of the tileset placed by a map's layers. Four maps, one thing each:
+// cells placed by rules off the terrain, cells flipped and turned in a layer's legend, a fence on
+// the corners between cells, and layers moved and scrolled at their own speed (parallax).
+// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts, res/decor, res/fence).
+
+#br atlas2("bridges/bridges.png") {
+    water: 0, 0, 16, 16, index: 0
+    water: 16, 0, 16, 16, index: 1
+    grass: 0, 48, 16, 16, index: 0
+    grass: 16, 48, 16, 16, index: 1
+    faceL: 32, 48, 16, 16
+    face: 48, 48, 16, 16
+    faceR: 64, 48, 16, 16
+}
+
+#dc atlas2("decor/decor.png") {
+    flowerRed: 0, 0, 16, 16
+    flowerYellow: 16, 0, 16, 16
+    flowerBlue: 32, 0, 16, 16
+    tuft: 48, 0, 16, 16
+    rock: 64, 0, 16, 16
+    reeds: 80, 0, 16, 16
+    lily: 96, 0, 16, 16
+    sign: 112, 0, 16, 16
+    tree: 0, 16, 32, 32
+    track: 32, 16, 16, 16
+    trackBend: 48, 16, 16, 16
+    arrow: 64, 16, 16, 16
+    log: 80, 16, 16, 16
+    cloud: 96, 16, 32, 16
+    cloudShadow: 96, 32, 32, 16
+}
+
+#top autotile {
+    format: cross
+    tileSize: 16
+    file: "cuts/cuts.png"
+    region: [0, 0, 208, 16]
+}
+
+#lake tileset {
+    tileSize: 16
+    atlas: "br"
+    edge: top
+    terrain water { cells: "water" }
+    terrain grass { cells: "grass" }
+    rise 1 { side: "face" left: "faceL" right: "faceR" span: 1 }
+    cell tree { size: 2, 2 draw: sorted }
+    cell cloud { size: 2, 1 draw: top }
+    cell cloudShadow { size: 2, 1 draw: under }
+}
+
+// ---- 1. Rules: reeds at the shore, lilies on open water, rocks, trees and flowers on the grass.
+// The rows place what the design says (the sign); the rules fill what they leave, and follow the
+// terrain when it changes.
+#rules tilemap {
+    tileset: lake
+    size: 24, 14
+    legend { ".": grass, "~": water }
+    terrain: [
+        "~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~..........~~~~~~~~~~~",
+        "~~............~~~~....~~",
+        "~~....................~~",
+        "~~.....................~",
+        "~~.....................~",
+        "~~~~...................~",
+        "~~~~.....~~~~..........~",
+        "~~~~.....~~~~.........~~",
+        "~~~~..........~~......~~",
+        "~~~~..........~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~"
+    ]
+    layer plants {
+        sheet: "dc"
+        legend { "s": sign }
+        rows: [
+            "                        ", "                        ", "                        ",
+            "                        ", "                        ", "      s                 ",
+            "                        ", "                        ", "                        ",
+            "                        ", "                        ", "                        ",
+            "                        ", "                        "
+        ]
+        seed: 3
+        rule { on: water  beside: grass  chance: 45%  cell: reeds }
+        rule { on: water  not beside: grass  chance: 6%  cell: lily }
+        rule { on: grass  beside: water  chance: 10%  cell: rock }
+        rule { on: grass  not beside: water  chance: 12%  cell: tree }
+        rule { on: grass  chance: 30%  cell: flowerRed 2 | flowerYellow 2 | flowerBlue 1 | tuft 4 }
+    }
+}
+
+// ---- 2. Turns: one frame each for a track bend, a sign, a log, drawn every way by the legend
+#turns tilemap {
+    tileset: lake
+    size: 16, 10
+    legend { ".": grass }
+    terrain: [
+        "................", "................", "................", "................", "................",
+        "................", "................", "................", "................", "................"
+    ]
+    layer things {
+        sheet: "dc"
+        legend {
+            "b": trackBend,
+            "r": trackBend rot270,
+            "h": trackBend rot180,
+            "q": trackBend rot90,
+            "-": track,
+            "|": track rot90,
+            ">": arrow,
+            "<": arrow flipX,
+            "l": log,
+            "L": log rot90,
+            "f": flowerRed,
+            "F": flowerRed flipX,
+            "t": tree,
+            "T": tree flipX
+        }
+        rows: [
+            "                ",
+            " r----b  > <    ",
+            " |    |         ",
+            " | fF |  l L    ",
+            " |    |         ",
+            " h----q         ",
+            "                ",
+            "          t  T  ",
+            "                ",
+            "                "
+        ]
+    }
+}
+
+// ---- 3. A fence on the corners between cells: a row and a column more than the map
+#fence16 autotile {
+    format: connect16
+    tileSize: 16
+    file: "fence/fence.png"
+    region: [0, 0, 256, 16]
+}
+
+#farmArt atlas2("fence/fence.png") {
+    grass: 0, 16, 16, 16
+}
+
+#farm tileset {
+    tileSize: 16
+    atlas: "farmArt"
+    terrain grass { cells: "grass" }
+    cell fence { autotile: fence16 }
+}
+
+#fences tilemap {
+    tileset: farm
+    size: 16, 10
+    legend { ".": grass }
+    terrain: [
+        "................", "................", "................", "................", "................",
+        "................", "................", "................", "................", "................"
+    ]
+    layer fences {
+        on: corners
+        legend { "+": fence }
+        rows: [
+            "                 ",
+            " +++++     +++++ ",
+            " +   +     +   + ",
+            " +   +++++++   + ",
+            " ++ ++     ++ ++ ",
+            "                 ",
+            "    ++++++++++   ",
+            "    +        +   ",
+            "    ++++  ++++   ",
+            "                 ",
+            "                 "
+        ]
+    }
+}
+
+// ---- 4. Parallax: cloud shadows moved off their cells and scrolled at half speed, clouds over all
+#parallax tilemap {
+    tileset: lake
+    size: 60, 15
+    legend { ".": grass }
+    terrain: [
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "............................................................"
+    ]
+    layer ground {
+        sheet: "dc"
+        legend { "-": track, ">": arrow, "t": tree }
+        rows: [
+            "                                                            ",
+            "                                                            ",
+            "  t       t       t       t       t       t       t       t ",
+            "                                                            ",
+            "    >         >         >         >         >         >     ",
+            "------------------------------------------------------------",
+            "                                                            ",
+            "                                                            ",
+            "      t       t       t       t       t       t       t     ",
+            "                                                            ",
+            "    >         >         >         >         >         >     ",
+            "------------------------------------------------------------",
+            "                                                            ",
+            "  t       t       t       t       t       t       t       t ",
+            "                                                            "
+        ]
+    }
+    layer shadows {
+        sheet: "dc"
+        draw: under
+        offset: 6, 14
+        parallax: 0.5, 1
+        legend { "c": cloudShadow }
+        rows: [
+            "                                                            ",
+            "  c          c            c        c          c        c    ",
+            "                                                            ",
+            "        c           c          c          c          c      ",
+            "                                                            ",
+            "                                                            ",
+            "   c          c           c         c          c          c ",
+            "                                                            ",
+            "                                                            ",
+            "        c          c           c           c         c      ",
+            "                                                            ",
+            "                                                            ",
+            "  c           c          c          c          c        c   ",
+            "                                                            ",
+            "                                                            "
+        ]
+    }
+    layer clouds {
+        sheet: "dc"
+        draw: top
+        parallax: 0.5, 1
+        legend { "c": cloud }
+        rows: [
+            "                                                            ",
+            "  c          c            c        c          c        c    ",
+            "                                                            ",
+            "        c           c          c          c          c      ",
+            "                                                            ",
+            "                                                            ",
+            "   c          c           c         c          c          c ",
+            "                                                            ",
+            "                                                            ",
+            "        c          c           c           c         c      ",
+            "                                                            ",
+            "                                                            ",
+            "  c           c          c          c          c        c   ",
+            "                                                            ",
+            "                                                            "
+        ]
+    }
+}
+
+#tileLayersDemo programmable() {
+    pos: 50, 80
+
+    text(exo2_16, "Tile Layers", #7fdbda): 0, 0
+    #statusText(updatable) text(exo2_14, "", #aaaaaa, left, 640): 150, 4
+    bitmap(generated(color(840, 1, #7fdbda33))): 0, 22
+
+    // Which map
+    placeholder(generated(cross(90, 20, white)), builderParameter("rulesBtn")) {
+        pos: 0, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("turnsBtn")) {
+        pos: 96, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("fencesBtn")) {
+        pos: 192, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("parallaxBtn")) {
+        pos: 288, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    // Two brushes, named for the map shown
+    text(exo2_14, "Paint:", #aaaaaa): 400, 38
+    placeholder(generated(cross(100, 20, white)), builderParameter("brushABtn")) {
+        pos: 450, 30
+        settings{width:int=>100, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(100, 20, white)), builderParameter("brushBBtn")) {
+        pos: 556, 30
+        settings{width:int=>100, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(80, 20, white)), builderParameter("resetBtn")) {
+        pos: 670, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    // The map goes here, built in Haxe so it can be changed
+    #mapContainer(updatable) point: 0, 70
+
+    #cellText(updatable) text(exo2_light_14, "Move over the map to read a cell", #aaaaaa, left, 840): 0, 560
+    #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
+}

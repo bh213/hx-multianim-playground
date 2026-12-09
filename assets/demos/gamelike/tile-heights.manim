@@ -1,0 +1,369 @@
+version: 1.0
+
+// Tile Heights Demo
+// Height on the square grid is drawn, not lifted: a map's levels give each cell a height, the
+// tileset's edge outlines every higher level and its rise draws the side below it. Four maps, one
+// thing each: a side's corners, stairs up a cliff (ramp), corners cut on a slant (cut), bridges
+// between two cells of one level (bridge). Raise and lower cells and watch the pieces follow.
+// Art: CC0 pieces drawn for hx-multianim's tests (res/corners, res/cuts, res/bridges) and
+// Minifantasy - Forgotten Plains by Krishna Palacio (the stairs).
+
+// ---- 1. A side's corners: its ends, the wedge past an end, the corner against higher ground
+
+#pieces atlas2("corners/corners.png") {
+    face: 0, 0, 8, 8, index: 0
+    face: 0, 8, 8, 8, index: 1
+    left: 8, 0, 8, 8, index: 0
+    left: 8, 8, 8, 8, index: 1
+    right: 16, 0, 8, 8, index: 0
+    right: 16, 8, 8, 8, index: 1
+    outerLeft: 24, 0, 8, 8, index: 0
+    outerLeft: 24, 8, 8, 8, index: 1
+    outerRight: 32, 0, 8, 8, index: 0
+    outerRight: 32, 8, 8, 8, index: 1
+    innerLeft: 40, 0, 8, 8, index: 0
+    innerLeft: 40, 8, 8, 8, index: 1
+    innerRight: 48, 0, 8, 8, index: 0
+    innerRight: 48, 8, 8, 8, index: 1
+    ground: 56, 0, 8, 8
+}
+
+#rim autotile { format: corner tileSize: 8 demo: #3A2A1A, #00000000 }
+
+#hill tileset {
+    tileSize: 8
+    atlas: "pieces"
+    edge: rim
+    terrain ground { cells: "ground" }
+    rise any {
+        side: "face" left: "left" right: "right" span: 2
+        outerLeft: "outerLeft" outerRight: "outerRight"
+        innerLeft: "innerLeft" innerRight: "innerRight"
+    }
+}
+
+#corners tilemap {
+    tileset: hill
+    size: 20, 12
+    legend { ".": ground }
+    terrain: [
+        "....................", "....................", "....................", "....................",
+        "....................", "....................", "....................", "....................",
+        "....................", "....................", "....................", "...................."
+    ]
+    levels: [
+        "00000000000000000000",
+        "00001110000000000000",
+        "00001110000011111000",
+        "00111111100011111000",
+        "00111111100012221000",
+        "00001110000011111000",
+        "00000000000000000000",
+        "00000000000000000000",
+        "00000111111111000000",
+        "00000111111111000000",
+        "00000000000000000000",
+        "00000000000000000000"
+    ]
+}
+
+// ---- 2. Stairs: a ramp marked "/" in the levels, on the first cell below the edge
+
+#fp atlas2("Tileset/Minifantasy_ForgottenPlainsTiles.png") {
+    grass: 32, 24, 8, 8, index: 0
+    grass: 32, 40, 8, 8, index: 1
+    grass: 32, 48, 8, 8, index: 2
+    grass: 32, 32, 8, 8, index: 3
+    faceL: 192, 152, 8, 8, index: 0
+    faceL: 192, 160, 8, 8, index: 1
+    face: 200, 152, 8, 8, index: 0
+    face: 200, 160, 8, 8, index: 1
+    faceR: 208, 152, 8, 8, index: 0
+    faceR: 208, 160, 8, 8, index: 1
+    stairsL: 80, 160, 8, 8, index: 0
+    stairsL: 80, 168, 8, 8, index: 1
+    stairs: 88, 160, 8, 8, index: 0
+    stairs: 88, 168, 8, 8, index: 1
+    stairsR: 96, 160, 8, 8, index: 0
+    stairsR: 96, 168, 8, 8, index: 1
+    stairs1: 32, 152, 8, 8, index: 0
+    stairs1: 32, 160, 8, 8, index: 1
+    stairsTopL: 80, 152, 8, 8
+    stairsTop: 88, 152, 8, 8
+    stairsTopR: 96, 152, 8, 8
+    stairs1Top: 32, 144, 8, 8
+}
+
+// the stone platform's top: a 3x3 island read as blob47, the pieces it lacks borrowed
+#stoneTop autotile {
+    format: blob47
+    tileSize: 8
+    file: "Tileset/Minifantasy_ForgottenPlainsTiles.png"
+    region: [192, 128, 24, 24]
+    allowPartialMapping: true
+    mapping: [10:0, 31:1, 26:2, 12:3, 46:4, 42:5, 4:6, 36:7, 34:8]
+}
+
+#stone tileset {
+    tileSize: 8
+    atlas: "fp"
+    edge: stoneTop
+    terrain grass { cells: "grass" }
+    rise 1 { side: "face" left: "faceL" right: "faceR" span: 2 metadata { wall:bool => true } }
+    ramp stairs {
+        piece: "stairs" left: "stairsL" right: "stairsR" single: "stairs1"
+        top: "stairsTop" topLeft: "stairsTopL" topRight: "stairsTopR" topSingle: "stairs1Top"
+        metadata { climb:bool => true }
+    }
+}
+
+#stairs tilemap {
+    tileset: stone
+    size: 20, 12
+    legend { ".": grass }
+    terrain: [
+        "....................", "....................", "....................", "....................",
+        "....................", "....................", "....................", "....................",
+        "....................", "....................", "....................", "...................."
+    ]
+    levels {
+        legend { "/": ramp stairs }
+        rows: [
+            "00000000000000000000",
+            "00111111110001111100",
+            "00111111110001111100",
+            "00111111110001111100",
+            "000/00///0000/000000",
+            "00000000000000000000",
+            "00000000000000000000",
+            "00000011111111000000",
+            "00000011111111000000",
+            "00000000///000000000",
+            "00000000000000000000",
+            "00000000000000000000"
+        ]
+    }
+}
+
+// ---- 3. Corners cut on a slant: "/" at 45 degrees, "L" at 2:1, on the corner cells
+
+#ct atlas2("cuts/cuts.png") {
+    grass: 0, 16, 16, 16, index: 0
+    grass: 16, 16, 16, 16, index: 1
+    faceL: 32, 16, 16, 16
+    face: 48, 16, 16, 16
+    faceR: 64, 16, 16, 16
+    nw: 80, 16, 16, 16
+    ne: 96, 16, 16, 16
+    sw: 112, 16, 16, 16
+    se: 128, 16, 16, 16
+    faceSW: 144, 16, 16, 16
+    faceSE: 160, 16, 16, 16
+    nw2a: 0, 32, 16, 16
+    nw2b: 16, 32, 16, 16
+    ne2a: 32, 32, 16, 16
+    ne2b: 48, 32, 16, 16
+    sw2a: 64, 32, 16, 16
+    sw2b: 80, 32, 16, 16
+    se2a: 96, 32, 16, 16
+    se2b: 112, 32, 16, 16
+    faceSW2a: 128, 32, 16, 16
+    faceSW2b: 144, 32, 16, 16
+    faceSE2a: 160, 32, 16, 16
+    faceSE2b: 176, 32, 16, 16
+}
+
+// a plateau's top drawn on its own cells: a cross set (its outline, sides and inner corners)
+#cutTop autotile {
+    format: cross
+    tileSize: 16
+    file: "cuts/cuts.png"
+    region: [0, 0, 208, 16]
+}
+
+#hills tileset {
+    tileSize: 16
+    atlas: "ct"
+    edge: cutTop
+    terrain grass { cells: "grass" }
+    rise 1 { side: "face" left: "faceL" right: "faceR" span: 1 }
+    cut slope { nw: "nw" ne: "ne" sw: "sw" se: "se" faceSW: "faceSW" faceSE: "faceSE" }
+    cut gentle {
+        nw: "nw2a", "nw2b"
+        ne: "ne2a", "ne2b"
+        sw: "sw2a", "sw2b"
+        se: "se2a", "se2b"
+        faceSW: "faceSW2a", "faceSW2b"
+        faceSE: "faceSE2a", "faceSE2b"
+    }
+}
+
+#cuts tilemap {
+    tileset: hills
+    size: 26, 15
+    legend { ".": grass }
+    terrain: [
+        "..........................", "..........................", "..........................",
+        "..........................", "..........................", "..........................",
+        "..........................", "..........................", "..........................",
+        "..........................", "..........................", "..........................",
+        "..........................", "..........................", ".........................."
+    ]
+    levels {
+        legend { "/": cut slope, "L": cut gentle }
+        rows: [
+            "00000000000000000000000000",
+            "0/111111/00000//0000000000",
+            "0111111110000/11/000000000",
+            "011111111000/1111/00000000",
+            "0/111111/000/1111/00000000",
+            "0000000000000/11/000000000",
+            "00000000000000//0000000000",
+            "00000000000000000000000000",
+            "00000000000000000000000000",
+            "00000L11L000000000000/1100",
+            "000L111111L000000000/11100",
+            "0L1111111111L000000/111100",
+            "0L1111111111L00000/1111100",
+            "000000000000000000/1111100",
+            "00000000000000000000000000"
+        ]
+    }
+}
+
+// ---- 4. Bridges: "=" planks and "#" stone, on the lower cells between two plateaus
+
+#br atlas2("bridges/bridges.png") {
+    water: 0, 0, 16, 16, index: 0
+    water: 16, 0, 16, 16, index: 1
+    plank: 32, 0, 16, 16
+    plankL: 48, 0, 16, 16
+    plankR: 64, 0, 16, 16
+    legs: 80, 0, 16, 16
+    plankV: 96, 0, 16, 16
+    plankT: 112, 0, 16, 16
+    plankB: 128, 0, 16, 16
+    stone: 0, 16, 16, 16, index: 0
+    stone: 0, 32, 16, 16, index: 1
+    stoneL: 16, 16, 16, 16, index: 0
+    stoneL: 16, 32, 16, 16, index: 1
+    stoneR: 32, 16, 16, 16, index: 0
+    stoneR: 32, 32, 16, 16, index: 1
+    arch: 48, 16, 16, 16
+    archL: 64, 16, 16, 16
+    archR: 80, 16, 16, 16
+    grass: 0, 48, 16, 16, index: 0
+    grass: 16, 48, 16, 16, index: 1
+    faceL: 32, 48, 16, 16
+    face: 48, 48, 16, 16
+    faceR: 64, 48, 16, 16
+}
+
+#river tileset {
+    tileSize: 16
+    atlas: "br"
+    edge: cutTop
+    terrain water { cells: "water" metadata { swim:bool => true } }
+    terrain grass { cells: "grass" }
+    rise 1 { side: "face" left: "faceL" right: "faceR" span: 1 }
+    bridge planks {
+        ew: "plank" left: "plankL" right: "plankR" under: "legs"
+        ns: "plankV" top: "plankT" bottom: "plankB"
+        metadata { walk:bool => true }
+    }
+    bridge stone {
+        ew: "stone" left: "stoneL" right: "stoneR"
+        under: "arch" underLeft: "archL" underRight: "archR" span: 1
+        metadata { walk:bool => true }
+    }
+}
+
+#bridges tilemap {
+    tileset: river
+    size: 26, 15
+    legend { ".": grass, "~": water }
+    terrain: [
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~.........~~~~~..........~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~......~~",
+        "~~~~~~~~~~~~~~~~~~......~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    ]
+    levels {
+        legend { "=": bridge planks, "#": bridge stone }
+        rows: [
+            "00000000000000000000000000",
+            "01111111110000011111111110",
+            "01111111110000011111111110",
+            "0111111111=====11111111110",
+            "01111111110000011111111110",
+            "01111111110000011111111110",
+            "0111111111#####11111111110",
+            "0111111111#####11111111110",
+            "01111111110000011111111110",
+            "00000000000000000000=00000",
+            "00000000000000000000=00000",
+            "00000000000000000000=00000",
+            "00000000000000000011111100",
+            "00000000000000000011111100",
+            "00000000000000000000000000"
+        ]
+    }
+}
+
+#tileHeightsDemo programmable() {
+    pos: 50, 80
+
+    text(exo2_16, "Tile Heights", #7fdbda): 0, 0
+    #statusText(updatable) text(exo2_14, "", #aaaaaa, left, 640): 150, 4
+    bitmap(generated(color(840, 1, #7fdbda33))): 0, 22
+
+    // Which map
+    placeholder(generated(cross(90, 20, white)), builderParameter("cornersBtn")) {
+        pos: 0, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("stairsBtn")) {
+        pos: 96, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("cutsBtn")) {
+        pos: 192, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(90, 20, white)), builderParameter("bridgesBtn")) {
+        pos: 288, 30
+        settings{width:int=>90, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    // Brushes
+    text(exo2_14, "Paint:", #aaaaaa): 400, 38
+    placeholder(generated(cross(80, 20, white)), builderParameter("raiseBtn")) {
+        pos: 450, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(80, 20, white)), builderParameter("lowerBtn")) {
+        pos: 536, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+    placeholder(generated(cross(80, 20, white)), builderParameter("resetBtn")) {
+        pos: 640, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
+
+    // The map goes here, built in Haxe so it can be painted
+    #mapContainer(updatable) point: 0, 70
+
+    #cellText(updatable) text(exo2_light_14, "Move over the map to read a cell", #aaaaaa, left, 840): 0, 560
+    #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
+}

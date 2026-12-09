@@ -71,7 +71,7 @@ layouts {
         point: 40, 658
         point: 200, 658
         point: 360, 658
-        // Game-Like Demos (14, wraps to 2 rows)
+        // Game-Like Demos (18, wraps to 3 rows)
         point: 40, 716
         point: 200, 716
         point: 360, 716
@@ -86,6 +86,10 @@ layouts {
         point: 680, 748
         point: 840, 748
         point: 1000, 748
+        point: 40, 780
+        point: 200, 780
+        point: 360, 780
+        point: 520, 780
     }
 }
 

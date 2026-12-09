@@ -5,8 +5,9 @@ version: 1.0
 // (metadata); the game asks the map: solidAt for a step, levelAt and bridgeAt for which level it
 // is on, metadataAt for what is under it. The hero is an actor, sorted with the bridges by its
 // feet; on a bridge it is drawn on the deck (setActorLevel), the boat passes under. marks say where
-// the hero starts and where the boat's route turns.
-// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts).
+// the hero starts and where the boat's route turns. Fences stand on the corners between cells
+// (a layer on: corners); each of their pieces says its own shape, the post and the rails it draws.
+// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts, res/fence).
 
 #br atlas2("bridges/bridges.png") {
     water: 0, 0, 16, 16, index: 0
@@ -41,6 +42,34 @@ version: 1.0
     region: [0, 0, 208, 16]
 }
 
+// A fence: one piece for each set of neighbours it joins (N 1 + E 2 + S 4 + W 8). Each piece stops
+// a walker where it is drawn: its post, and a rail toward each fence it joins. The shapes are in a
+// cell-sized square centred on the corner, as the piece is drawn across it.
+#fence16 autotile {
+    format: connect16
+    tileSize: 16
+    file: "fence/fence.png"
+    region: [0, 0, 256, 16]
+    collide {
+        0: poly(5, 5, 11, 5, 11, 11, 5, 11)
+        1: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 5, 11)
+        2: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11)
+        3: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11)
+        4: poly(5, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        5: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        6: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        7: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        8: poly(5, 5, 11, 5, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        9: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        10: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        11: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        12: poly(5, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        13: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        14: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        15: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+    }
+}
+
 #river tileset {
     tileSize: 16
     atlas: "br"
@@ -61,6 +90,7 @@ version: 1.0
         collide: none
         metadata { walk:bool => true, bridge => "stone" }
     }
+    cell fence { autotile: fence16 }
 }
 
 #land tilemap {
@@ -104,6 +134,30 @@ version: 1.0
             "00000000000000000000000000"
         ]
     }
+    // a pen with a gate on the left plateau, a fence with a gap across the right one: a row and a
+    // column more than the map, a post on each corner
+    layer fences {
+        on: corners
+        legend { "+": fence }
+        rows: [
+            "                           ",
+            "                           ",
+            "  +++++++                  ",
+            "  +     +                  ",
+            "  +     +                  ",
+            "  +     +       +++++ +++  ",
+            "  +     +                  ",
+            "  +++ +++                  ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           "
+        ]
+    }
     marks { spawn: 4, 4  boatTop: 12, 0  boatBottom: 12, 10 }
 }
 
@@ -122,7 +176,7 @@ version: 1.0
         pos: 120, 30
         settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
     }
-    text(exo2_light_14, "Arrow keys or WASD walk the hero. Water and cliff faces stop it; bridges carry it over the river at the plateaus' level.", #aaaaaa, left, 620): 220, 36
+    text(exo2_light_14, "Arrow keys or WASD walk the hero. Water, cliff faces and fences stop it; bridges carry it over the river at the plateaus' level.", #aaaaaa, left, 620): 220, 36
 
     #mapContainer(updatable) point: 0, 70
 

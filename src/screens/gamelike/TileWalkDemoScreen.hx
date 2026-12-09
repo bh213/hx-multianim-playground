@@ -34,7 +34,7 @@ class TileWalkDemoScreen extends TileMapDemoBase {
 		builder = screenManager.buildFromResourceName("demos/gamelike/tile-walk.manim", false);
 		buttonsBuilder = screenManager.buildFromResourceName("buttons.manim", false);
 		maps = [
-			{name: "land", scale: 2, notes: "terrain water { collide: full }, rise 1 { collide: full }, bridge planks { collide: none }: collisionAt(cx, cy, level) gives a bridge's shape to a walker as high as its deck and the ground's to one below it (the boat). solidAt(x, y, level) asks a point; the hero asks six points of the box its feet stand on before every step."},
+			{name: "land", scale: 2, notes: "terrain water { collide: full }, rise 1 { collide: full }, bridge planks { collide: none }: collisionAt(cx, cy, level) gives a bridge's shape to a walker as high as its deck and the ground's to one below it (the boat). solidAt(x, y, level) asks a point, the fence posts on the corners included (each fence16 piece its own poly: the post and its rails); the hero asks six points of the box its feet stand on before every step."},
 		];
 
 		var ui = MacroUtils.macroBuildWithParameters(builder, "tileWalkDemo", [], [
@@ -91,7 +91,7 @@ class TileWalkDemoScreen extends TileMapDemoBase {
 		drawCollision();
 	}
 
-	/** Cells a walker on the hero's level cannot enter, red over the map. **/
+	/** What stops a walker on the hero's level, red over the map: each cell's shape, then each fence post's with its rails. **/
 	function drawCollision():Void {
 		final g = overlay;
 		if (g == null || map == null)
@@ -100,16 +100,27 @@ class TileWalkDemoScreen extends TileMapDemoBase {
 		g.visible = showCollision;
 		if (!showCollision)
 			return;
-		final s = map.tileSize;
 		for (cy in 0...map.height)
-			for (cx in 0...map.width) {
-				final c = map.collisionAt(cx, cy, HERO_LEVEL);
-				if (c == null)
-					continue;
-				g.beginFill(0xFF3030, 0.35);
-				g.drawRect(cx * s, cy * s, s, s);
-				g.endFill();
-			}
+			for (cx in 0...map.width)
+				fillShape(g, map.collisionAt(cx, cy, HERO_LEVEL));
+		for (y in 0...map.height + 1)
+			for (x in 0...map.width + 1)
+				fillShape(g, map.collisionAtCorner(x, y));
+	}
+
+	/** A shape's outline (map pixels), filled. **/
+	static function fillShape(g:h2d.Graphics, c:Null<bh.base.TileMap.TilemapCollision>):Void {
+		if (c == null || c.points.length < 6)
+			return;
+		g.beginFill(0xFF3030, 0.45);
+		g.moveTo(c.points[0], c.points[1]);
+		var i = 2;
+		while (i < c.points.length) {
+			g.lineTo(c.points[i], c.points[i + 1]);
+			i += 2;
+		}
+		g.lineTo(c.points[0], c.points[1]);
+		g.endFill();
 	}
 
 	/** Whether the hero's feet may stand at a point: on its level, and nothing solid there for it. **/
@@ -148,6 +159,9 @@ class TileWalkDemoScreen extends TileMapDemoBase {
 		final mine = map.collisionAt(cx, cy, HERO_LEVEL);
 		final below = map.collisionAt(cx, cy, 0);
 		parts.push('collides at level 1: ${mine == null ? "no" : mine.shape}, at level 0: ${below == null ? "no" : below.shape}');
+		final post = map.collisionAtCorner(cx, cy);
+		if (post != null)
+			parts.push('a fence post on its top-left corner (${post.from})');
 	}
 
 	override public function update(dt:Float):Void {

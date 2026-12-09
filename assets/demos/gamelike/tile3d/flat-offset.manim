@@ -19,14 +19,15 @@ version: 1.0
     s1: 384, 128, 32, 24, index: 1
     door: 416, 128, 32, 24, index: 0
     door: 448, 128, 32, 24, index: 1
-    c: 480, 128, 32, 24, index: 0
-    c: 0, 160, 32, 24, index: 1
-    cL: 32, 160, 32, 24, index: 0
-    cL: 64, 160, 32, 24, index: 1
-    cR: 96, 160, 32, 24, index: 0
-    cR: 128, 160, 32, 24, index: 1
-    c1: 160, 160, 32, 24, index: 0
-    c1: 192, 160, 32, 24, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 24, index: 0
+    c: 32, 160, 32, 24, index: 1
+    cL: 64, 160, 32, 24, index: 0
+    cL: 96, 160, 32, 24, index: 1
+    cR: 128, 160, 32, 24, index: 0
+    cR: 160, 160, 32, 24, index: 1
+    c1: 192, 160, 32, 24, index: 0
+    c1: 224, 160, 32, 24, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 192, 512, 128] }
@@ -38,6 +39,7 @@ version: 1.0
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 8
@@ -54,10 +56,12 @@ version: 1.0
     terrain water { cells: "water" }
     terrain sand { autotile: genSand offset: 0, -3 }
     terrain dirt { autotile: genDirt offset: 0, -3 }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }

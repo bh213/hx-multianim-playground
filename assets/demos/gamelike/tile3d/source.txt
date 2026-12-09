@@ -1,1 +1,1 @@
-hx-multianim ff7f7bd7, exported 2026-12-09 17:13:12; PASS: 3D tile checks, 144 categories (618s)
+hx-multianim 4a951da7, exported 2026-12-09 17:58:04; PASS: 3D tile checks, 151 categories, baseline written (423s)

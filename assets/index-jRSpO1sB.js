@@ -6982,14 +6982,15 @@ layouts {
     sse1: 384, 160, 32, 24, index: 1
     door: 416, 160, 32, 24, index: 0
     door: 448, 160, 32, 24, index: 1
-    c: 480, 160, 32, 24, index: 0
-    c: 0, 192, 32, 24, index: 1
-    cL: 32, 192, 32, 24, index: 0
-    cL: 64, 192, 32, 24, index: 1
-    cR: 96, 192, 32, 24, index: 0
-    cR: 128, 192, 32, 24, index: 1
-    c1: 160, 192, 32, 24, index: 0
-    c1: 192, 192, 32, 24, index: 1
+    duney: 480, 160, 32, 32, index: 0
+    c: 0, 192, 32, 24, index: 0
+    c: 32, 192, 32, 24, index: 1
+    cL: 64, 192, 32, 24, index: 0
+    cL: 96, 192, 32, 24, index: 1
+    cR: 128, 192, 32, 24, index: 0
+    cR: 160, 192, 32, 24, index: 1
+    c1: 192, 192, 32, 24, index: 0
+    c1: 224, 192, 32, 24, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 224, 512, 128] }
@@ -7001,6 +7002,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 992, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1120, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1248, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1376, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 8
@@ -7016,6 +7018,7 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
@@ -7023,6 +7026,7 @@ layouts {
     rise any { toward: s side: "ss" left: "ssL" right: "ssR" single: "ss1" collide: full }
     rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
 }
 `,jp=`version: 1.0
 
@@ -7045,14 +7049,15 @@ layouts {
     s1: 384, 128, 32, 28, index: 1
     door: 416, 128, 32, 28, index: 0
     door: 448, 128, 32, 28, index: 1
-    c: 480, 128, 32, 28, index: 0
-    c: 0, 160, 32, 28, index: 1
-    cL: 32, 160, 32, 28, index: 0
-    cL: 64, 160, 32, 28, index: 1
-    cR: 96, 160, 32, 28, index: 0
-    cR: 128, 160, 32, 28, index: 1
-    c1: 160, 160, 32, 28, index: 0
-    c1: 192, 160, 32, 28, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 28, index: 0
+    c: 32, 160, 32, 28, index: 1
+    cL: 64, 160, 32, 28, index: 0
+    cL: 96, 160, 32, 28, index: 1
+    cR: 128, 160, 32, 28, index: 0
+    cR: 160, 160, 32, 28, index: 1
+    c1: 192, 160, 32, 28, index: 0
+    c1: 224, 160, 32, 28, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 192, 512, 128] }
@@ -7064,6 +7069,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-lift12.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 12
@@ -7079,11 +7085,13 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Vp=`version: 1.0
@@ -7107,14 +7115,15 @@ layouts {
     s1: 384, 128, 32, 24, index: 1
     door: 416, 128, 32, 24, index: 0
     door: 448, 128, 32, 24, index: 1
-    c: 480, 128, 32, 24, index: 0
-    c: 0, 160, 32, 24, index: 1
-    cL: 32, 160, 32, 24, index: 0
-    cL: 64, 160, 32, 24, index: 1
-    cR: 96, 160, 32, 24, index: 0
-    cR: 128, 160, 32, 24, index: 1
-    c1: 160, 160, 32, 24, index: 0
-    c1: 192, 160, 32, 24, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 24, index: 0
+    c: 32, 160, 32, 24, index: 1
+    cL: 64, 160, 32, 24, index: 0
+    cL: 96, 160, 32, 24, index: 1
+    cR: 128, 160, 32, 24, index: 0
+    cR: 160, 160, 32, 24, index: 1
+    c1: 192, 160, 32, 24, index: 0
+    c1: 224, 160, 32, 24, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 192, 512, 128] }
@@ -7126,6 +7135,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-offset.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 8
@@ -7142,11 +7152,13 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand offset: 0, -3 }
     terrain dirt { autotile: genDirt offset: 0, -3 }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Gp=`version: 1.0
@@ -7170,14 +7182,15 @@ layouts {
     s1: 384, 128, 32, 24, index: 1
     door: 416, 128, 32, 24, index: 0
     door: 448, 128, 32, 24, index: 1
-    c: 480, 128, 32, 24, index: 0
-    c: 0, 160, 32, 24, index: 1
-    cL: 32, 160, 32, 24, index: 0
-    cL: 64, 160, 32, 24, index: 1
-    cR: 96, 160, 32, 24, index: 0
-    cR: 128, 160, 32, 24, index: 1
-    c1: 160, 160, 32, 24, index: 0
-    c1: 192, 160, 32, 24, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 24, index: 0
+    c: 32, 160, 32, 24, index: 1
+    cL: 64, 160, 32, 24, index: 0
+    cL: 96, 160, 32, 24, index: 1
+    cR: 128, 160, 32, 24, index: 0
+    cR: 160, 160, 32, 24, index: 1
+    c1: 192, 160, 32, 24, index: 0
+    c1: 224, 160, 32, 24, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 192, 512, 128] }
@@ -7189,6 +7202,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 8
@@ -7204,11 +7218,13 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Up=`version: 1.0
@@ -7240,14 +7256,15 @@ layouts {
     sse1: 128, 128, 32, 16, index: 1
     door: 160, 128, 32, 16, index: 0
     door: 192, 128, 32, 16, index: 1
-    c: 224, 128, 32, 16, index: 0
-    c: 256, 128, 32, 16, index: 1
-    cL: 288, 128, 32, 16, index: 0
-    cL: 320, 128, 32, 16, index: 1
-    cR: 352, 128, 32, 16, index: 0
-    cR: 384, 128, 32, 16, index: 1
-    c1: 416, 128, 32, 16, index: 0
-    c1: 448, 128, 32, 16, index: 1
+    duney: 224, 128, 32, 16, index: 0
+    c: 256, 128, 32, 16, index: 0
+    c: 288, 128, 32, 16, index: 1
+    cL: 320, 128, 32, 16, index: 0
+    cL: 352, 128, 32, 16, index: 1
+    cR: 384, 128, 32, 16, index: 0
+    cR: 416, 128, 32, 16, index: 1
+    c1: 448, 128, 32, 16, index: 0
+    c1: 480, 128, 32, 16, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 0, 512, 96] }
 #genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 160, 512, 96] }
@@ -7258,6 +7275,8 @@ layouts {
 #genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 640, 512, 32] }
 #genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 672, 512, 32] }
 #genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 704, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 800, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 832, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 8
@@ -7273,11 +7292,14 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand }
     terrain dirt { autotile: genDirt }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
     rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
     rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
+    cell fence { autotile: genFence }
 }
 `,qp=`version: 1.0
 
@@ -7300,14 +7322,15 @@ layouts {
     s1: 384, 96, 32, 24, index: 1
     door: 416, 96, 32, 24, index: 0
     door: 448, 96, 32, 24, index: 1
-    c: 480, 96, 32, 24, index: 0
-    c: 0, 128, 32, 24, index: 1
-    cL: 32, 128, 32, 24, index: 0
-    cL: 64, 128, 32, 24, index: 1
-    cR: 96, 128, 32, 24, index: 0
-    cR: 128, 128, 32, 24, index: 1
-    c1: 160, 128, 32, 24, index: 0
-    c1: 192, 128, 32, 24, index: 1
+    duney: 480, 96, 32, 16, index: 0
+    c: 0, 128, 32, 24, index: 0
+    c: 32, 128, 32, 24, index: 1
+    cL: 64, 128, 32, 24, index: 0
+    cL: 96, 128, 32, 24, index: 1
+    cR: 128, 128, 32, 24, index: 0
+    cR: 160, 128, 32, 24, index: 1
+    c1: 192, 128, 32, 24, index: 0
+    c1: 224, 128, 32, 24, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 0, 512, 96] }
 #genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 160, 512, 96] }
@@ -7318,6 +7341,8 @@ layouts {
 #genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 640, 512, 32] }
 #genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 672, 512, 32] }
 #genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 704, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 800, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso-lift16.png" region: [0, 832, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 16
@@ -7333,10 +7358,13 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand }
     terrain dirt { autotile: genDirt }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
+    cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Qp=`version: 1.0
@@ -7360,14 +7388,15 @@ layouts {
     s1: 384, 96, 32, 16, index: 1
     door: 416, 96, 32, 16, index: 0
     door: 448, 96, 32, 16, index: 1
-    c: 480, 96, 32, 16, index: 0
-    c: 0, 128, 32, 16, index: 1
-    cL: 32, 128, 32, 16, index: 0
-    cL: 64, 128, 32, 16, index: 1
-    cR: 96, 128, 32, 16, index: 0
-    cR: 128, 128, 32, 16, index: 1
-    c1: 160, 128, 32, 16, index: 0
-    c1: 192, 128, 32, 16, index: 1
+    duney: 480, 96, 32, 16, index: 0
+    c: 0, 128, 32, 16, index: 0
+    c: 32, 128, 32, 16, index: 1
+    cL: 64, 128, 32, 16, index: 0
+    cL: 96, 128, 32, 16, index: 1
+    cR: 128, 128, 32, 16, index: 0
+    cR: 160, 128, 32, 16, index: 1
+    c1: 192, 128, 32, 16, index: 0
+    c1: 224, 128, 32, 16, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 0, 512, 96] }
 #genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 160, 512, 96] }
@@ -7378,6 +7407,8 @@ layouts {
 #genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 640, 512, 32] }
 #genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 672, 512, 32] }
 #genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 704, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 800, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso-offset.png" region: [0, 832, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 8
@@ -7394,10 +7425,13 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand offset: 0, -3 }
     terrain dirt { autotile: genDirt offset: 0, -3 }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
+    cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Yp=`version: 1.0
@@ -7421,14 +7455,15 @@ layouts {
     s1: 384, 96, 32, 16, index: 1
     door: 416, 96, 32, 16, index: 0
     door: 448, 96, 32, 16, index: 1
-    c: 480, 96, 32, 16, index: 0
-    c: 0, 128, 32, 16, index: 1
-    cL: 32, 128, 32, 16, index: 0
-    cL: 64, 128, 32, 16, index: 1
-    cR: 96, 128, 32, 16, index: 0
-    cR: 128, 128, 32, 16, index: 1
-    c1: 160, 128, 32, 16, index: 0
-    c1: 192, 128, 32, 16, index: 1
+    duney: 480, 96, 32, 16, index: 0
+    c: 0, 128, 32, 16, index: 0
+    c: 32, 128, 32, 16, index: 1
+    cL: 64, 128, 32, 16, index: 0
+    cL: 96, 128, 32, 16, index: 1
+    cR: 128, 128, 32, 16, index: 0
+    cR: 160, 128, 32, 16, index: 1
+    c1: 192, 128, 32, 16, index: 0
+    c1: 224, 128, 32, 16, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 0, 512, 96] }
 #genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 160, 512, 96] }
@@ -7439,6 +7474,8 @@ layouts {
 #genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 640, 512, 32] }
 #genPath autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 672, 512, 32] }
 #genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso.png" region: [0, 704, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso.png" region: [0, 800, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso.png" region: [0, 832, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 8
@@ -7454,10 +7491,13 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand }
     terrain dirt { autotile: genDirt }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
+    cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Xp=`version: 1.0
@@ -7489,14 +7529,15 @@ layouts {
     sse1: 128, 160, 32, 16, index: 1
     door: 160, 160, 32, 16, index: 0
     door: 192, 160, 32, 16, index: 1
-    c: 224, 160, 32, 16, index: 0
-    c: 256, 160, 32, 16, index: 1
-    cL: 288, 160, 32, 16, index: 0
-    cL: 320, 160, 32, 16, index: 1
-    cR: 352, 160, 32, 16, index: 0
-    cR: 384, 160, 32, 16, index: 1
-    c1: 416, 160, 32, 16, index: 0
-    c1: 448, 160, 32, 16, index: 1
+    duney: 224, 160, 32, 32, index: 0
+    c: 256, 160, 32, 16, index: 0
+    c: 288, 160, 32, 16, index: 1
+    cL: 320, 160, 32, 16, index: 0
+    cL: 352, 160, 32, 16, index: 1
+    cR: 384, 160, 32, 16, index: 0
+    cR: 416, 160, 32, 16, index: 1
+    c1: 448, 160, 32, 16, index: 0
+    c1: 480, 160, 32, 16, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 192, 512, 128] }
@@ -7508,6 +7549,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-faces.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, pointy, odd, 16
     lift: 8
@@ -7523,12 +7565,14 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
     rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
 }
 `,Kp=`version: 1.0
 
@@ -7551,14 +7595,15 @@ layouts {
     s1: 384, 128, 32, 12, index: 1
     door: 416, 128, 32, 12, index: 0
     door: 448, 128, 32, 12, index: 1
-    c: 480, 128, 32, 12, index: 0
-    c: 0, 160, 32, 12, index: 1
-    cL: 32, 160, 32, 12, index: 0
-    cL: 64, 160, 32, 12, index: 1
-    cR: 96, 160, 32, 12, index: 0
-    cR: 128, 160, 32, 12, index: 1
-    c1: 160, 160, 32, 12, index: 0
-    c1: 192, 160, 32, 12, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 12, index: 0
+    c: 32, 160, 32, 12, index: 1
+    cL: 64, 160, 32, 12, index: 0
+    cL: 96, 160, 32, 12, index: 1
+    cR: 128, 160, 32, 12, index: 0
+    cR: 160, 160, 32, 12, index: 1
+    c1: 192, 160, 32, 12, index: 0
+    c1: 224, 160, 32, 12, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 192, 512, 128] }
@@ -7570,6 +7615,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-lift4.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, pointy, odd, 16
     lift: 4
@@ -7585,11 +7631,13 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Zp=`version: 1.0
@@ -7613,14 +7661,15 @@ layouts {
     s1: 384, 128, 32, 16, index: 1
     door: 416, 128, 32, 16, index: 0
     door: 448, 128, 32, 16, index: 1
-    c: 480, 128, 32, 16, index: 0
-    c: 0, 160, 32, 16, index: 1
-    cL: 32, 160, 32, 16, index: 0
-    cL: 64, 160, 32, 16, index: 1
-    cR: 96, 160, 32, 16, index: 0
-    cR: 128, 160, 32, 16, index: 1
-    c1: 160, 160, 32, 16, index: 0
-    c1: 192, 160, 32, 16, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 16, index: 0
+    c: 32, 160, 32, 16, index: 1
+    cL: 64, 160, 32, 16, index: 0
+    cL: 96, 160, 32, 16, index: 1
+    cR: 128, 160, 32, 16, index: 0
+    cR: 160, 160, 32, 16, index: 1
+    c1: 192, 160, 32, 16, index: 0
+    c1: 224, 160, 32, 16, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 192, 512, 128] }
@@ -7632,6 +7681,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/pointy-offset.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, pointy, odd, 16
     lift: 8
@@ -7648,11 +7698,13 @@ layouts {
     terrain water { cells: "water" }
     terrain sand { autotile: genSand offset: 0, -3 }
     terrain dirt { autotile: genDirt offset: 0, -3 }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,Jp=`version: 1.0
@@ -7676,14 +7728,15 @@ layouts {
     s1: 384, 128, 32, 16, index: 1
     door: 416, 128, 32, 16, index: 0
     door: 448, 128, 32, 16, index: 1
-    c: 480, 128, 32, 16, index: 0
-    c: 0, 160, 32, 16, index: 1
-    cL: 32, 160, 32, 16, index: 0
-    cL: 64, 160, 32, 16, index: 1
-    cR: 96, 160, 32, 16, index: 0
-    cR: 128, 160, 32, 16, index: 1
-    c1: 160, 160, 32, 16, index: 0
-    c1: 192, 160, 32, 16, index: 1
+    duney: 480, 128, 32, 32, index: 0
+    c: 0, 160, 32, 16, index: 0
+    c: 32, 160, 32, 16, index: 1
+    cL: 64, 160, 32, 16, index: 0
+    cL: 96, 160, 32, 16, index: 1
+    cR: 128, 160, 32, 16, index: 0
+    cR: 160, 160, 32, 16, index: 1
+    c1: 192, 160, 32, 16, index: 0
+    c1: 224, 160, 32, 16, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 0, 512, 128] }
 #genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 192, 512, 128] }
@@ -7695,6 +7748,7 @@ layouts {
 #genPath autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 960, 512, 128] }
 #genShore autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 1088, 512, 128] }
 #genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 1216, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/pointy.png" region: [0, 1344, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, pointy, odd, 16
     lift: 8
@@ -7710,11 +7764,13 @@ layouts {
     terrain rock { cells: "rock" }
     terrain snow { cells: "snow" }
     terrain water { cells: "water" }
+    terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
     rise any { side: "s" left: "sL" right: "sR" single: "s1" collide: full }
     cell door { draw: side }
+    cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
 `,e1=`version: 1.0
@@ -12924,4 +12980,4 @@ animation destroyed {
  * @public
  */var t=function(a){var r=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,i=0,o={},l={manual:a.Prism&&a.Prism.manual,disableWorkerMessageHandler:a.Prism&&a.Prism.disableWorkerMessageHandler,util:{encode:function s(d){return d instanceof c?new c(d.type,s(d.content),d.alias):Array.isArray(d)?d.map(s):d.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(s){return Object.prototype.toString.call(s).slice(8,-1)},objId:function(s){return s.__id||Object.defineProperty(s,"__id",{value:++i}),s.__id},clone:function s(d,p){p=p||{};var h,g;switch(l.util.type(d)){case"Object":if(g=l.util.objId(d),p[g])return p[g];h={},p[g]=h;for(var v in d)d.hasOwnProperty(v)&&(h[v]=s(d[v],p));return h;case"Array":return g=l.util.objId(d),p[g]?p[g]:(h=[],p[g]=h,d.forEach(function(w,C){h[C]=s(w,p)}),h);default:return d}},getLanguage:function(s){for(;s;){var d=r.exec(s.className);if(d)return d[1].toLowerCase();s=s.parentElement}return"none"},setLanguage:function(s,d){s.className=s.className.replace(RegExp(r,"gi"),""),s.classList.add("language-"+d)},currentScript:function(){if(typeof document>"u")return null;if(document.currentScript&&document.currentScript.tagName==="SCRIPT")return document.currentScript;try{throw new Error}catch(h){var s=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(h.stack)||[])[1];if(s){var d=document.getElementsByTagName("script");for(var p in d)if(d[p].src==s)return d[p]}return null}},isActive:function(s,d,p){for(var h="no-"+d;s;){var g=s.classList;if(g.contains(d))return!0;if(g.contains(h))return!1;s=s.parentElement}return!!p}},languages:{plain:o,plaintext:o,text:o,txt:o,extend:function(s,d){var p=l.util.clone(l.languages[s]);for(var h in d)p[h]=d[h];return p},insertBefore:function(s,d,p,h){h=h||l.languages;var g=h[s],v={};for(var w in g)if(g.hasOwnProperty(w)){if(w==d)for(var C in p)p.hasOwnProperty(C)&&(v[C]=p[C]);p.hasOwnProperty(w)||(v[w]=g[w])}var T=h[s];return h[s]=v,l.languages.DFS(l.languages,function(L,ue){ue===T&&L!=s&&(this[L]=v)}),v},DFS:function s(d,p,h,g){g=g||{};var v=l.util.objId;for(var w in d)if(d.hasOwnProperty(w)){p.call(d,w,d[w],h||w);var C=d[w],T=l.util.type(C);T==="Object"&&!g[v(C)]?(g[v(C)]=!0,s(C,p,null,g)):T==="Array"&&!g[v(C)]&&(g[v(C)]=!0,s(C,p,w,g))}}},plugins:{},highlightAll:function(s,d){l.highlightAllUnder(document,s,d)},highlightAllUnder:function(s,d,p){var h={callback:p,container:s,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};l.hooks.run("before-highlightall",h),h.elements=Array.prototype.slice.apply(h.container.querySelectorAll(h.selector)),l.hooks.run("before-all-elements-highlight",h);for(var g=0,v;v=h.elements[g++];)l.highlightElement(v,d===!0,h.callback)},highlightElement:function(s,d,p){var h=l.util.getLanguage(s),g=l.languages[h];l.util.setLanguage(s,h);var v=s.parentElement;v&&v.nodeName.toLowerCase()==="pre"&&l.util.setLanguage(v,h);var w=s.textContent,C={element:s,language:h,grammar:g,code:w};function T(ue){C.highlightedCode=ue,l.hooks.run("before-insert",C),C.element.innerHTML=C.highlightedCode,l.hooks.run("after-highlight",C),l.hooks.run("complete",C),p&&p.call(C.element)}if(l.hooks.run("before-sanity-check",C),v=C.element.parentElement,v&&v.nodeName.toLowerCase()==="pre"&&!v.hasAttribute("tabindex")&&v.setAttribute("tabindex","0"),!C.code){l.hooks.run("complete",C),p&&p.call(C.element);return}if(l.hooks.run("before-highlight",C),!C.grammar){T(l.util.encode(C.code));return}if(d&&a.Worker){var L=new Worker(l.filename);L.onmessage=function(ue){T(ue.data)},L.postMessage(JSON.stringify({language:C.language,code:C.code,immediateClose:!0}))}else T(l.highlight(C.code,C.grammar,C.language))},highlight:function(s,d,p){var h={code:s,grammar:d,language:p};if(l.hooks.run("before-tokenize",h),!h.grammar)throw new Error('The language "'+h.language+'" has no grammar.');return h.tokens=l.tokenize(h.code,h.grammar),l.hooks.run("after-tokenize",h),c.stringify(l.util.encode(h.tokens),h.language)},tokenize:function(s,d){var p=d.rest;if(p){for(var h in p)d[h]=p[h];delete d.rest}var g=new x;return m(g,g.head,s),b(s,g,d,g.head,0),S(g)},hooks:{all:{},add:function(s,d){var p=l.hooks.all;p[s]=p[s]||[],p[s].push(d)},run:function(s,d){var p=l.hooks.all[s];if(!(!p||!p.length))for(var h=0,g;g=p[h++];)g(d)}},Token:c};a.Prism=l;function c(s,d,p,h){this.type=s,this.content=d,this.alias=p,this.length=(h||"").length|0}c.stringify=function s(d,p){if(typeof d=="string")return d;if(Array.isArray(d)){var h="";return d.forEach(function(T){h+=s(T,p)}),h}var g={type:d.type,content:s(d.content,p),tag:"span",classes:["token",d.type],attributes:{},language:p},v=d.alias;v&&(Array.isArray(v)?Array.prototype.push.apply(g.classes,v):g.classes.push(v)),l.hooks.run("wrap",g);var w="";for(var C in g.attributes)w+=" "+C+'="'+(g.attributes[C]||"").replace(/"/g,"&quot;")+'"';return"<"+g.tag+' class="'+g.classes.join(" ")+'"'+w+">"+g.content+"</"+g.tag+">"};function f(s,d,p,h){s.lastIndex=d;var g=s.exec(p);if(g&&h&&g[1]){var v=g[1].length;g.index+=v,g[0]=g[0].slice(v)}return g}function b(s,d,p,h,g,v){for(var w in p)if(!(!p.hasOwnProperty(w)||!p[w])){var C=p[w];C=Array.isArray(C)?C:[C];for(var T=0;T<C.length;++T){if(v&&v.cause==w+","+T)return;var L=C[T],ue=L.inside,nn=!!L.lookbehind,ht=!!L.greedy,Sr=L.alias;if(ht&&!L.pattern.global){var gt=L.pattern.toString().match(/[imsuy]*$/)[0];L.pattern=RegExp(L.pattern.source,gt+"g")}for(var Nn=L.pattern||L,F=h.next,R=g;F!==d.tail&&!(v&&R>=v.reach);R+=F.value.length,F=F.next){var E=F.value;if(d.length>s.length)return;if(!(E instanceof c)){var N=1,D;if(ht){if(D=f(Nn,R,s,nn),!D||D.index>=s.length)break;var ke=D.index,On=D.index+D[0].length,te=R;for(te+=F.value.length;ke>=te;)F=F.next,te+=F.value.length;if(te-=F.value.length,R=te,F.value instanceof c)continue;for(var je=F;je!==d.tail&&(te<On||typeof je.value=="string");je=je.next)N++,te+=je.value.length;N--,E=s.slice(R,te),D.index-=R}else if(D=f(Nn,0,E,nn),!D)continue;var ke=D.index,Ve=D[0],kr=E.slice(0,ke),Uo=E.slice(ke+Ve.length),Fr=R+E.length;v&&Fr>v.reach&&(v.reach=Fr);var oa=F.prev;kr&&(oa=m(d,oa,kr),R+=kr.length),_(d,oa,N);var xd=new c(w,ue?l.tokenize(Ve,ue):Ve,Sr,Ve);if(F=m(d,oa,xd),Uo&&m(d,F,Uo),N>1){var Cr={cause:w+","+T,reach:Fr};b(s,d,p,F.prev,R,Cr),v&&Cr.reach>v.reach&&(v.reach=Cr.reach)}}}}}}function x(){var s={value:null,prev:null,next:null},d={value:null,prev:s,next:null};s.next=d,this.head=s,this.tail=d,this.length=0}function m(s,d,p){var h=d.next,g={value:p,prev:d,next:h};return d.next=g,h.prev=g,s.length++,g}function _(s,d,p){for(var h=d.next,g=0;g<p&&h!==s.tail;g++)h=h.next;d.next=h,h.prev=d,s.length-=g}function S(s){for(var d=[],p=s.head.next;p!==s.tail;)d.push(p.value),p=p.next;return d}if(!a.document)return a.addEventListener&&(l.disableWorkerMessageHandler||a.addEventListener("message",function(s){var d=JSON.parse(s.data),p=d.language,h=d.code,g=d.immediateClose;a.postMessage(l.highlight(h,l.languages[p],p)),g&&a.close()},!1)),l;var y=l.util.currentScript();y&&(l.filename=y.src,y.hasAttribute("data-manual")&&(l.manual=!0));function P(){l.manual||l.highlightAll()}if(!l.manual){var u=document.readyState;u==="loading"||u==="interactive"&&y&&y.defer?document.addEventListener("DOMContentLoaded",P):window.requestAnimationFrame?window.requestAnimationFrame(P):window.setTimeout(P,16)}return l}(n);e.exports&&(e.exports=t),typeof ei<"u"&&(ei.Prism=t),t.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},t.languages.markup.tag.inside["attr-value"].inside.entity=t.languages.markup.entity,t.languages.markup.doctype.inside["internal-subset"].inside=t.languages.markup,t.hooks.add("wrap",function(a){a.type==="entity"&&(a.attributes.title=a.content.replace(/&amp;/,"&"))}),Object.defineProperty(t.languages.markup.tag,"addInlined",{value:function(r,i){var o={};o["language-"+i]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:t.languages[i]},o.cdata=/^<!\[CDATA\[|\]\]>$/i;var l={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:o}};l["language-"+i]={pattern:/[\s\S]+/,inside:t.languages[i]};var c={};c[r]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,function(){return r}),"i"),lookbehind:!0,greedy:!0,inside:l},t.languages.insertBefore("markup","cdata",c)}}),Object.defineProperty(t.languages.markup.tag,"addAttribute",{value:function(a,r){t.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+a+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[r,"language-"+r],inside:t.languages[r]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),t.languages.html=t.languages.markup,t.languages.mathml=t.languages.markup,t.languages.svg=t.languages.markup,t.languages.xml=t.languages.extend("markup",{}),t.languages.ssml=t.languages.xml,t.languages.atom=t.languages.xml,t.languages.rss=t.languages.xml,function(a){var r=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;a.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+r.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+r.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+r.source+"$"),alias:"url"}}},selector:{pattern:RegExp(`(^|[{}\\s])[^{}\\s](?:[^{};"'\\s]|\\s+(?![\\s{])|`+r.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:r,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},a.languages.css.atrule.inside.rest=a.languages.css;var i=a.languages.markup;i&&(i.tag.addInlined("style","css"),i.tag.addAttribute("style","css"))}(t),t.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},t.languages.javascript=t.languages.extend("clike",{"class-name":[t.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+(/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source)+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),t.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,t.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:t.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:t.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:t.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:t.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:t.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),t.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:t.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),t.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),t.languages.markup&&(t.languages.markup.tag.addInlined("script","javascript"),t.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),t.languages.js=t.languages.javascript,function(){if(typeof t>"u"||typeof document>"u")return;Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var a="Loading…",r=function(y,P){return"✖ Error "+y+" while fetching file: "+P},i="✖ Error: File does not exist or is empty",o={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},l="data-src-status",c="loading",f="loaded",b="failed",x="pre[data-src]:not(["+l+'="'+f+'"]):not(['+l+'="'+c+'"])';function m(y,P,u){var s=new XMLHttpRequest;s.open("GET",y,!0),s.onreadystatechange=function(){s.readyState==4&&(s.status<400&&s.responseText?P(s.responseText):s.status>=400?u(r(s.status,s.statusText)):u(i))},s.send(null)}function _(y){var P=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(y||"");if(P){var u=Number(P[1]),s=P[2],d=P[3];return s?d?[u,Number(d)]:[u,void 0]:[u,u]}}t.hooks.add("before-highlightall",function(y){y.selector+=", "+x}),t.hooks.add("before-sanity-check",function(y){var P=y.element;if(P.matches(x)){y.code="",P.setAttribute(l,c);var u=P.appendChild(document.createElement("CODE"));u.textContent=a;var s=P.getAttribute("data-src"),d=y.language;if(d==="none"){var p=(/\.(\w+)$/.exec(s)||[,"none"])[1];d=o[p]||p}t.util.setLanguage(u,d),t.util.setLanguage(P,d);var h=t.plugins.autoloader;h&&h.loadLanguages(d),m(s,function(g){P.setAttribute(l,f);var v=_(P.getAttribute("data-range"));if(v){var w=g.split(/\r\n?|\n/g),C=v[0],T=v[1]==null?w.length:v[1];C<0&&(C+=w.length),C=Math.max(0,Math.min(C-1,w.length)),T<0&&(T+=w.length),T=Math.max(0,Math.min(T,w.length)),g=w.slice(C,T).join(`
 `),P.hasAttribute("data-start")||P.setAttribute("data-start",String(C+1))}u.textContent=g,t.highlightElement(u)},function(g){P.setAttribute(l,b),u.textContent=g})}}),t.plugins.fileHighlight={highlight:function(P){for(var u=(P||document).querySelectorAll(x),s=0,d;d=u[s++];)t.highlightElement(d)}};var S=!1;t.fileHighlight=function(){S||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),S=!0),t.plugins.fileHighlight.highlight.apply(this,arguments)}}()})(md);var q1=md.exports;const Yi=Xi(q1);Yi.languages.manim||(Yi.languages.manim={comment:/\/\/.*/,string:/"[^"]*"/,keyword:/\b(version|programmable|bitmap|text|ninepatch|placeholder|staticRef|dynamicRef|slot|spacer|interactive|layers|mask|flow|repeatable|tilegroup|stateanim|point|apply|graphics|pixels|particles|import|filter|settings|curves|paths|atlas2|animatedPath|data)\b/,"attr-name":/\b(sheet|generated|color|file|center|left|right|grid|hex|layout|construct|emit|tiles|loop|count|maxLife|speed|speedRandom|speedRand|gravity|gravityAngle|size|sizeRandom|sizeRand|fadeIn|fadeOut|blendMode|rotationSpeed|rotSpeed|rotateAuto|autoRotate|forwardAngle|emitSync|emitDelay|delay|lifeRandom|lifeRand|bounds|colorStops|sizeCurve|velocityCurve|forceFields|relative|attachTo|spawnCurve|subEmitters|cone|box|circle|path|kill|bounce|wrap|none|dist|distRand|angle|angleSpread|deg|rad|turn|up|down|easeInQuad|easeOutQuad|easeInOutQuad|easeInCubic|easeOutCubic|easeInOutCubic|linear|attractor|repulsor|vortex|wind|turbulence|pathguide|styles|images|condenseWhite|dropShadowXY|dropShadowColor|dropShadowAlpha)\b/,boolean:/\b(true|false)\b/,number:/\b0x[0-9a-fA-F]+\b|\b\d+\.?\d*\b/,operator:/=>|@\(|@if|@any|@all|@else|@default|@\)|!=|>=|<=|>|</,punctuation:/[{}():,;]/,variable:/\$\w+/,"class-name":/#\w+/,tag:/@\w+/});function Q1({source:e,visible:n}){const t=be.useRef(null);return be.useEffect(()=>{t.current&&e&&(t.current.textContent=e,Yi.highlightElement(t.current))},[e]),!n||!e?null:z.jsxs("div",{className:"border-t border-gray-700 flex-1 min-h-0 flex flex-col",children:[z.jsx("div",{className:"px-3 py-1.5 border-b border-gray-700 text-xs font-medium text-gray-300 flex-shrink-0",children:".manim Source"}),z.jsx("div",{className:"flex-1 overflow-auto p-3 bg-gray-900",children:z.jsx("pre",{className:"text-xs leading-relaxed",style:{margin:0},children:z.jsx("code",{ref:t,className:"language-manim",children:e})})})]})}const Jr="nav";function Y1(){const[e,n]=be.useState(Jr),[t,a]=be.useState(!1),[r,i]=be.useState(!1),[o,l]=be.useState(null),[c]=be.useState(()=>new G1);be.useEffect(()=>{window.playgroundLoader=c;const m=window.location.hash.match(/screen=(\w+)/);return window.defaultScreen=m?m[1]:Jr,()=>{c.dispose()}},[c]),be.useEffect(()=>{const x=()=>{const _=window.location.hash.match(/screen=(\w+)/);if(_){const S=_[1];n(S),c.switchScreen(S)}};return x(),window.addEventListener("hashchange",x),()=>window.removeEventListener("hashchange",x)},[c]);const f=x=>{n(x),window.location.hash=`screen=${x}`,c.switchScreen(x);const m=c.getSourceForScreen(x);l(m)},b=()=>{if(!r){const x=c.getSourceForScreen(e);l(x)}i(!r)};return z.jsxs("div",{className:"flex h-screen w-screen bg-gray-900 text-white",children:[z.jsx(U1,{currentScreen:e,onScreenSelect:f,collapsed:t,onToggleCollapse:()=>a(!t)}),z.jsxs("div",{className:"flex-1 flex flex-col h-full min-h-0",children:[z.jsxs("div",{className:"border-b border-gray-700 flex-shrink-0 flex items-center justify-between px-6 py-3",children:[z.jsx("button",{onClick:()=>f(Jr),className:"text-sm font-semibold text-gray-200 hover:text-white transition-colors tracking-wide",children:"hx-multianim Showcase"}),z.jsx("div",{className:"flex items-center space-x-3",children:z.jsx("button",{onClick:b,className:`text-xs px-2 py-0.5 rounded transition-colors ${r?"bg-blue-600 text-white":"text-gray-400 hover:text-white"}`,children:r?"Hide Source":"View .manim"})})]}),z.jsxs("div",{className:"flex-1 flex min-h-0",children:[z.jsx("div",{className:`${r?"w-2/3":"w-full"} min-h-0`,children:z.jsx("canvas",{id:"webgl",className:"w-full h-full block"})}),r&&z.jsx("div",{className:"w-1/3 border-l border-gray-700 flex flex-col min-h-0",children:z.jsx(Q1,{source:o,visible:r})})]})]})]})}var hd={exports:{}};(function(e,n){(function(t,a){e.exports=a()})(ei,function(){var t=function(){},a={},r={},i={};function o(m,_){m=m.push?m:[m];var S=[],y=m.length,P=y,u,s,d,p;for(u=function(h,g){g.length&&S.push(h),P--,P||_(S)};y--;){if(s=m[y],d=r[s],d){u(s,d);continue}p=i[s]=i[s]||[],p.push(u)}}function l(m,_){if(m){var S=i[m];if(r[m]=_,!!S)for(;S.length;)S[0](m,_),S.splice(0,1)}}function c(m,_){m.call&&(m={success:m}),_.length?(m.error||t)(_):(m.success||t)(m)}function f(m,_,S,y){var P=document,u=S.async,s=(S.numRetries||0)+1,d=S.before||t,p=m.replace(/[\?|#].*$/,""),h=m.replace(/^(css|img|module|nomodule)!/,""),g,v,w;if(y=y||0,/(^css!|\.css$)/.test(p))w=P.createElement("link"),w.rel="stylesheet",w.href=h,g="hideFocus"in w,g&&w.relList&&(g=0,w.rel="preload",w.as="style");else if(/(^img!|\.(png|gif|jpg|svg|webp)$)/.test(p))w=P.createElement("img"),w.src=h;else if(w=P.createElement("script"),w.src=h,w.async=u===void 0?!0:u,v="noModule"in w,/^module!/.test(p)){if(!v)return _(m,"l");w.type="module"}else if(/^nomodule!/.test(p)&&v)return _(m,"l");w.onload=w.onerror=w.onbeforeload=function(C){var T=C.type[0];if(g)try{w.sheet.cssText.length||(T="e")}catch(L){L.code!=18&&(T="e")}if(T=="e"){if(y+=1,y<s)return f(m,_,S,y)}else if(w.rel=="preload"&&w.as=="style")return w.rel="stylesheet";_(m,T,C.defaultPrevented)},d(m,w)!==!1&&P.head.appendChild(w)}function b(m,_,S){m=m.push?m:[m];var y=m.length,P=y,u=[],s,d;for(s=function(p,h,g){if(h=="e"&&u.push(p),h=="b")if(g)u.push(p);else return;y--,y||_(u)},d=0;d<P;d++)f(m[d],s,S)}function x(m,_,S){var y,P;if(_&&_.trim&&(y=_),P=(y?S:_)||{},y){if(y in a)throw"LoadJS";a[y]=!0}function u(s,d){b(m,function(p){c(P,p),s&&c({success:s,error:d},p),l(y,p)},P)}if(P.returnPromise)return new Promise(u);u()}return x.ready=function(_,S){return o(_,function(y){c(S,y)}),x},x.done=function(_){l(_,[])},x.reset=function(){a={},r={},i={}},x.isDefined=function(_){return _ in a},x})})(hd);var X1=hd.exports;const K1=Xi(X1);class Z1{constructor(n={}){tn(this,"maxRetries");tn(this,"retryDelay");tn(this,"timeout");tn(this,"retryCount",0);tn(this,"isLoaded",!1);this.maxRetries=n.maxRetries||5,this.retryDelay=n.retryDelay||2e3,this.timeout=n.timeout||1e4}waitForReactApp(){document.getElementById("root")&&window.playgroundLoader?(console.log("React app ready, loading Haxe application..."),this.loadHaxeApp()):setTimeout(()=>this.waitForReactApp(),300)}loadHaxeApp(){console.log(`Attempting to load playground.js (attempt ${this.retryCount+1}/${this.maxRetries+1})`);const n=setTimeout(()=>{console.error("Timeout loading playground.js"),this.handleLoadError()},this.timeout);K1("playground.js",{success:()=>{clearTimeout(n),console.log("playground.js loaded successfully"),this.isLoaded=!0,this.waitForPlaygroundMain()},error:t=>{clearTimeout(n),console.error("Failed to load playground.js:",t),this.handleLoadError()}})}handleLoadError(){this.retryCount++,this.retryCount<=this.maxRetries?(console.log(`Retrying in ${this.retryDelay}ms... (${this.retryCount}/${this.maxRetries})`),setTimeout(()=>this.loadHaxeApp(),this.retryDelay)):console.error(`Failed to load playground.js after ${this.maxRetries} retries`)}waitForPlaygroundMain(){typeof window.PlaygroundMain<"u"&&window.PlaygroundMain.instance?(console.log("Haxe application initialized successfully"),window.playgroundLoader&&(window.playgroundLoader.mainApp=window.PlaygroundMain.instance)):setTimeout(()=>this.waitForPlaygroundMain(),100)}start(){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>this.waitForReactApp()):this.waitForReactApp()}}const gd=new Z1({maxRetries:5,retryDelay:2e3,timeout:1e4});gd.start();window.haxeLoader=gd;ni.createRoot(document.getElementById("root")).render(z.jsx(Ld.StrictMode,{children:z.jsx(Y1,{})}));
-//# sourceMappingURL=index-C7H62XxC.js.map
+//# sourceMappingURL=index-jRSpO1sB.js.map

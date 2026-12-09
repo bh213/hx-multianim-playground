@@ -2113,7 +2113,7 @@ GridCheck.model = function(s,map,fr,ground,levels) {
 		levels = false;
 	}
 	var m = new Model();
-	m.footShade = false;
+	m.footShade = s.faces != null;
 	if(ground) {
 		m.flat([-1000.0,-1000.0,3000.0,-1000.0,3000.0,3000.0,-1000.0,3000.0],-0.02,7316528,1);
 	}
@@ -2165,7 +2165,12 @@ GridCheck.model = function(s,map,fr,ground,levels) {
 				m.prism(poly,0,L[0] * s.lift,3107642,5913640,1,s.lift,footOf);
 			} else {
 				var at = m.faces.length;
+				var shade = m.footShade;
+				if(map.cellAt("doors",cx[0],cy[0]) == "door") {
+					m.footShade = false;
+				}
 				m.prism(poly,0,L[0] * s.lift,top[0],10515528,1,s.lift,footOf);
+				m.footShade = shade;
 				var under = [GridCheck.fadeTo(terrain)];
 				if(under[0] >= 0) {
 					var o = [GridCheck.outlines(s,cx[0],cy[0])];
@@ -16518,6 +16523,14 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		}
 		return this.collisionOf(shape,this.shapeFrom());
 	}
+	,collisionAtCorner: function(x,y) {
+		var shape = this.cornerShapeAt(x,y);
+		if(shape == null) {
+			return null;
+		} else {
+			return this.collisionOf(shape,this.shapeFrom());
+		}
+	}
 	,collisionOf: function(shape,from) {
 		var square = this.grid.kind == bh_base_TileGridKind.Orthogonal;
 		var x0 = this.shapeBoxX;
@@ -19647,7 +19660,8 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				}
 				var frames = this.pieceFramesOf(this.liftedPiece(cx,cy,ti,d,r,k));
 				var j = level - 1 - k;
-				var f = frames[j < frames.length ? j : frames.length - 1];
+				var count = frames.length;
+				var f = frames[this.tileset.rises[r].foot == true && count > 1 ? j >= drop - 1 ? count - 1 : j < count - 2 ? j : count - 2 : j < count ? j : count - 1];
 				var x;
 				if(d < 0) {
 					var _this = this.grid;
@@ -41882,6 +41896,9 @@ bh_multianim_MacroManimParser.prototype = {
 			if(gridKind != "orthogonal" && (r.outerLeft != null || r.outerRight != null || r.innerLeft != null || r.innerRight != null || r.singleInnerLeft != null || r.singleInnerRight != null || r.singleInner != null)) {
 				this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + ": outerLeft:, outerRight:, innerLeft:, innerRight:, singleInnerLeft:, singleInnerRight: and singleInner: are for the square grid; off it a raised cell is lifted and shows its own faces");
 			}
+			if(r.foot == true && gridKind == "orthogonal") {
+				this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + ": foot: is for the isometric and hex grids, where a side is a piece a level; on the square grid a rise of that many levels draws its own foot in its span: frames");
+			}
 			if(r.span == 0) {
 				if(gridKind == "orthogonal") {
 					this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + " needs side: and span:");
@@ -42663,6 +42680,7 @@ bh_multianim_MacroManimParser.prototype = {
 		var single = null;
 		var corners_h = Object.create(null);
 		var span = null;
+		var foot = null;
 		var toward = "down";
 		var collide = null;
 		var collidePieces = null;
@@ -42739,20 +42757,30 @@ bh_multianim_MacroManimParser.prototype = {
 												span = cells;
 											} else {
 												var s8 = _g1;
-												if(bh_multianim_MacroManimParser.isKeyword(s8,"toward")) {
+												if(bh_multianim_MacroManimParser.isKeyword(s8,"foot")) {
 													this.advance();
 													this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-													toward = this.expectIdentifierOrString().toLowerCase();
-													if(["down","up","left","right","se","sw","s","lower"].indexOf(toward) == -1) {
-														this.error("rise " + rise + ": toward: is down, up, left or right (se, sw, s or lower on the isometric and hex grids), got " + toward);
+													if(foot != null) {
+														this.error("rise " + rise + ": foot: is given twice");
 													}
+													foot = this.parseBool();
 												} else {
 													var s9 = _g1;
-													if(bh_multianim_MacroManimParser.isKeyword(s9,"metadata")) {
+													if(bh_multianim_MacroManimParser.isKeyword(s9,"toward")) {
 														this.advance();
-														metadata = this.parseTileMetadata();
+														this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+														toward = this.expectIdentifierOrString().toLowerCase();
+														if(["down","up","left","right","se","sw","s","lower"].indexOf(toward) == -1) {
+															this.error("rise " + rise + ": toward: is down, up, left or right (se, sw, s or lower on the isometric and hex grids), got " + toward);
+														}
 													} else {
-														this.error("unexpected rise property: " + Std.string(this.tokens[this.tpos].type));
+														var s10 = _g1;
+														if(bh_multianim_MacroManimParser.isKeyword(s10,"metadata")) {
+															this.advance();
+															metadata = this.parseTileMetadata();
+														} else {
+															this.error("unexpected rise property: " + Std.string(this.tokens[this.tpos].type));
+														}
 													}
 												}
 											}
@@ -42800,7 +42828,7 @@ bh_multianim_MacroManimParser.prototype = {
 				}
 			}
 		}
-		return { rise : riseLevels, terrain : terrain, side : sides[0], sides : sides, left : left, right : right, single : single, outerLeft : corners_h["outerleft"], outerRight : corners_h["outerright"], innerLeft : corners_h["innerleft"], innerRight : corners_h["innerright"], singleInnerLeft : corners_h["singleinnerleft"], singleInnerRight : corners_h["singleinnerright"], singleInner : corners_h["singleinner"], span : span != null ? span : 0, toward : toward, collide : collide, collidePieces : collidePieces, metadata : metadata};
+		return { rise : riseLevels, terrain : terrain, side : sides[0], sides : sides, left : left, right : right, single : single, outerLeft : corners_h["outerleft"], outerRight : corners_h["outerright"], innerLeft : corners_h["innerleft"], innerRight : corners_h["innerright"], singleInnerLeft : corners_h["singleinnerleft"], singleInnerRight : corners_h["singleinnerright"], singleInner : corners_h["singleinner"], span : span != null ? span : 0, foot : foot, toward : toward, collide : collide, collidePieces : collidePieces, metadata : metadata};
 	}
 	,parseRiseCollide: function(rise) {
 		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
@@ -167968,6 +167996,27 @@ var screens_gamelike_TileWalkDemoScreen = function(screenManager,scrollConfig,la
 };
 $hxClasses["screens.gamelike.TileWalkDemoScreen"] = screens_gamelike_TileWalkDemoScreen;
 screens_gamelike_TileWalkDemoScreen.__name__ = "screens.gamelike.TileWalkDemoScreen";
+screens_gamelike_TileWalkDemoScreen.fillShape = function(g,c) {
+	if(c == null || c.points.length < 6) {
+		return;
+	}
+	g.beginFill(16724016,0.45);
+	var x = c.points[0];
+	var y = c.points[1];
+	g.flush();
+	g.addVertex(x,y,g.curR,g.curG,g.curB,g.curA,x * g.ma + y * g.mc + g.mx,x * g.mb + y * g.md + g.my);
+	var i = 2;
+	while(i < c.points.length) {
+		var x = c.points[i];
+		var y = c.points[i + 1];
+		g.addVertex(x,y,g.curR,g.curG,g.curB,g.curA,x * g.ma + y * g.mc + g.mx,x * g.mb + y * g.md + g.my);
+		i += 2;
+	}
+	var x = c.points[0];
+	var y = c.points[1];
+	g.addVertex(x,y,g.curR,g.curG,g.curB,g.curA,x * g.ma + y * g.mc + g.mx,x * g.mb + y * g.md + g.my);
+	g.endFill();
+};
 screens_gamelike_TileWalkDemoScreen.__super__ = screens_gamelike_TileMapDemoBase;
 screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMapDemoBase.prototype,{
 	load: function() {
@@ -167975,8 +168024,8 @@ screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMap
 		this.setupDemo("Tile Walk","A hero walks the map: collide: in the tileset, solidAt and bridgeAt in the game, a boat passing under the bridges");
 		this.builder = this.screenManager.buildFromResourceName("demos/gamelike/tile-walk.manim",false);
 		this.buttonsBuilder = this.screenManager.buildFromResourceName("buttons.manim",false);
-		this.maps = [{ name : "land", scale : 2, notes : "terrain water { collide: full }, rise 1 { collide: full }, bridge planks { collide: none }: collisionAt(cx, cy, level) gives a bridge's shape to a walker as high as its deck and the ground's to one below it (the boat). solidAt(x, y, level) asks a point; the hero asks six points of the box its feet stand on before every step."}];
-		var generatedByMacroBuildWithParametersload1965Builder = function() {
+		this.maps = [{ name : "land", scale : 2, notes : "terrain water { collide: full }, rise 1 { collide: full }, bridge planks { collide: none }: collisionAt(cx, cy, level) gives a bridge's shape to a walker as high as its deck and the ground's to one below it (the boat). solidAt(x, y, level) asks a point, the fence posts on the corners included (each fence16 piece its own poly: the post and its rails); the hero asks six points of the box its feet stand on before every step."}];
+		var generatedByMacroBuildWithParametersload2064Builder = function() {
 			var resetBtn;
 			var collisionBtn;
 			var _gthis1 = _gthis.builder;
@@ -168006,7 +168055,7 @@ screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMap
 			}
 			return retVal;
 		};
-		var ui = generatedByMacroBuildWithParametersload1965Builder();
+		var ui = generatedByMacroBuildWithParametersload2064Builder();
 		this.demoResult = ui.builderResults;
 		this.collisionButton = ui.collisionBtn;
 		this.resetButton = ui.resetBtn;
@@ -168080,7 +168129,6 @@ screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMap
 		if(!this.showCollision) {
 			return;
 		}
-		var s = this.map.tileSize;
 		var _g = 0;
 		var _g1 = this.map.height;
 		while(_g < _g1) {
@@ -168089,13 +168137,18 @@ screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMap
 			var _g3 = this.map.width;
 			while(_g2 < _g3) {
 				var cx = _g2++;
-				var c = this.map.collisionAt(cx,cy,1);
-				if(c == null) {
-					continue;
-				}
-				g.beginFill(16724016,0.35);
-				g.drawRect(cx * s,cy * s,s,s);
-				g.endFill();
+				screens_gamelike_TileWalkDemoScreen.fillShape(g,this.map.collisionAt(cx,cy,1));
+			}
+		}
+		var _g = 0;
+		var _g1 = this.map.height + 1;
+		while(_g < _g1) {
+			var y = _g++;
+			var _g2 = 0;
+			var _g3 = this.map.width + 1;
+			while(_g2 < _g3) {
+				var x = _g2++;
+				screens_gamelike_TileWalkDemoScreen.fillShape(g,this.map.collisionAtCorner(x,y));
 			}
 		}
 	}
@@ -168190,6 +168243,10 @@ screens_gamelike_TileWalkDemoScreen.prototype = $extend(screens_gamelike_TileMap
 		var mine = this.map.collisionAt(cx,cy,1);
 		var below = this.map.collisionAt(cx,cy,0);
 		parts.push("collides at level 1: " + (mine == null ? "no" : mine.shape) + ", at level 0: " + (below == null ? "no" : below.shape));
+		var post = this.map.collisionAtCorner(cx,cy);
+		if(post != null) {
+			parts.push("a fence post on its top-left corner (" + post.from + ")");
+		}
 	}
 	,update: function(dt) {
 		screens_gamelike_TileMapDemoBase.prototype.update.call(this,dt);

@@ -659,7 +659,7 @@ Error generating stack: `+i.message+`
     // Slider label
     text(exo2_14, "Drag slider to update all elements live", #888888, left, 400): 0, 400
 }
-`,ep=`version: 1.0
+`,e1=`version: 1.0
 
 // Interactives Demo — hit regions, cursors, rich highlights, event filters
 
@@ -883,7 +883,7 @@ Error generating stack: `+i.message+`
     #statusText(updatable) text(m6x11, "Hover or click any interactive region", #888888): 10, 743
     #clickText(updatable) text(m6x11, "No region clicked yet", #7fdbda): 10, 763
 }
-`,np=`version: 1.0
+`,n1=`version: 1.0
 
 // Loadout Lab — DSL feature stress-test and codegen-vs-runtime parity test.
 // Focuses on: repeatable, repeatable2d, @switch (nested + outer), @(x=>y)
@@ -1014,7 +1014,7 @@ Error generating stack: `+i.message+`
         #hoverText(updatable) text(exo2_light_14, "Drag X/Y to resize. Theme + Layout pick constructs.", #666666, left, 540): 0, 268
     }
 }
-`,tp=`version: 1.0
+`,t1=`version: 1.0
 
 // Macro Performance Benchmark
 // Compares builder, builder+incremental, and macro creation & update performance.
@@ -1114,7 +1114,7 @@ Error generating stack: `+i.message+`
     #updateIncrTime(updatable) text(m6x11, "Incr: --", #44aaff): 250, 244
     #updateMacroTime(updatable) text(m6x11, "Macro: --", #44ff88): 420, 244
 }
-`,ap=`version: 1.0
+`,a1=`version: 1.0
 
 // Settings Demo
 // Two use cases: .manim styling configures code | .manim info flows back to code
@@ -1209,7 +1209,7 @@ Error generating stack: `+i.message+`
     // Layout result info
     #logText(updatable) text(exo2_light_14, "Click a variant to see settings drive layout.", #666666): 0, 500
 }
-`,rp=`version: 1.0
+`,r1=`version: 1.0
 
 // Layers in .anim
 // marineLayers.anim declares \`layers: body, hat, glow\`: each animation is written in layer
@@ -1261,7 +1261,7 @@ Error generating stack: `+i.message+`
     text(exo2_14, "In the .anim", #7fdbda): 0, 360
     text(exo2_light_14, "layers: body, hat, glow — then in each animation: layer body { sheet: ... }, layer hat @(hat != none) { sheet: ... }, layer glow @(glow => on) { sheet: ... blend: add }. The timeline is the first layer with a block; the others must have as many frames.", #aaaaaa, left, 700): 0, 380
 }
-`,ip=`version: 1.0
+`,i1=`version: 1.0
 
 // Anim Path Demo
 // Circles follow paths with curves for alpha, scale, progress, color & direction
@@ -1424,7 +1424,7 @@ paths {
     // Status
     #statusText(updatable) text(m6x11, "L-click start, R-click end | Path: circuit | Curve: linear | Count: 5", #7fdbda, left, 900): 50, 650
 }
-`,op=`version: 1.0
+`,o1=`version: 1.0
 
 // Color Picker Dialog
 // Modal dialog with R/G/B sliders, live color preview, hex display, and preset colors.
@@ -1519,7 +1519,7 @@ paths {
         }
     }
 }
-`,lp=`version: 1.0
+`,l1=`version: 1.0
 
 // Curves Demo
 // 1D curve visualization with animated easing demos
@@ -1629,7 +1629,7 @@ curves {
     }
     #speedValue(updatable) text(m6x11, "100%", #7fdbda, left, 60): 530, 400
 }
-`,sp=`version: 1.0
+`,s1=`version: 1.0
 
 // Filters Demo — 9 filters shown simultaneously with interactive controls
 // Each filter defined as a programmable with filter: syntax and $param expressions
@@ -1964,7 +1964,7 @@ curves {
         placeholder(generated(cross(190, 200, #FF0000)), builderParameter("cell8")) { pos: $grid.pos(2, 2) }
     }
 }
-`,dp=`version: 1.0
+`,d1=`version: 1.0
 
 // Floating Text Demo
 // AnimatedPath-driven floating text for damage numbers, heal text, status effects, etc.
@@ -2073,7 +2073,7 @@ curves {
 
     #statusText(updatable) text(m6x11, "Active: 0  |  Total spawned: 0", #666666): 0, 520
 }
-`,cp=`version: 1.0
+`,c1=`version: 1.0
 
 // Particles Demo — Basics
 // Emission modes, lifetime, speed, size, fading
@@ -2171,7 +2171,7 @@ layouts {
     text(m6x11, "Explosion", #FF8844, center, 120): 900, 20
     text(m3x6, "direction constants", #888888, center, 180): 900, 36
 }
-`,up=`version: 1.0
+`,u1=`version: 1.0
 
 // Particles Demo — Bounds & Collision
 // New bounds: combined syntax with box() and line()
@@ -2272,7 +2272,7 @@ layouts {
     text(m6x11, "Line Bounds", #8844FF, center, 120): 900, 20
     text(m3x6, "bounds: bounce(), line()", #888888, center, 180): 900, 36
 }
-`,pp=`version: 1.0
+`,p1=`version: 1.0
 
 // Particles Demo — Colors & Curves
 // colorStops (new syntax), sizeCurve, velocityCurve with inline easings
@@ -2380,7 +2380,7 @@ curves {
     text(m6x11, "Pulse", #FF00FF, center, 120): 900, 20
     text(m3x6, "easing in colorStops", #888888, center, 120): 900, 36
 }
-`,fp=`version: 1.0
+`,f1=`version: 1.0
 
 // Particles Demo — Full-screen tabs for particle feature exploration
 
@@ -2394,7 +2394,7 @@ curves {
 
     #description(updatable) text(exo2_light_14, "", #aaaaaa, left, 1200): 20, 40
 }
-`,mp=`version: 1.0
+`,m1=`version: 1.0
 
 // Particles Demo — Motion & Force Fields
 // Direction constants, angle units, force fields
@@ -2492,7 +2492,7 @@ layouts {
     text(m6x11, "Fountain", #4488FF, center, 120): 900, 20
     text(m3x6, "angle: up/down", #888888, center, 120): 900, 36
 }
-`,hp=`version: 1.0
+`,h1=`version: 1.0
 
 // Particles Demo — Path Emission & PathGuide
 // emit: path(), pathguide force field
@@ -2603,7 +2603,7 @@ paths {
     text(m6x11, "Wave Stream", #88AAFF, center, 120): 900, 20
     text(m3x6, "emit + guide", #888888, center, 120): 900, 36
 }
-`,gp=`version: 1.0
+`,g1=`version: 1.0
 
 // Particles Demo — Sub-Emitters
 // onBirth, onDeath, onCollision triggers with spawning
@@ -2711,7 +2711,7 @@ layouts {
     text(m6x11, "Bounce Sparks", #44CCFF, center, 140): 660, 20
     text(m3x6, "onCollision spawns sparks", #888888, center, 160): 660, 36
 }
-`,xp=`version: 1.0
+`,x1=`version: 1.0
 
 // Particles Demo
 // Multiple particle effect presets: fire, sparkles, smoke
@@ -2790,7 +2790,7 @@ layouts {
         pos: 290, 660
     }
 }
-`,bp=`version: 1.0
+`,b1=`version: 1.0
 
 // Paths Demo
 // Object follows defined paths using paths{} definitions
@@ -2895,7 +2895,7 @@ paths {
     0.0: event("start")
     1.0: event("end")
 }
-`,vp=`version: 1.0
+`,v1=`version: 1.0
 
 // Screen Shake Demo
 // Additive impact shake (bh.ui.ScreenShakeHelper). The #shakeStage point is the
@@ -2927,7 +2927,7 @@ paths {
 
     #shakeStatus(updatable) text(exo2_light_14, "Idle", #888888, left, 400): 170, 364
 }
-`,wp=`version: 1.0
+`,w1=`version: 1.0
 
 // Tab 4: Filters — Showcasing all .anim filter types applied to state animations
 
@@ -3026,7 +3026,7 @@ paths {
     text(m6x11, "    }", #aaaaaa): 10, 617
     text(m6x11, "}", #aaaaaa): 10, 629
 }
-`,yp=`version: 1.0
+`,y1=`version: 1.0
 
 // Tab 1: State Animation Gallery
 // Shows all animations organized by .anim file, highlighting the state selector concept
@@ -3176,7 +3176,7 @@ paths {
     text(m6x11, "dir5", #888888): 410, 488
     stateanim("arrows.anim", "dir5"): 442, 548
 }
-`,_p=`version: 1.0
+`,_1=`version: 1.0
 
 // Tab 2: Interactive — Externally driven animation control
 
@@ -3253,7 +3253,7 @@ paths {
     text(m6x11, "Finished:", #aaaaaa): 275, 525
     #infoFinished(updatable) text(m6x11, "-", #7fdbda, left, 240): 380, 525
 }
-`,Sp=`version: 1.0
+`,S1=`version: 1.0
 
 // Tab 3: Points & Events — Extra point visualization and animation event log
 
@@ -3308,7 +3308,7 @@ paths {
     #eventLog6(updatable) text(m6x11, "", #4caf50, left, 340): 275, 530
     #eventLog7(updatable) text(m6x11, "", #4caf50, left, 340): 275, 550
 }
-`,kp=`version: 1.0
+`,k1=`version: 1.0
 
 // State Animation Demo — Interactive tab-based exploration of .anim state machines
 
@@ -3322,7 +3322,7 @@ paths {
 
     #description(updatable) text(exo2_light_14, "", #aaaaaa, left, 1200): 20, 40
 }
-`,Fp=`version: 1.0
+`,F1=`version: 1.0
 
 // Transition Declarations Demo
 // Animate parameter changes with transition {} blocks in programmables.
@@ -3473,7 +3473,7 @@ paths {
     @(checked => true) bitmap(generated(color(80, 80, #7755aa))): 0, 0
     @(checked => true) text(m6x11, "B", #ffffff): 34, 34
 }
-`,Cp=`version: 1.0
+`,C1=`version: 1.0
 
 // Autotile Terrain Demo
 // Paint dirt onto grass. The same grid is rendered with either autotile format:
@@ -3673,7 +3673,7 @@ paths {
     text(exo2_14, "Under the mouse", #7fdbda): 660, 290
     #readoutText(updatable) text(exo2_light_14, "", #aaaaaa, left, 220): 660, 310
 }
-`,$p=`version: 1.0
+`,$1=`version: 1.0
 
 // Battle HUD — 3 visual styles, same parameter interface
 // Demonstrates that UI can change considerably without changing the driving code
@@ -3898,7 +3898,7 @@ paths {
         settings { }
     }
 }
-`,Pp=`version: 1.0
+`,P1=`version: 1.0
 
 // ===== Curves =====
 
@@ -4863,7 +4863,7 @@ paths {
     interactive(80, 14, "hlpC2CScale", events: [hover]): 800, 396
     interactive(50, 14, "hlpC2CSpread", events: [hover]): 920, 396
 }
-`,Tp=`version: 1.0
+`,T1=`version: 1.0
 
 // ===== Tooltip for state descriptions =====
 
@@ -4905,7 +4905,7 @@ paths {
     // Status
     #statusText text(m5x7, "Hover a card to see state description", #888888): 20, 660
 }
-`,Rp=`version: 1.0
+`,R1=`version: 1.0
 
 // Cards Demo — tabbed view: Card States + Card Hand
 
@@ -4919,7 +4919,7 @@ paths {
         settings{tabButtonBuildName=>tab, tabPanel.width=>1280, tabPanel.height=>720, tabPanel.contentRoot=>contentArea}
     }
 }
-`,Ep=`version: 1.0
+`,E1=`version: 1.0
 
 // Character Sheet Demo - Dynamic References
 // Reusable child programmables embedded via dynamicRef for automatic parameter-driven updates.
@@ -5013,7 +5013,7 @@ paths {
     // Instructions
     text(exo2_light_14, "Click Level Up to gain XP and increase stats.", #666666): 0, 490
 }
-`,Ap=`version: 1.0
+`,A1=`version: 1.0
 
 // Dialogue Demo
 // Dialogue panel with speaker name, typewriter text, and branching choices.
@@ -5065,7 +5065,7 @@ paths {
     // Instructions
     text(exo2_light_14, "Text appears character by character. Choose responses to branch the story.", #666666): 0, 405
 }
-`,Bp=`version: 1.0\r
+`,B1=`version: 1.0\r
 \r
 // Grid Component Demo — Rect drag-drop, Hex + cards, Grid-to-grid transfers\r
 \r
@@ -5282,7 +5282,7 @@ paths {\r
     text(m5x7, "Weapons", #8888aa): 770, 68\r
     text(m5x7, "Potions", #7799bb): 870, 68\r
 }\r
-`,zp=`version: 1.0
+`,z1=`version: 1.0
 
 // Inventory Demo — Shop, Player Inventory (3x4), Equipment (head, 2 arms, armor, legs)
 
@@ -5468,7 +5468,7 @@ layouts {
     // ===== LOG =====
     #logText(updatable) text(exo2_light_14, "Drag items from shop to inventory or equip them.", #666666): 0, 375
 }
-`,Lp=`version: 1.0
+`,L1=`version: 1.0
 
 // Project List Demo
 // Demonstrates scrollable list with custom multi-field items, multiple base states,
@@ -5592,7 +5592,7 @@ layouts {
     bitmap(generated(color(3, 10, #444444))): 215, 451
     text(m5x7, "Disabled", #888888): 223, 450
 }
-`,Dp=`version: 1.0
+`,D1=`version: 1.0
 
 // Equipment Tree Demo
 // 4 tiers x 3 paths using roguelike item icons.
@@ -5828,7 +5828,7 @@ layouts {
 
     } // end point (10px down offset)
 }
-`,Ip=`version: 1.0
+`,I1=`version: 1.0
 
 // Sound — six CC0 sounds (Brackeys' platformer pack, assets/sound/CREDITS.txt):
 // the widgets sound with no code (the \`ui\` bank), the buttons fire sounds by name,
@@ -5915,7 +5915,7 @@ layouts {
     text(m6x11, $log5, #88ff88): 0, 72
     text(m6x11, $log6, #88ff88): 0, 90
 }
-`,Np=`version: 1.0
+`,N1=`version: 1.0
 
 // Status Bar Demo
 // Horizontal flow layout with dynamic buff/debuff cards, progress bars, particles,
@@ -6122,7 +6122,7 @@ layouts {
     text(exo2_light_14, "Hover over an effect card to see details. Effects expire when their timer runs out.", #666666): 0, 295
     text(exo2_light_14, "Features: flow layout, slots, incremental updates, particles, hover tooltips, glow", #555555): 0, 315
 }
-`,Op=`version: 1.0
+`,O1=`version: 1.0
 
 // Tile Heights Demo
 // Height on the square grid is drawn, not lifted: a map's levels give each cell a height, the
@@ -6491,7 +6491,7 @@ layouts {
     #cellText(updatable) text(exo2_light_14, "Move over the map to read a cell", #aaaaaa, left, 840): 0, 560
     #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
 }
-`,Wp=`version: 1.0
+`,W1=`version: 1.0
 
 // Tile Layers Demo
 // What is not ground: cells of the tileset placed by a map's layers. Four maps, one thing each:
@@ -6814,15 +6814,16 @@ layouts {
     #cellText(updatable) text(exo2_light_14, "Move over the map to read a cell", #aaaaaa, left, 840): 0, 560
     #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
 }
-`,Hp=`version: 1.0
+`,H1=`version: 1.0
 
 // Tile Walk Demo
 // A map a game walks on. The tileset says what stops a walker (collide:) and what the game reads
 // (metadata); the game asks the map: solidAt for a step, levelAt and bridgeAt for which level it
 // is on, metadataAt for what is under it. The hero is an actor, sorted with the bridges by its
 // feet; on a bridge it is drawn on the deck (setActorLevel), the boat passes under. marks say where
-// the hero starts and where the boat's route turns.
-// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts).
+// the hero starts and where the boat's route turns. Fences stand on the corners between cells
+// (a layer on: corners); each of their pieces says its own shape, the post and the rails it draws.
+// Art: CC0 pieces drawn for hx-multianim's tests (res/bridges, res/cuts, res/fence).
 
 #br atlas2("bridges/bridges.png") {
     water: 0, 0, 16, 16, index: 0
@@ -6857,6 +6858,34 @@ layouts {
     region: [0, 0, 208, 16]
 }
 
+// A fence: one piece for each set of neighbours it joins (N 1 + E 2 + S 4 + W 8). Each piece stops
+// a walker where it is drawn: its post, and a rail toward each fence it joins. The shapes are in a
+// cell-sized square centred on the corner, as the piece is drawn across it.
+#fence16 autotile {
+    format: connect16
+    tileSize: 16
+    file: "fence/fence.png"
+    region: [0, 0, 256, 16]
+    collide {
+        0: poly(5, 5, 11, 5, 11, 11, 5, 11)
+        1: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 5, 11)
+        2: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11)
+        3: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11)
+        4: poly(5, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        5: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        6: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        7: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11)
+        8: poly(5, 5, 11, 5, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        9: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        10: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        11: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        12: poly(5, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        13: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        14: poly(5, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+        15: poly(5, 5, 6, 5, 6, 0, 10, 0, 10, 5, 11, 5, 11, 6, 16, 6, 16, 10, 11, 10, 11, 11, 10, 11, 10, 16, 6, 16, 6, 11, 5, 11, 5, 10, 0, 10, 0, 6, 5, 6)
+    }
+}
+
 #river tileset {
     tileSize: 16
     atlas: "br"
@@ -6877,6 +6906,7 @@ layouts {
         collide: none
         metadata { walk:bool => true, bridge => "stone" }
     }
+    cell fence { autotile: fence16 }
 }
 
 #land tilemap {
@@ -6920,6 +6950,30 @@ layouts {
             "00000000000000000000000000"
         ]
     }
+    // a pen with a gate on the left plateau, a fence with a gap across the right one: a row and a
+    // column more than the map, a post on each corner
+    layer fences {
+        on: corners
+        legend { "+": fence }
+        rows: [
+            "                           ",
+            "                           ",
+            "  +++++++                  ",
+            "  +     +                  ",
+            "  +     +                  ",
+            "  +     +       +++++ +++  ",
+            "  +     +                  ",
+            "  +++ +++                  ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           ",
+            "                           "
+        ]
+    }
     marks { spawn: 4, 4  boatTop: 12, 0  boatBottom: 12, 10 }
 }
 
@@ -6938,14 +6992,14 @@ layouts {
         pos: 120, 30
         settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
     }
-    text(exo2_light_14, "Arrow keys or WASD walk the hero. Water and cliff faces stop it; bridges carry it over the river at the plateaus' level.", #aaaaaa, left, 620): 220, 36
+    text(exo2_light_14, "Arrow keys or WASD walk the hero. Water, cliff faces and fences stop it; bridges carry it over the river at the plateaus' level.", #aaaaaa, left, 620): 220, 36
 
     #mapContainer(updatable) point: 0, 70
 
     #cellText(updatable) text(exo2_light_14, "", #aaaaaa, left, 840): 0, 560
     #notesText(updatable) text(exo2_light_14, "", #888888, left, 840): 0, 584
 }
-`,Mp=`version: 1.0
+`,M1=`version: 1.0
 
 // Hex, flat, a rise for each face (sw, s, se): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7028,7 +7082,7 @@ layouts {
     cell door { draw: side }
     cell duney { countsAs: dune }
 }
-`,jp=`version: 1.0
+`,j1=`version: 1.0
 
 // Hex, flat, lifted 12 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7094,7 +7148,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Vp=`version: 1.0
+`,V1=`version: 1.0
 
 // Hex, flat: every frame moved (tileOffset: 3, -2), dirt and sand drawn 3 px up (offset: 0, -3): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7161,7 +7215,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Gp=`version: 1.0
+`,G1=`version: 1.0
 
 // Hex, flat: 32 x 32, sides 16, lifted 8 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7227,7 +7281,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Up=`version: 1.0
+`,U1=`version: 1.0
 
 // Isometric, a rise for each face (sw, se): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7301,7 +7355,7 @@ layouts {
     cell duney { countsAs: dune }
     cell fence { autotile: genFence }
 }
-`,qp=`version: 1.0
+`,q1=`version: 1.0
 
 // Isometric, lifted 16 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7367,7 +7421,7 @@ layouts {
     cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Qp=`version: 1.0
+`,Q1=`version: 1.0
 
 // Isometric: every frame moved (tileOffset: 3, -2), dirt and sand drawn 3 px up (offset: 0, -3): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7434,7 +7488,7 @@ layouts {
     cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Yp=`version: 1.0
+`,Y1=`version: 1.0
 
 // Isometric: diamonds 32 x 16, lifted 8 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7500,7 +7554,7 @@ layouts {
     cell fence { autotile: genFence }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Xp=`version: 1.0
+`,X1=`version: 1.0
 
 // Hex, pointy, a rise for each face (sw, se): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7574,7 +7628,7 @@ layouts {
     cell door { draw: side }
     cell duney { countsAs: dune }
 }
-`,Kp=`version: 1.0
+`,K1=`version: 1.0
 
 // Hex, pointy, lifted 4 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7640,7 +7694,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Zp=`version: 1.0
+`,Z1=`version: 1.0
 
 // Hex, pointy: every frame moved (tileOffset: 3, -2), dirt and sand drawn 3 px up (offset: 0, -3): tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7707,7 +7761,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,Jp=`version: 1.0
+`,J1=`version: 1.0
 
 // Hex, pointy: 32 x 32, sides 16, lifted 8 px a level: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -7773,7 +7827,7 @@ layouts {
     cell duney { countsAs: dune }
     platform canopy { edge: genCanopy rise any { side: "c" left: "cL" right: "cR" single: "c1" } }
 }
-`,e1=`version: 1.0
+`,ep=`version: 1.0
 
 // The square grid: tiles captured from 3D renders of the same solids (hx-multianim test/tile3d).
 // Written by \`test.bat 3d export\`; every case of the check is in cases.json.
@@ -8008,7 +8062,7 @@ layouts {
     cell log { size: 2, 1 draw: sorted offset: 0, -6 collide: full }
     cell pole { size: 1, 2 draw: sorted offset: 0, -28 collide: full }
 }
-`,n1=`version: 1.0
+`,np=`version: 1.0
 
 // Tile Fill Demo
 // tilemap(fill(tileset, terrain: $t, cols: $c, rows: $r)) places a tile map with no rows written:
@@ -8093,7 +8147,7 @@ layouts {
     text(exo2_14, "Following its parameters", #7fdbda): 660, 250
     text(exo2_light_14, "The sliders and buttons only call setParameter. Each map is made again in place, the same TileMap; the meadow's size is an expression over them ($cols + 4 by $rows + 4) and follows too.", #aaaaaa, left, 220): 660, 270
 }
-`,t1=`version: 1.0
+`,tp=`version: 1.0
 
 // Iso & Hex Maps Demo
 // The same tile maps on two other grids: the tileset says its grid, the map is rows of characters
@@ -8212,7 +8266,7 @@ layouts {
     text(exo2_14, "Drawn back to front", #7fdbda): 440, 475
     text(exo2_light_14, "Off the square grid the ground is drawn back to front, so a block's side or a hex's face is covered by what is in front of it. A raised cell is lifted with its sides under it and sorts with the houses among the actors.", #aaaaaa, left, 420): 440, 495
 }
-`,a1=`version: 1.0
+`,ap=`version: 1.0
 
 // Tile Map Demo
 // A map of character rows drawn from a tileset: three terrains (grass variants, a dirt corner
@@ -8428,7 +8482,7 @@ layouts {
     text(exo2_14, "Painting", #7fdbda): 660, 240
     text(exo2_light_14, "setTerrain and setLevel change the map's own rows. The map is drawn in chunks of 8 cells here: only the chunk a cell is in is drawn again. Raise next to the plateau and watch its side follow. The brush raises 2 x 2 and lowering takes away what is left too thin: this cliff has no art for a ledge 1 cell wide.", #aaaaaa, left, 220): 660, 260
 }
-`,r1=`version: 1.0
+`,rp=`version: 1.0
 
 // Tiles from 3D
 // Every case hx-multianim's tile map check (test/tile3d) draws, with the tiles it captured from 3D
@@ -8511,7 +8565,7 @@ layouts {
     #notesText(updatable) text(exo2_light_14, "", #888888, left, 1180): 0, 582
     #sourceText(updatable) text(exo2_light_12, "", #666666, left, 1180): 0, 626
 }
-`,i1=`version: 1.0
+`,ip=`version: 1.0
 
 // Inline atlas2: define named tile regions carved from the already-loaded "ui" sheet texture.
 #uiInline atlas2(sheet("ui")) {
@@ -8679,7 +8733,7 @@ layouts {
   }
   text(m6x11, "4 bitmaps batched into one TileGroup draw call", #888888): 0, 1190
 }
-`,o1=`version: 1.0
+`,op=`version: 1.0
 
 paths {
     #straightLine path {
@@ -8782,7 +8836,7 @@ paths {
     ninepatch("ui", "Window_3x3_idle", $width, $height): 0, 0
     #sizeText(updatable) text(m6x11, "210 x 150", #ffffff, left, 200): 10, 10
 }
-`,l1=`version: 1.0
+`,lp=`version: 1.0
 
 #pixelsGraphicsShowcase programmable() {
   // Section 1: Pixels primitives
@@ -8986,7 +9040,7 @@ paths {
     text(m6x11, "Arrow", #888888, center, 80): -40, 40
   }
 }
-`,s1=`version: 1.0
+`,sp=`version: 1.0
 
 // Rich Text AutoFit Demo
 // Interactive autoFit mode explorer: choose bounds, fill mode, fonts, and text.
@@ -9055,7 +9109,7 @@ paths {
     // ─── Display Area ───────────────────────────────────
     #statusText(updatable) text(m6x11, "Mode: Width | Bounds: 200 | Fonts: pixellari, dd, m6x11, m5x7, m3x6, f7x5 | Selected: dd", #666666): 0, 225
 }
-`,d1=`version: 1.0
+`,dp=`version: 1.0
 
 #richTextShowcase programmable(dmg:1..5=3, dmgColor:color=#FF4444, quest:[accepted,progress,complete]=accepted, equip:[sword,shield,empty]=sword) {
 
@@ -9191,7 +9245,7 @@ paths {
   richText(dd, "First line[br]second line[br]third line", white, left, 600): 8, 882
   text(m6x11, "[br] forces a line break (self-closing markup tag)", #666666): 0, 944
 }
-`,c1=`version: 1.0
+`,cp=`version: 1.0
 
 // Text Centring Demo
 // Centring a label in a box with ($h - $ctx.font(f).lineHeight) div 2 sits most pixel fonts a pixel
@@ -9269,7 +9323,7 @@ paths {
     text(exo2_14, "The capitals' box", #7fdbda): 660, 210
     text(exo2_light_14, "$ctx.font(f).capTop is where the glyph of H starts, from the top of the line, and .capHeight how tall it is (whole numbers, with the offset the font was registered with; 0 and baseLine for a font without H). y = ($h - capHeight) div 2 - capTop leaves as much room above the capitals as below, give or take the one pixel an odd height cannot split.", #aaaaaa, left, 300): 660, 230
 }
-`,u1=`version: 1.0
+`,up=`version: 1.0
 
 #textFontsShowcase programmable() {
   // Section 1: Bitmap fonts
@@ -9415,7 +9469,7 @@ paths {
   text(departuremono, "├─ item two",        #cccccc): 480, 1348
   text(departuremono, "└─ item three",      #cccccc): 480, 1360
 }
-`,p1=`version: 1.0
+`,pp=`version: 1.0
 
 // Combo States Demo
 // Shows @if, @else, @default conditional patterns
@@ -9511,7 +9565,7 @@ paths {
   }
   text(exo2_light_14, "@switch shares the mode cycle button above", #888888, left, 300): 140, 342
 }
-`,f1=`version: 1.0
+`,fp=`version: 1.0
 
 // A health bar that changes color based on value
 #healthBar programmable(value:uint=50, label:string="HP") {
@@ -9565,7 +9619,7 @@ paths {
   dynamicRef(statDisplay, statName=>"Magic", statValue=>$barValue * 3 / 4, barColor=>#cc44cc): 0, 350
   dynamicRef(statDisplay, statName=>"Luck", statValue=>($barValue + 60) % 100, barColor=>#cccc44): 0, 370
 }
-`,m1=`version: 1.0
+`,mp=`version: 1.0
 
 // Colored box for flow items
 #flowItem programmable(w:uint=40, h:uint=20, color:color=#448, num:uint=0) {
@@ -9789,7 +9843,7 @@ paths {
     }
   }
 }
-`,h1=`version: 1.0
+`,hp=`version: 1.0
 
 layouts {
     // Hex ring: 7 hexes (center + 6 neighbors) via cube coordinates
@@ -9921,7 +9975,7 @@ layouts {
     }
   }
 }
-`,g1=`version: 1.0
+`,gp=`version: 1.0
 
 // Item that goes into a slot - uses same icons as inventory demo
 #slotItem programmable(itemType:[empty, hpot, mpot, lsword, ssword, shield, ring, boots, scroll, helm, armor] = empty) {
@@ -10133,7 +10187,7 @@ layouts {
   #comboStatusText(updatable) text(exo2_light_14, "Click an enabled slot to add/remove an item.", #666666, left, 500): 0, 575
   #comboInfoText(updatable) text(exo2_light_14, "", #aaaaaa, left, 500): 0, 593
 }
-`,x1=`version: 1.0
+`,xp=`version: 1.0
 
 // Child programmable: a colored card with configurable size and color
 #colorCard programmable(w:uint=60, h:uint=40, cardColor:color=#4488cc, label:string="Card") {
@@ -10198,7 +10252,7 @@ layouts {
     }
   }
 }
-`,b1=`version: 1.0
+`,bp=`version: 1.0
 
 // Buttons Demo
 // Shows all button styles from buttons.manim builder: Normal, Warning, Small
@@ -10342,7 +10396,7 @@ layouts {
     }
     text(exo2_light_14, "Toggle to disable all buttons", #aaaaaa): 30, 852
 }
-`,v1=`version: 1.0
+`,vp=`version: 1.0
 
 // Checkboxes Demo
 // Shows checkbox, tickbox, toggle, radio, and simple variants with selected count.
@@ -10431,7 +10485,7 @@ layouts {
     }
     text(exo2_light_14, "Toggle disabled state", #aaaaaa): 60, 482
 }
-`,w1=`version: 1.0
+`,wp=`version: 1.0
 
 // Cursors Demo
 // A \`cursor { }\` block makes cursors from the file's art (atlas cells and images); the screen
@@ -10500,7 +10554,7 @@ layouts {
     #namesText(updatable) text(exo2_light_14, "", #cccccc, left, 700): 0, 285
     #statusText(updatable) text(exo2_light_14, "Hover a region", #ffffff, left, 700): 0, 330
 }
-`,y1=`version: 1.0
+`,yp=`version: 1.0
 
 // Dialogs Demo
 // Shows modal dialogs with different overlay configurations.
@@ -10666,7 +10720,7 @@ layouts {
     #historyText4(updatable) text(exo2_light_14, "", #aaaaaa, left, 480): 15, 415
     #historyText5(updatable) text(exo2_light_14, "", #aaaaaa, left, 480): 15, 435
 }
-`,_1=`version: 1.0
+`,_p=`version: 1.0
 
 // Draggable Demo
 // All drag & drop modes: snap zones, constraints, priority, layer, alpha/highlight.
@@ -10769,7 +10823,7 @@ paths {
     }
     text(exo2_light_14, "Toggle to disable all draggables", #aaaaaa): 380, 352
 }
-`,S1=`version: 1.0
+`,Sp=`version: 1.0
 
 // Dropdowns Demo
 // Shows dropdown modes: scrollable (fixed height) and scalable (auto-sizing).
@@ -10870,7 +10924,7 @@ paths {
     }
     text(exo2_light_14, "Toggle to disable all dropdowns", #aaaaaa): 30, 1012
 }
-`,k1=`version: 1.0
+`,kp=`version: 1.0
 
 // Progress Bar Demo
 // Shows progress bars at various values with auto-animation.
@@ -11001,7 +11055,7 @@ paths {
     }
     text(exo2_light_14, "25%, 60%, 90%, and the animated value", #aaaaaa): 0, 690
 }
-`,F1=`version: 1.0
+`,Fp=`version: 1.0
 
 // Radio Buttons Demo
 // Shows vertical and horizontal radio groups with selection feedback.
@@ -11044,7 +11098,7 @@ paths {
     ninepatch("ui", "Window_3x3_idle", 300, 40): 250, 410
     #radio2Text(updatable) text(exo2_16, "Selected: Easy", #ffffff, left, 280): 265, 420
 }
-`,C1=`version: 1.0
+`,Cp=`version: 1.0
 
 // Radio Buttons Demo
 // Shows vertical and horizontal radio groups with different styles, selection feedback, and disabled state.
@@ -11108,7 +11162,7 @@ paths {
     }
     text(exo2_light_14, "Toggle disabled state", #aaaaaa): 60, 772
 }
-`,$1=`version: 1.0
+`,$p=`version: 1.0
 
 // Scrollable List Demo
 // Shows a scrollable list with 20+ items and selected item display.
@@ -11155,7 +11209,7 @@ paths {
     }
     text(exo2_light_14, "Toggle to disable scrollable list", #aaaaaa): 30, 412
 }
-`,P1=`version: 1.0
+`,Pp=`version: 1.0
 
 // Sliders Demo
 // Shows sliders of different sizes, scales, and min/max/step combinations.
@@ -11284,7 +11338,7 @@ paths {
     }
     text(exo2_light_14, "Toggle to disable all sliders", #aaaaaa): 30, 752
 }
-`,T1=`version: 1.0
+`,Tp=`version: 1.0
 
 // Tabs Demo
 // Shows tab bars with content switching, disabled tabs, and custom sizes.
@@ -11334,7 +11388,7 @@ paths {
     }
     text(exo2_light_14, "Toggle disable all tabs", #aaaaaa): 60, 792
 }
-`,R1=`version: 1.0
+`,Rp=`version: 1.0
 
 // Text Input Demo
 // Shows text input variants, input filters, and tab navigation between fields.
@@ -11454,7 +11508,7 @@ paths {
         settings{buildName=>textInput, font=>dd, placeholder=>"Letters + digits...", filter=>alphanumeric, inputWidth=>140}
     }
 }
-`,E1=`version: 1.0
+`,Ep=`version: 1.0
 
 // Tooltips & Panels Demo
 // Hover tooltips (UITooltipHelper), click panels (UIPanelHelper),
@@ -11788,7 +11842,7 @@ paths {
 
     #statusFade(updatable) text(m6x11, "Click to compare instant vs fading panels", #666666): 0, 810
 }
-`,A1=`version: 1.0
+`,Ap=`version: 1.0
 
 // NavScreen Carousel — 7 feature highlight slides
 // Controlled by currentSlide parameter, switched via setParameter() in NavScreen.hx
@@ -12047,7 +12101,7 @@ paths {
   @(currentSlide => 5) bitmap(generated(color(10, 10, #7fdbda))): 188, 250
   @(currentSlide => 6) bitmap(generated(color(10, 10, #7fdbda))): 206, 250
 }
-`,B1=`version: 1.0
+`,Bp=`version: 1.0
 
 // NavScreen layout — positions, info panel, control buttons
 // Carousel visual and particles are built separately, positioned via layouts
@@ -12165,7 +12219,7 @@ layouts {
     placeholder(generated(cross(26, 22, #FF0000)), builderParameter("playBtn")): 70, 286
     placeholder(generated(cross(26, 22, #FF0000)), builderParameter("nextBtn")): 100, 286
 }
-`,z1=`version: 1.0
+`,zp=`version: 1.0
 
 // Radio Button Styles Builder
 // #radio    - Small radio button (ui atlas: RadioButton_off/on_*)
@@ -12207,7 +12261,7 @@ layouts {
         text(m6x11, callback("label", $index), 0xffffffff, left, 120): 24,4
     }
 }
-`,L1=`version: 1.0
+`,Lp=`version: 1.0
 
       #main palette {
       #1a1a1a  #2c5f7c  #4a90a4  #7fdbda  #ff7f50  #ff4444  #4caf50  #ffeb3b  #ffffff  #666666  #b0b0b0  #000000
@@ -12645,7 +12699,7 @@ layouts {
     @(placeholder=>true) text(dd, $placeholderText, #888888): 6, 6
 
     #textArea point: 6, 6
-}`,D1=`sheet: crew2
+}`,Dp=`sheet: crew2
 allowedExtraPoints: ["point", "text"]
 center: 64,64
 fps: 10
@@ -12715,7 +12769,7 @@ animation dir5 {
         text: -25, -60
     }
 }
-`,I1=`sheet: crew2
+`,Ip=`sheet: crew2
 center: 32,48
 
 animation outline-blink {
@@ -12750,7 +12804,7 @@ animation brightness-blink {
         sheet: "marine_r_idle"
     }
 }
-`,N1=`sheet: crew2
+`,Np=`sheet: crew2
 allowedExtraPoints: [fire, targeting]
 states: direction(l, r)
 center: 32,48
@@ -12878,7 +12932,7 @@ animation dodge {
         sheet: "marine_\${direction}_dodging_\${direction}" frames: 0..3
     }
 }
-`,O1=`// A layered .anim for the tests: the marine's own frames stand in for a body, a hat and a glow.
+`,Op=`// A layered .anim for the tests: the marine's own frames stand in for a body, a hat and a glow.
 sheet: crew2
 states: direction(l, r), hat(none, cap), glow(off, on)
 layers: body, hat, glow
@@ -12897,7 +12951,7 @@ animation pose {
     layer hat @(hat != none) { sheet: "marine_\${direction}_dead" }
     layer glow @(glow => on) { sheet: "marine_\${direction}_standing" blend: add }
 }
-`,W1=`sheet: crew2
+`,Wp=`sheet: crew2
 allowedExtraPoints: ["line_TR", "line_BR", "line_TL", "line_BL"]
 states: direction(l, r)
 center: 32,48
@@ -12931,7 +12985,7 @@ animation idle_1 {
         sheet: "shield_\${direction}_layer1"
     }
 }
-`,H1=`sheet: crew2
+`,Hp=`sheet: crew2
 center: 32,48
 
 animation explode {
@@ -12971,7 +13025,7 @@ animation destroyed {
         sheet: "Turret_Destroyed_SW"
     }
 }
-`,M1=Object.assign({"../public/assets/buttons.manim":qu,"../public/assets/checkbox.manim":Qu,"../public/assets/demo-common.manim":Yu,"../public/assets/demos/advanced/conditionals.manim":Xu,"../public/assets/demos/advanced/expressions.manim":Ku,"../public/assets/demos/advanced/feature-showcase.manim":Zu,"../public/assets/demos/advanced/incremental.manim":Ju,"../public/assets/demos/advanced/interactives.manim":ep,"../public/assets/demos/advanced/loadout-lab.manim":np,"../public/assets/demos/advanced/macro-performance.manim":tp,"../public/assets/demos/advanced/settings.manim":ap,"../public/assets/demos/animation/anim-layers.manim":rp,"../public/assets/demos/animation/anim-path.manim":ip,"../public/assets/demos/animation/color-picker-dialog.manim":op,"../public/assets/demos/animation/curves.manim":lp,"../public/assets/demos/animation/filters.manim":sp,"../public/assets/demos/animation/floating-text.manim":dp,"../public/assets/demos/animation/particles-basics.manim":cp,"../public/assets/demos/animation/particles-bounds.manim":up,"../public/assets/demos/animation/particles-colors.manim":pp,"../public/assets/demos/animation/particles-demo.manim":fp,"../public/assets/demos/animation/particles-motion.manim":mp,"../public/assets/demos/animation/particles-paths.manim":hp,"../public/assets/demos/animation/particles-subemitters.manim":gp,"../public/assets/demos/animation/particles.manim":xp,"../public/assets/demos/animation/paths.manim":bp,"../public/assets/demos/animation/screen-shake.manim":vp,"../public/assets/demos/animation/state-anim-filters.manim":wp,"../public/assets/demos/animation/state-anim-gallery.manim":yp,"../public/assets/demos/animation/state-anim-interactive.manim":_p,"../public/assets/demos/animation/state-anim-points.manim":Sp,"../public/assets/demos/animation/state-anim.manim":kp,"../public/assets/demos/animation/transitions.manim":Fp,"../public/assets/demos/gamelike/autotile.manim":Cp,"../public/assets/demos/gamelike/battle-hud.manim":$p,"../public/assets/demos/gamelike/card-hand.manim":Pp,"../public/assets/demos/gamelike/card-states.manim":Tp,"../public/assets/demos/gamelike/cards-demo.manim":Rp,"../public/assets/demos/gamelike/character-sheet.manim":Ep,"../public/assets/demos/gamelike/dialogue.manim":Ap,"../public/assets/demos/gamelike/grid-demo.manim":Bp,"../public/assets/demos/gamelike/inventory.manim":zp,"../public/assets/demos/gamelike/project-list.manim":Lp,"../public/assets/demos/gamelike/skill-tree.manim":Dp,"../public/assets/demos/gamelike/sound.manim":Ip,"../public/assets/demos/gamelike/status-effects.manim":Np,"../public/assets/demos/gamelike/tile-heights.manim":Op,"../public/assets/demos/gamelike/tile-layers.manim":Wp,"../public/assets/demos/gamelike/tile-walk.manim":Hp,"../public/assets/demos/gamelike/tile3d/flat-faces.manim":Mp,"../public/assets/demos/gamelike/tile3d/flat-lift12.manim":jp,"../public/assets/demos/gamelike/tile3d/flat-offset.manim":Vp,"../public/assets/demos/gamelike/tile3d/flat.manim":Gp,"../public/assets/demos/gamelike/tile3d/iso-faces.manim":Up,"../public/assets/demos/gamelike/tile3d/iso-lift16.manim":qp,"../public/assets/demos/gamelike/tile3d/iso-offset.manim":Qp,"../public/assets/demos/gamelike/tile3d/iso.manim":Yp,"../public/assets/demos/gamelike/tile3d/pointy-faces.manim":Xp,"../public/assets/demos/gamelike/tile3d/pointy-lift4.manim":Kp,"../public/assets/demos/gamelike/tile3d/pointy-offset.manim":Zp,"../public/assets/demos/gamelike/tile3d/pointy.manim":Jp,"../public/assets/demos/gamelike/tile3d/square.manim":e1,"../public/assets/demos/gamelike/tilemap-fill.manim":n1,"../public/assets/demos/gamelike/tilemap-grids.manim":t1,"../public/assets/demos/gamelike/tilemap.manim":a1,"../public/assets/demos/gamelike/tiles-3d.manim":r1,"../public/assets/demos/graphics/bitmaps-atlas.manim":i1,"../public/assets/demos/graphics/ninepatch.manim":o1,"../public/assets/demos/graphics/pixels-graphics.manim":l1,"../public/assets/demos/graphics/rich-text-autofit.manim":s1,"../public/assets/demos/graphics/rich-text.manim":d1,"../public/assets/demos/graphics/text-centring.manim":c1,"../public/assets/demos/graphics/text-fonts.manim":u1,"../public/assets/demos/layout/combo-states.manim":p1,"../public/assets/demos/layout/dynamic-refs.manim":f1,"../public/assets/demos/layout/flow-layout.manim":m1,"../public/assets/demos/layout/repeatable.manim":h1,"../public/assets/demos/layout/slots.manim":g1,"../public/assets/demos/layout/static-refs.manim":x1,"../public/assets/demos/ui/buttons-demo.manim":b1,"../public/assets/demos/ui/checkboxes-demo.manim":v1,"../public/assets/demos/ui/cursors.manim":w1,"../public/assets/demos/ui/dialogs.manim":y1,"../public/assets/demos/ui/draggable.manim":_1,"../public/assets/demos/ui/dropdowns.manim":S1,"../public/assets/demos/ui/progress-bar.manim":k1,"../public/assets/demos/ui/radio.manim":F1,"../public/assets/demos/ui/radios-demo.manim":C1,"../public/assets/demos/ui/scrollable-list.manim":$1,"../public/assets/demos/ui/sliders.manim":P1,"../public/assets/demos/ui/tabs-demo.manim":T1,"../public/assets/demos/ui/textinput-demo.manim":R1,"../public/assets/demos/ui/tooltips-panels.manim":E1,"../public/assets/nav-carousel.manim":A1,"../public/assets/nav-screen.manim":B1,"../public/assets/radio.manim":z1,"../public/assets/std.manim":L1}),j1=Object.assign({"../public/assets/arrows.anim":D1,"../public/assets/marine-blink.anim":I1,"../public/assets/marine.anim":N1,"../public/assets/marineLayers.anim":O1,"../public/assets/shield.anim":W1,"../public/assets/turret.anim":H1}),V1=Object.fromEntries([...Object.entries(M1).map(([e,n])=>[e.replace("../public/assets/",""),n]),...Object.entries(j1).map(([e,n])=>[e.replace("../public/assets/",""),n])]),ka=e=>V1[e]||null,Qi=[{name:"Advanced Features",screens:[{name:"featureShowcase",displayName:"Feature Showcase",category:"Advanced Features",manimFile:"demos/advanced/feature-showcase.manim"},{name:"incremental",displayName:"Incremental",category:"Advanced Features",manimFile:"demos/advanced/incremental.manim"},{name:"interactives",displayName:"Interactives",category:"Advanced Features",manimFile:"demos/advanced/interactives.manim"},{name:"conditionals",displayName:"Conditionals",category:"Advanced Features",manimFile:"demos/advanced/conditionals.manim"},{name:"expressions",displayName:"Expressions",category:"Advanced Features",manimFile:"demos/advanced/expressions.manim"},{name:"settings",displayName:"Settings",category:"Advanced Features",manimFile:"demos/advanced/settings.manim"},{name:"macroPerformance",displayName:"Macro Performance",category:"Advanced Features",manimFile:"demos/advanced/macro-performance.manim"},{name:"loadoutRuntime",displayName:"Loadout Lab (runtime)",category:"Advanced Features",manimFile:"demos/advanced/loadout-lab.manim"},{name:"loadoutCodegen",displayName:"Loadout Lab (codegen)",category:"Advanced Features",manimFile:"demos/advanced/loadout-lab.manim"}]},{name:"UI Components",screens:[{name:"buttons",displayName:"Buttons",category:"UI Components",manimFile:"demos/ui/buttons-demo.manim"},{name:"checkboxes",displayName:"Checkboxes",category:"UI Components",manimFile:"demos/ui/checkboxes-demo.manim"},{name:"sliders",displayName:"Sliders",category:"UI Components",manimFile:"demos/ui/sliders.manim"},{name:"dropdowns",displayName:"Dropdowns",category:"UI Components",manimFile:"demos/ui/dropdowns.manim"},{name:"scrollableList",displayName:"Scrollable List",category:"UI Components",manimFile:"demos/ui/scrollable-list.manim"},{name:"radio",displayName:"Radio Buttons",category:"UI Components",manimFile:"demos/ui/radios-demo.manim"},{name:"progressBar",displayName:"Progress Bars",category:"UI Components",manimFile:"demos/ui/progress-bar.manim"},{name:"cursors",displayName:"Cursors",category:"UI Components",manimFile:"demos/ui/cursors.manim"},{name:"draggable",displayName:"Draggable",category:"UI Components",manimFile:"demos/ui/draggable.manim"},{name:"dialogs",displayName:"Dialogs",category:"UI Components",manimFile:"demos/ui/dialogs.manim"},{name:"tabs",displayName:"Tabs",category:"UI Components",manimFile:"demos/ui/tabs-demo.manim"},{name:"textInput",displayName:"Text Input",category:"UI Components",manimFile:"demos/ui/textinput-demo.manim"},{name:"tooltipsPanels",displayName:"Tooltips & Panels",category:"UI Components",manimFile:"demos/ui/tooltips-panels.manim"}]},{name:"Layout & Composition",screens:[{name:"staticRefs",displayName:"Static Refs",category:"Layout & Composition",manimFile:"demos/layout/static-refs.manim"},{name:"dynamicRefs",displayName:"Dynamic Refs",category:"Layout & Composition",manimFile:"demos/layout/dynamic-refs.manim"},{name:"flowLayout",displayName:"Flow Layout",category:"Layout & Composition",manimFile:"demos/layout/flow-layout.manim"},{name:"repeatable",displayName:"Repeatable",category:"Layout & Composition",manimFile:"demos/layout/repeatable.manim"},{name:"slots",displayName:"Slots",category:"Layout & Composition",manimFile:"demos/layout/slots.manim"},{name:"comboStates",displayName:"Combo States",category:"Layout & Composition",manimFile:"demos/layout/combo-states.manim"}]},{name:"Graphics & Rendering",screens:[{name:"bitmapsAtlas",displayName:"Bitmaps & Atlas",category:"Graphics & Rendering",manimFile:"demos/graphics/bitmaps-atlas.manim"},{name:"ninepatch",displayName:"Ninepatch",category:"Graphics & Rendering",manimFile:"demos/graphics/ninepatch.manim"},{name:"textFonts",displayName:"Text & Fonts",category:"Graphics & Rendering",manimFile:"demos/graphics/text-fonts.manim"},{name:"textCentring",displayName:"Text Centring",category:"Graphics & Rendering",manimFile:"demos/graphics/text-centring.manim"},{name:"richText",displayName:"Rich Text",category:"Graphics & Rendering",manimFile:"demos/graphics/rich-text.manim"},{name:"richTextAutofit",displayName:"Rich Text AutoFit",category:"Graphics & Rendering",manimFile:"demos/graphics/rich-text-autofit.manim"},{name:"pixelsGraphics",displayName:"Pixels & Graphics",category:"Graphics & Rendering",manimFile:"demos/graphics/pixels-graphics.manim"}]},{name:"Animation & Effects",screens:[{name:"stateAnim",displayName:"State Animations",category:"Animation & Effects",manimFile:"demos/animation/state-anim.manim"},{name:"animLayers",displayName:"Layers in .anim",category:"Animation & Effects",manimFile:"demos/animation/anim-layers.manim"},{name:"particles",displayName:"Particles",category:"Animation & Effects",manimFile:"demos/animation/particles-basics.manim"},{name:"paths",displayName:"Paths",category:"Animation & Effects",manimFile:"demos/animation/paths.manim"},{name:"curves",displayName:"Curves",category:"Animation & Effects",manimFile:"demos/animation/curves.manim"},{name:"animPath",displayName:"Anim Paths",category:"Animation & Effects",manimFile:"demos/animation/anim-path.manim"},{name:"filters",displayName:"Filters",category:"Animation & Effects",manimFile:"demos/animation/filters.manim"},{name:"floatingText",displayName:"Floating Text",category:"Animation & Effects",manimFile:"demos/animation/floating-text.manim"},{name:"screenShake",displayName:"Screen Shake",category:"Animation & Effects",manimFile:"demos/animation/screen-shake.manim"},{name:"transitions",displayName:"Transitions",category:"Animation & Effects",manimFile:"demos/animation/transitions.manim"}]},{name:"Game-Like Demos",screens:[{name:"inventory",displayName:"Inventory Grid",category:"Game-Like Demos",manimFile:"demos/gamelike/inventory.manim"},{name:"characterSheet",displayName:"Character Sheet",category:"Game-Like Demos",manimFile:"demos/gamelike/character-sheet.manim"},{name:"autotile",displayName:"Autotile Lab",category:"Game-Like Demos",manimFile:"demos/gamelike/autotile.manim"},{name:"tilemap",displayName:"Tile Map",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap.manim"},{name:"tilemapFill",displayName:"Tile Fill",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap-fill.manim"},{name:"tilemapGrids",displayName:"Iso & Hex Maps",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap-grids.manim"},{name:"tileHeights",displayName:"Tile Heights",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-heights.manim"},{name:"tileLayers",displayName:"Tile Layers",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-layers.manim"},{name:"tileWalk",displayName:"Tile Walk",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-walk.manim"},{name:"tiles3d",displayName:"Tiles from 3D",category:"Game-Like Demos",manimFile:"demos/gamelike/tiles-3d.manim"},{name:"battleHud",displayName:"Battle HUD",category:"Game-Like Demos",manimFile:"demos/gamelike/battle-hud.manim"},{name:"skillTree",displayName:"Skill Tree",category:"Game-Like Demos",manimFile:"demos/gamelike/skill-tree.manim"},{name:"dialogue",displayName:"Dialogue Box",category:"Game-Like Demos",manimFile:"demos/gamelike/dialogue.manim"},{name:"statusEffects",displayName:"Status Effects",category:"Game-Like Demos",manimFile:"demos/gamelike/status-effects.manim"},{name:"cards",displayName:"Cards",category:"Game-Like Demos",manimFile:"demos/gamelike/cards-demo.manim"},{name:"gridComponent",displayName:"Grid Component",category:"Game-Like Demos",manimFile:"demos/gamelike/grid-demo.manim"},{name:"projectList",displayName:"Project List",category:"Game-Like Demos",manimFile:"demos/gamelike/project-list.manim"},{name:"sound",displayName:"Sound",category:"Game-Like Demos",manimFile:"demos/gamelike/sound.manim"}]}];class G1{constructor(){tn(this,"mainApp",null);tn(this,"currentScreen",null);this.setupFileLoader(),this.waitForMainApp()}setupFileLoader(){var t;const n=((t=window.location)==null?void 0:t.href)||"";window.FileLoader={baseUrl:n,resolveUrl:a=>{if(a.startsWith("http")||a.startsWith("//")||a.startsWith("file://"))return a;try{return new URL(a,n).href}catch{return n+a}},load:a=>this.loadFile(a),stringToArrayBuffer:this.stringToArrayBuffer}}waitForMainApp(){var t;const n=(t=window.PlaygroundMain)==null?void 0:t.instance;n&&n.screenManager?(this.mainApp=n,this.currentScreen&&this.currentScreen!=="nav"&&this.switchScreen(this.currentScreen)):setTimeout(()=>this.waitForMainApp(),100)}stringToArrayBuffer(n){return new TextEncoder().encode(n).buffer}loadFile(n){const t=this.findFileContent(n);if(t)return this.stringToArrayBuffer(t);const a=new XMLHttpRequest;return a.open("GET",n,!1),a.overrideMimeType("text/plain; charset=x-user-defined"),a.send(),a.status===200?this.binaryStringToArrayBuffer(a.responseText):new ArrayBuffer(0)}binaryStringToArrayBuffer(n){const t=new Uint8Array(n.length);for(let a=0;a<n.length;a++)t[a]=n.charCodeAt(a)&255;return t.buffer}findFileContent(n){const t=n.split("?")[0].split("#")[0];let a=ka(t);if(a)return a;const r=t.indexOf("/assets/");if(r>=0&&(a=ka(t.substring(r+8)),a))return a;const i=t.split("/"),o=i[i.length-1];return o&&(a=ka(o),a)?a:null}switchScreen(n){var t;if(this.currentScreen=n,(t=window.PlaygroundMain)!=null&&t.instance)try{return window.PlaygroundMain.instance.navigateTo(n),{success:!0,error:null,file:null,line:null,col:null}}catch(a){return console.error("Failed to switch screen:",a),null}return null}getSourceForScreen(n){for(const t of Qi){const a=t.screens.find(r=>r.name===n);if(a)return ka(a.manimFile)}return null}dispose(){this.mainApp&&typeof this.mainApp.dispose=="function"&&this.mainApp.dispose()}}function U1({currentScreen:e,onScreenSelect:n,collapsed:t,onToggleCollapse:a}){const[r,i]=be.useState(new Set(Qi.map(l=>l.name))),o=l=>{i(c=>{const f=new Set(c);return f.has(l)?f.delete(l):f.add(l),f})};return t?z.jsx("div",{className:"w-10 bg-gray-800 border-r border-gray-700 flex flex-col items-center pt-3",children:z.jsx("button",{onClick:a,className:"text-gray-400 hover:text-white text-xs p-1",title:"Expand sidebar",children:"»"})}):z.jsxs("div",{className:"w-[250px] bg-gray-800 border-r border-gray-700 flex flex-col h-full",children:[z.jsxs("div",{className:"px-4 py-3 border-b border-gray-700 flex items-center justify-between",children:[z.jsx("button",{onClick:()=>n("nav"),className:"text-base font-bold text-gray-100 hover:text-blue-300 transition-colors",children:"Demos"}),z.jsx("button",{onClick:a,className:"text-gray-400 hover:text-white text-sm px-2 py-1",title:"Collapse sidebar",children:"«"})]}),z.jsx("div",{className:"flex-1 overflow-y-auto scrollable p-2",children:Qi.map(l=>z.jsxs("div",{className:"mb-1",children:[z.jsxs("button",{onClick:()=>o(l.name),className:"w-full text-left px-2 py-1.5 text-sm font-medium text-gray-400 hover:text-gray-200 flex items-center",children:[z.jsx("span",{className:"mr-1.5 text-[10px]",children:r.has(l.name)?"▾":"▸"}),l.name]}),r.has(l.name)&&z.jsx("div",{className:"ml-6",children:l.screens.map(c=>z.jsx("button",{onClick:()=>n(c.name),className:`w-full text-left px-3 py-1 text-xs rounded transition-colors ${e===c.name?"bg-blue-600 text-white":"text-gray-300 hover:bg-gray-700"}`,children:c.displayName},c.name))})]},l.name))})]})}var md={exports:{}};(function(e){var n=typeof window<"u"?window:typeof WorkerGlobalScope<"u"&&self instanceof WorkerGlobalScope?self:{};/**
+`,Mp=Object.assign({"../public/assets/buttons.manim":qu,"../public/assets/checkbox.manim":Qu,"../public/assets/demo-common.manim":Yu,"../public/assets/demos/advanced/conditionals.manim":Xu,"../public/assets/demos/advanced/expressions.manim":Ku,"../public/assets/demos/advanced/feature-showcase.manim":Zu,"../public/assets/demos/advanced/incremental.manim":Ju,"../public/assets/demos/advanced/interactives.manim":e1,"../public/assets/demos/advanced/loadout-lab.manim":n1,"../public/assets/demos/advanced/macro-performance.manim":t1,"../public/assets/demos/advanced/settings.manim":a1,"../public/assets/demos/animation/anim-layers.manim":r1,"../public/assets/demos/animation/anim-path.manim":i1,"../public/assets/demos/animation/color-picker-dialog.manim":o1,"../public/assets/demos/animation/curves.manim":l1,"../public/assets/demos/animation/filters.manim":s1,"../public/assets/demos/animation/floating-text.manim":d1,"../public/assets/demos/animation/particles-basics.manim":c1,"../public/assets/demos/animation/particles-bounds.manim":u1,"../public/assets/demos/animation/particles-colors.manim":p1,"../public/assets/demos/animation/particles-demo.manim":f1,"../public/assets/demos/animation/particles-motion.manim":m1,"../public/assets/demos/animation/particles-paths.manim":h1,"../public/assets/demos/animation/particles-subemitters.manim":g1,"../public/assets/demos/animation/particles.manim":x1,"../public/assets/demos/animation/paths.manim":b1,"../public/assets/demos/animation/screen-shake.manim":v1,"../public/assets/demos/animation/state-anim-filters.manim":w1,"../public/assets/demos/animation/state-anim-gallery.manim":y1,"../public/assets/demos/animation/state-anim-interactive.manim":_1,"../public/assets/demos/animation/state-anim-points.manim":S1,"../public/assets/demos/animation/state-anim.manim":k1,"../public/assets/demos/animation/transitions.manim":F1,"../public/assets/demos/gamelike/autotile.manim":C1,"../public/assets/demos/gamelike/battle-hud.manim":$1,"../public/assets/demos/gamelike/card-hand.manim":P1,"../public/assets/demos/gamelike/card-states.manim":T1,"../public/assets/demos/gamelike/cards-demo.manim":R1,"../public/assets/demos/gamelike/character-sheet.manim":E1,"../public/assets/demos/gamelike/dialogue.manim":A1,"../public/assets/demos/gamelike/grid-demo.manim":B1,"../public/assets/demos/gamelike/inventory.manim":z1,"../public/assets/demos/gamelike/project-list.manim":L1,"../public/assets/demos/gamelike/skill-tree.manim":D1,"../public/assets/demos/gamelike/sound.manim":I1,"../public/assets/demos/gamelike/status-effects.manim":N1,"../public/assets/demos/gamelike/tile-heights.manim":O1,"../public/assets/demos/gamelike/tile-layers.manim":W1,"../public/assets/demos/gamelike/tile-walk.manim":H1,"../public/assets/demos/gamelike/tile3d/flat-faces.manim":M1,"../public/assets/demos/gamelike/tile3d/flat-lift12.manim":j1,"../public/assets/demos/gamelike/tile3d/flat-offset.manim":V1,"../public/assets/demos/gamelike/tile3d/flat.manim":G1,"../public/assets/demos/gamelike/tile3d/iso-faces.manim":U1,"../public/assets/demos/gamelike/tile3d/iso-lift16.manim":q1,"../public/assets/demos/gamelike/tile3d/iso-offset.manim":Q1,"../public/assets/demos/gamelike/tile3d/iso.manim":Y1,"../public/assets/demos/gamelike/tile3d/pointy-faces.manim":X1,"../public/assets/demos/gamelike/tile3d/pointy-lift4.manim":K1,"../public/assets/demos/gamelike/tile3d/pointy-offset.manim":Z1,"../public/assets/demos/gamelike/tile3d/pointy.manim":J1,"../public/assets/demos/gamelike/tile3d/square.manim":ep,"../public/assets/demos/gamelike/tilemap-fill.manim":np,"../public/assets/demos/gamelike/tilemap-grids.manim":tp,"../public/assets/demos/gamelike/tilemap.manim":ap,"../public/assets/demos/gamelike/tiles-3d.manim":rp,"../public/assets/demos/graphics/bitmaps-atlas.manim":ip,"../public/assets/demos/graphics/ninepatch.manim":op,"../public/assets/demos/graphics/pixels-graphics.manim":lp,"../public/assets/demos/graphics/rich-text-autofit.manim":sp,"../public/assets/demos/graphics/rich-text.manim":dp,"../public/assets/demos/graphics/text-centring.manim":cp,"../public/assets/demos/graphics/text-fonts.manim":up,"../public/assets/demos/layout/combo-states.manim":pp,"../public/assets/demos/layout/dynamic-refs.manim":fp,"../public/assets/demos/layout/flow-layout.manim":mp,"../public/assets/demos/layout/repeatable.manim":hp,"../public/assets/demos/layout/slots.manim":gp,"../public/assets/demos/layout/static-refs.manim":xp,"../public/assets/demos/ui/buttons-demo.manim":bp,"../public/assets/demos/ui/checkboxes-demo.manim":vp,"../public/assets/demos/ui/cursors.manim":wp,"../public/assets/demos/ui/dialogs.manim":yp,"../public/assets/demos/ui/draggable.manim":_p,"../public/assets/demos/ui/dropdowns.manim":Sp,"../public/assets/demos/ui/progress-bar.manim":kp,"../public/assets/demos/ui/radio.manim":Fp,"../public/assets/demos/ui/radios-demo.manim":Cp,"../public/assets/demos/ui/scrollable-list.manim":$p,"../public/assets/demos/ui/sliders.manim":Pp,"../public/assets/demos/ui/tabs-demo.manim":Tp,"../public/assets/demos/ui/textinput-demo.manim":Rp,"../public/assets/demos/ui/tooltips-panels.manim":Ep,"../public/assets/nav-carousel.manim":Ap,"../public/assets/nav-screen.manim":Bp,"../public/assets/radio.manim":zp,"../public/assets/std.manim":Lp}),jp=Object.assign({"../public/assets/arrows.anim":Dp,"../public/assets/marine-blink.anim":Ip,"../public/assets/marine.anim":Np,"../public/assets/marineLayers.anim":Op,"../public/assets/shield.anim":Wp,"../public/assets/turret.anim":Hp}),Vp=Object.fromEntries([...Object.entries(Mp).map(([e,n])=>[e.replace("../public/assets/",""),n]),...Object.entries(jp).map(([e,n])=>[e.replace("../public/assets/",""),n])]),ka=e=>Vp[e]||null,Qi=[{name:"Advanced Features",screens:[{name:"featureShowcase",displayName:"Feature Showcase",category:"Advanced Features",manimFile:"demos/advanced/feature-showcase.manim"},{name:"incremental",displayName:"Incremental",category:"Advanced Features",manimFile:"demos/advanced/incremental.manim"},{name:"interactives",displayName:"Interactives",category:"Advanced Features",manimFile:"demos/advanced/interactives.manim"},{name:"conditionals",displayName:"Conditionals",category:"Advanced Features",manimFile:"demos/advanced/conditionals.manim"},{name:"expressions",displayName:"Expressions",category:"Advanced Features",manimFile:"demos/advanced/expressions.manim"},{name:"settings",displayName:"Settings",category:"Advanced Features",manimFile:"demos/advanced/settings.manim"},{name:"macroPerformance",displayName:"Macro Performance",category:"Advanced Features",manimFile:"demos/advanced/macro-performance.manim"},{name:"loadoutRuntime",displayName:"Loadout Lab (runtime)",category:"Advanced Features",manimFile:"demos/advanced/loadout-lab.manim"},{name:"loadoutCodegen",displayName:"Loadout Lab (codegen)",category:"Advanced Features",manimFile:"demos/advanced/loadout-lab.manim"}]},{name:"UI Components",screens:[{name:"buttons",displayName:"Buttons",category:"UI Components",manimFile:"demos/ui/buttons-demo.manim"},{name:"checkboxes",displayName:"Checkboxes",category:"UI Components",manimFile:"demos/ui/checkboxes-demo.manim"},{name:"sliders",displayName:"Sliders",category:"UI Components",manimFile:"demos/ui/sliders.manim"},{name:"dropdowns",displayName:"Dropdowns",category:"UI Components",manimFile:"demos/ui/dropdowns.manim"},{name:"scrollableList",displayName:"Scrollable List",category:"UI Components",manimFile:"demos/ui/scrollable-list.manim"},{name:"radio",displayName:"Radio Buttons",category:"UI Components",manimFile:"demos/ui/radios-demo.manim"},{name:"progressBar",displayName:"Progress Bars",category:"UI Components",manimFile:"demos/ui/progress-bar.manim"},{name:"cursors",displayName:"Cursors",category:"UI Components",manimFile:"demos/ui/cursors.manim"},{name:"draggable",displayName:"Draggable",category:"UI Components",manimFile:"demos/ui/draggable.manim"},{name:"dialogs",displayName:"Dialogs",category:"UI Components",manimFile:"demos/ui/dialogs.manim"},{name:"tabs",displayName:"Tabs",category:"UI Components",manimFile:"demos/ui/tabs-demo.manim"},{name:"textInput",displayName:"Text Input",category:"UI Components",manimFile:"demos/ui/textinput-demo.manim"},{name:"tooltipsPanels",displayName:"Tooltips & Panels",category:"UI Components",manimFile:"demos/ui/tooltips-panels.manim"}]},{name:"Layout & Composition",screens:[{name:"staticRefs",displayName:"Static Refs",category:"Layout & Composition",manimFile:"demos/layout/static-refs.manim"},{name:"dynamicRefs",displayName:"Dynamic Refs",category:"Layout & Composition",manimFile:"demos/layout/dynamic-refs.manim"},{name:"flowLayout",displayName:"Flow Layout",category:"Layout & Composition",manimFile:"demos/layout/flow-layout.manim"},{name:"repeatable",displayName:"Repeatable",category:"Layout & Composition",manimFile:"demos/layout/repeatable.manim"},{name:"slots",displayName:"Slots",category:"Layout & Composition",manimFile:"demos/layout/slots.manim"},{name:"comboStates",displayName:"Combo States",category:"Layout & Composition",manimFile:"demos/layout/combo-states.manim"}]},{name:"Graphics & Rendering",screens:[{name:"bitmapsAtlas",displayName:"Bitmaps & Atlas",category:"Graphics & Rendering",manimFile:"demos/graphics/bitmaps-atlas.manim"},{name:"ninepatch",displayName:"Ninepatch",category:"Graphics & Rendering",manimFile:"demos/graphics/ninepatch.manim"},{name:"textFonts",displayName:"Text & Fonts",category:"Graphics & Rendering",manimFile:"demos/graphics/text-fonts.manim"},{name:"textCentring",displayName:"Text Centring",category:"Graphics & Rendering",manimFile:"demos/graphics/text-centring.manim"},{name:"richText",displayName:"Rich Text",category:"Graphics & Rendering",manimFile:"demos/graphics/rich-text.manim"},{name:"richTextAutofit",displayName:"Rich Text AutoFit",category:"Graphics & Rendering",manimFile:"demos/graphics/rich-text-autofit.manim"},{name:"pixelsGraphics",displayName:"Pixels & Graphics",category:"Graphics & Rendering",manimFile:"demos/graphics/pixels-graphics.manim"}]},{name:"Animation & Effects",screens:[{name:"stateAnim",displayName:"State Animations",category:"Animation & Effects",manimFile:"demos/animation/state-anim.manim"},{name:"animLayers",displayName:"Layers in .anim",category:"Animation & Effects",manimFile:"demos/animation/anim-layers.manim"},{name:"particles",displayName:"Particles",category:"Animation & Effects",manimFile:"demos/animation/particles-basics.manim"},{name:"paths",displayName:"Paths",category:"Animation & Effects",manimFile:"demos/animation/paths.manim"},{name:"curves",displayName:"Curves",category:"Animation & Effects",manimFile:"demos/animation/curves.manim"},{name:"animPath",displayName:"Anim Paths",category:"Animation & Effects",manimFile:"demos/animation/anim-path.manim"},{name:"filters",displayName:"Filters",category:"Animation & Effects",manimFile:"demos/animation/filters.manim"},{name:"floatingText",displayName:"Floating Text",category:"Animation & Effects",manimFile:"demos/animation/floating-text.manim"},{name:"screenShake",displayName:"Screen Shake",category:"Animation & Effects",manimFile:"demos/animation/screen-shake.manim"},{name:"transitions",displayName:"Transitions",category:"Animation & Effects",manimFile:"demos/animation/transitions.manim"}]},{name:"Game-Like Demos",screens:[{name:"inventory",displayName:"Inventory Grid",category:"Game-Like Demos",manimFile:"demos/gamelike/inventory.manim"},{name:"characterSheet",displayName:"Character Sheet",category:"Game-Like Demos",manimFile:"demos/gamelike/character-sheet.manim"},{name:"autotile",displayName:"Autotile Lab",category:"Game-Like Demos",manimFile:"demos/gamelike/autotile.manim"},{name:"tilemap",displayName:"Tile Map",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap.manim"},{name:"tilemapFill",displayName:"Tile Fill",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap-fill.manim"},{name:"tilemapGrids",displayName:"Iso & Hex Maps",category:"Game-Like Demos",manimFile:"demos/gamelike/tilemap-grids.manim"},{name:"tileHeights",displayName:"Tile Heights",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-heights.manim"},{name:"tileLayers",displayName:"Tile Layers",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-layers.manim"},{name:"tileWalk",displayName:"Tile Walk",category:"Game-Like Demos",manimFile:"demos/gamelike/tile-walk.manim"},{name:"tiles3d",displayName:"Tiles from 3D",category:"Game-Like Demos",manimFile:"demos/gamelike/tiles-3d.manim"},{name:"battleHud",displayName:"Battle HUD",category:"Game-Like Demos",manimFile:"demos/gamelike/battle-hud.manim"},{name:"skillTree",displayName:"Skill Tree",category:"Game-Like Demos",manimFile:"demos/gamelike/skill-tree.manim"},{name:"dialogue",displayName:"Dialogue Box",category:"Game-Like Demos",manimFile:"demos/gamelike/dialogue.manim"},{name:"statusEffects",displayName:"Status Effects",category:"Game-Like Demos",manimFile:"demos/gamelike/status-effects.manim"},{name:"cards",displayName:"Cards",category:"Game-Like Demos",manimFile:"demos/gamelike/cards-demo.manim"},{name:"gridComponent",displayName:"Grid Component",category:"Game-Like Demos",manimFile:"demos/gamelike/grid-demo.manim"},{name:"projectList",displayName:"Project List",category:"Game-Like Demos",manimFile:"demos/gamelike/project-list.manim"},{name:"sound",displayName:"Sound",category:"Game-Like Demos",manimFile:"demos/gamelike/sound.manim"}]}];class Gp{constructor(){tn(this,"mainApp",null);tn(this,"currentScreen",null);this.setupFileLoader(),this.waitForMainApp()}setupFileLoader(){var t;const n=((t=window.location)==null?void 0:t.href)||"";window.FileLoader={baseUrl:n,resolveUrl:a=>{if(a.startsWith("http")||a.startsWith("//")||a.startsWith("file://"))return a;try{return new URL(a,n).href}catch{return n+a}},load:a=>this.loadFile(a),stringToArrayBuffer:this.stringToArrayBuffer}}waitForMainApp(){var t;const n=(t=window.PlaygroundMain)==null?void 0:t.instance;n&&n.screenManager?(this.mainApp=n,this.currentScreen&&this.currentScreen!=="nav"&&this.switchScreen(this.currentScreen)):setTimeout(()=>this.waitForMainApp(),100)}stringToArrayBuffer(n){return new TextEncoder().encode(n).buffer}loadFile(n){const t=this.findFileContent(n);if(t)return this.stringToArrayBuffer(t);const a=new XMLHttpRequest;return a.open("GET",n,!1),a.overrideMimeType("text/plain; charset=x-user-defined"),a.send(),a.status===200?this.binaryStringToArrayBuffer(a.responseText):new ArrayBuffer(0)}binaryStringToArrayBuffer(n){const t=new Uint8Array(n.length);for(let a=0;a<n.length;a++)t[a]=n.charCodeAt(a)&255;return t.buffer}findFileContent(n){const t=n.split("?")[0].split("#")[0];let a=ka(t);if(a)return a;const r=t.indexOf("/assets/");if(r>=0&&(a=ka(t.substring(r+8)),a))return a;const i=t.split("/"),o=i[i.length-1];return o&&(a=ka(o),a)?a:null}switchScreen(n){var t;if(this.currentScreen=n,(t=window.PlaygroundMain)!=null&&t.instance)try{return window.PlaygroundMain.instance.navigateTo(n),{success:!0,error:null,file:null,line:null,col:null}}catch(a){return console.error("Failed to switch screen:",a),null}return null}getSourceForScreen(n){for(const t of Qi){const a=t.screens.find(r=>r.name===n);if(a)return ka(a.manimFile)}return null}dispose(){this.mainApp&&typeof this.mainApp.dispose=="function"&&this.mainApp.dispose()}}function Up({currentScreen:e,onScreenSelect:n,collapsed:t,onToggleCollapse:a}){const[r,i]=be.useState(new Set(Qi.map(l=>l.name))),o=l=>{i(c=>{const f=new Set(c);return f.has(l)?f.delete(l):f.add(l),f})};return t?z.jsx("div",{className:"w-10 bg-gray-800 border-r border-gray-700 flex flex-col items-center pt-3",children:z.jsx("button",{onClick:a,className:"text-gray-400 hover:text-white text-xs p-1",title:"Expand sidebar",children:"»"})}):z.jsxs("div",{className:"w-[250px] bg-gray-800 border-r border-gray-700 flex flex-col h-full",children:[z.jsxs("div",{className:"px-4 py-3 border-b border-gray-700 flex items-center justify-between",children:[z.jsx("button",{onClick:()=>n("nav"),className:"text-base font-bold text-gray-100 hover:text-blue-300 transition-colors",children:"Demos"}),z.jsx("button",{onClick:a,className:"text-gray-400 hover:text-white text-sm px-2 py-1",title:"Collapse sidebar",children:"«"})]}),z.jsx("div",{className:"flex-1 overflow-y-auto scrollable p-2",children:Qi.map(l=>z.jsxs("div",{className:"mb-1",children:[z.jsxs("button",{onClick:()=>o(l.name),className:"w-full text-left px-2 py-1.5 text-sm font-medium text-gray-400 hover:text-gray-200 flex items-center",children:[z.jsx("span",{className:"mr-1.5 text-[10px]",children:r.has(l.name)?"▾":"▸"}),l.name]}),r.has(l.name)&&z.jsx("div",{className:"ml-6",children:l.screens.map(c=>z.jsx("button",{onClick:()=>n(c.name),className:`w-full text-left px-3 py-1 text-xs rounded transition-colors ${e===c.name?"bg-blue-600 text-white":"text-gray-300 hover:bg-gray-700"}`,children:c.displayName},c.name))})]},l.name))})]})}var md={exports:{}};(function(e){var n=typeof window<"u"?window:typeof WorkerGlobalScope<"u"&&self instanceof WorkerGlobalScope?self:{};/**
  * Prism: Lightweight, robust, elegant syntax highlighting
  *
  * @license MIT <https://opensource.org/licenses/MIT>
@@ -12979,5 +13033,5 @@ animation destroyed {
  * @namespace
  * @public
  */var t=function(a){var r=/(?:^|\s)lang(?:uage)?-([\w-]+)(?=\s|$)/i,i=0,o={},l={manual:a.Prism&&a.Prism.manual,disableWorkerMessageHandler:a.Prism&&a.Prism.disableWorkerMessageHandler,util:{encode:function s(d){return d instanceof c?new c(d.type,s(d.content),d.alias):Array.isArray(d)?d.map(s):d.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\u00a0/g," ")},type:function(s){return Object.prototype.toString.call(s).slice(8,-1)},objId:function(s){return s.__id||Object.defineProperty(s,"__id",{value:++i}),s.__id},clone:function s(d,p){p=p||{};var h,g;switch(l.util.type(d)){case"Object":if(g=l.util.objId(d),p[g])return p[g];h={},p[g]=h;for(var v in d)d.hasOwnProperty(v)&&(h[v]=s(d[v],p));return h;case"Array":return g=l.util.objId(d),p[g]?p[g]:(h=[],p[g]=h,d.forEach(function(w,C){h[C]=s(w,p)}),h);default:return d}},getLanguage:function(s){for(;s;){var d=r.exec(s.className);if(d)return d[1].toLowerCase();s=s.parentElement}return"none"},setLanguage:function(s,d){s.className=s.className.replace(RegExp(r,"gi"),""),s.classList.add("language-"+d)},currentScript:function(){if(typeof document>"u")return null;if(document.currentScript&&document.currentScript.tagName==="SCRIPT")return document.currentScript;try{throw new Error}catch(h){var s=(/at [^(\r\n]*\((.*):[^:]+:[^:]+\)$/i.exec(h.stack)||[])[1];if(s){var d=document.getElementsByTagName("script");for(var p in d)if(d[p].src==s)return d[p]}return null}},isActive:function(s,d,p){for(var h="no-"+d;s;){var g=s.classList;if(g.contains(d))return!0;if(g.contains(h))return!1;s=s.parentElement}return!!p}},languages:{plain:o,plaintext:o,text:o,txt:o,extend:function(s,d){var p=l.util.clone(l.languages[s]);for(var h in d)p[h]=d[h];return p},insertBefore:function(s,d,p,h){h=h||l.languages;var g=h[s],v={};for(var w in g)if(g.hasOwnProperty(w)){if(w==d)for(var C in p)p.hasOwnProperty(C)&&(v[C]=p[C]);p.hasOwnProperty(w)||(v[w]=g[w])}var T=h[s];return h[s]=v,l.languages.DFS(l.languages,function(L,ue){ue===T&&L!=s&&(this[L]=v)}),v},DFS:function s(d,p,h,g){g=g||{};var v=l.util.objId;for(var w in d)if(d.hasOwnProperty(w)){p.call(d,w,d[w],h||w);var C=d[w],T=l.util.type(C);T==="Object"&&!g[v(C)]?(g[v(C)]=!0,s(C,p,null,g)):T==="Array"&&!g[v(C)]&&(g[v(C)]=!0,s(C,p,w,g))}}},plugins:{},highlightAll:function(s,d){l.highlightAllUnder(document,s,d)},highlightAllUnder:function(s,d,p){var h={callback:p,container:s,selector:'code[class*="language-"], [class*="language-"] code, code[class*="lang-"], [class*="lang-"] code'};l.hooks.run("before-highlightall",h),h.elements=Array.prototype.slice.apply(h.container.querySelectorAll(h.selector)),l.hooks.run("before-all-elements-highlight",h);for(var g=0,v;v=h.elements[g++];)l.highlightElement(v,d===!0,h.callback)},highlightElement:function(s,d,p){var h=l.util.getLanguage(s),g=l.languages[h];l.util.setLanguage(s,h);var v=s.parentElement;v&&v.nodeName.toLowerCase()==="pre"&&l.util.setLanguage(v,h);var w=s.textContent,C={element:s,language:h,grammar:g,code:w};function T(ue){C.highlightedCode=ue,l.hooks.run("before-insert",C),C.element.innerHTML=C.highlightedCode,l.hooks.run("after-highlight",C),l.hooks.run("complete",C),p&&p.call(C.element)}if(l.hooks.run("before-sanity-check",C),v=C.element.parentElement,v&&v.nodeName.toLowerCase()==="pre"&&!v.hasAttribute("tabindex")&&v.setAttribute("tabindex","0"),!C.code){l.hooks.run("complete",C),p&&p.call(C.element);return}if(l.hooks.run("before-highlight",C),!C.grammar){T(l.util.encode(C.code));return}if(d&&a.Worker){var L=new Worker(l.filename);L.onmessage=function(ue){T(ue.data)},L.postMessage(JSON.stringify({language:C.language,code:C.code,immediateClose:!0}))}else T(l.highlight(C.code,C.grammar,C.language))},highlight:function(s,d,p){var h={code:s,grammar:d,language:p};if(l.hooks.run("before-tokenize",h),!h.grammar)throw new Error('The language "'+h.language+'" has no grammar.');return h.tokens=l.tokenize(h.code,h.grammar),l.hooks.run("after-tokenize",h),c.stringify(l.util.encode(h.tokens),h.language)},tokenize:function(s,d){var p=d.rest;if(p){for(var h in p)d[h]=p[h];delete d.rest}var g=new x;return m(g,g.head,s),b(s,g,d,g.head,0),S(g)},hooks:{all:{},add:function(s,d){var p=l.hooks.all;p[s]=p[s]||[],p[s].push(d)},run:function(s,d){var p=l.hooks.all[s];if(!(!p||!p.length))for(var h=0,g;g=p[h++];)g(d)}},Token:c};a.Prism=l;function c(s,d,p,h){this.type=s,this.content=d,this.alias=p,this.length=(h||"").length|0}c.stringify=function s(d,p){if(typeof d=="string")return d;if(Array.isArray(d)){var h="";return d.forEach(function(T){h+=s(T,p)}),h}var g={type:d.type,content:s(d.content,p),tag:"span",classes:["token",d.type],attributes:{},language:p},v=d.alias;v&&(Array.isArray(v)?Array.prototype.push.apply(g.classes,v):g.classes.push(v)),l.hooks.run("wrap",g);var w="";for(var C in g.attributes)w+=" "+C+'="'+(g.attributes[C]||"").replace(/"/g,"&quot;")+'"';return"<"+g.tag+' class="'+g.classes.join(" ")+'"'+w+">"+g.content+"</"+g.tag+">"};function f(s,d,p,h){s.lastIndex=d;var g=s.exec(p);if(g&&h&&g[1]){var v=g[1].length;g.index+=v,g[0]=g[0].slice(v)}return g}function b(s,d,p,h,g,v){for(var w in p)if(!(!p.hasOwnProperty(w)||!p[w])){var C=p[w];C=Array.isArray(C)?C:[C];for(var T=0;T<C.length;++T){if(v&&v.cause==w+","+T)return;var L=C[T],ue=L.inside,nn=!!L.lookbehind,ht=!!L.greedy,Sr=L.alias;if(ht&&!L.pattern.global){var gt=L.pattern.toString().match(/[imsuy]*$/)[0];L.pattern=RegExp(L.pattern.source,gt+"g")}for(var Nn=L.pattern||L,F=h.next,R=g;F!==d.tail&&!(v&&R>=v.reach);R+=F.value.length,F=F.next){var E=F.value;if(d.length>s.length)return;if(!(E instanceof c)){var N=1,D;if(ht){if(D=f(Nn,R,s,nn),!D||D.index>=s.length)break;var ke=D.index,On=D.index+D[0].length,te=R;for(te+=F.value.length;ke>=te;)F=F.next,te+=F.value.length;if(te-=F.value.length,R=te,F.value instanceof c)continue;for(var je=F;je!==d.tail&&(te<On||typeof je.value=="string");je=je.next)N++,te+=je.value.length;N--,E=s.slice(R,te),D.index-=R}else if(D=f(Nn,0,E,nn),!D)continue;var ke=D.index,Ve=D[0],kr=E.slice(0,ke),Uo=E.slice(ke+Ve.length),Fr=R+E.length;v&&Fr>v.reach&&(v.reach=Fr);var oa=F.prev;kr&&(oa=m(d,oa,kr),R+=kr.length),_(d,oa,N);var xd=new c(w,ue?l.tokenize(Ve,ue):Ve,Sr,Ve);if(F=m(d,oa,xd),Uo&&m(d,F,Uo),N>1){var Cr={cause:w+","+T,reach:Fr};b(s,d,p,F.prev,R,Cr),v&&Cr.reach>v.reach&&(v.reach=Cr.reach)}}}}}}function x(){var s={value:null,prev:null,next:null},d={value:null,prev:s,next:null};s.next=d,this.head=s,this.tail=d,this.length=0}function m(s,d,p){var h=d.next,g={value:p,prev:d,next:h};return d.next=g,h.prev=g,s.length++,g}function _(s,d,p){for(var h=d.next,g=0;g<p&&h!==s.tail;g++)h=h.next;d.next=h,h.prev=d,s.length-=g}function S(s){for(var d=[],p=s.head.next;p!==s.tail;)d.push(p.value),p=p.next;return d}if(!a.document)return a.addEventListener&&(l.disableWorkerMessageHandler||a.addEventListener("message",function(s){var d=JSON.parse(s.data),p=d.language,h=d.code,g=d.immediateClose;a.postMessage(l.highlight(h,l.languages[p],p)),g&&a.close()},!1)),l;var y=l.util.currentScript();y&&(l.filename=y.src,y.hasAttribute("data-manual")&&(l.manual=!0));function P(){l.manual||l.highlightAll()}if(!l.manual){var u=document.readyState;u==="loading"||u==="interactive"&&y&&y.defer?document.addEventListener("DOMContentLoaded",P):window.requestAnimationFrame?window.requestAnimationFrame(P):window.setTimeout(P,16)}return l}(n);e.exports&&(e.exports=t),typeof ei<"u"&&(ei.Prism=t),t.languages.markup={comment:{pattern:/<!--(?:(?!<!--)[\s\S])*?-->/,greedy:!0},prolog:{pattern:/<\?[\s\S]+?\?>/,greedy:!0},doctype:{pattern:/<!DOCTYPE(?:[^>"'[\]]|"[^"]*"|'[^']*')+(?:\[(?:[^<"'\]]|"[^"]*"|'[^']*'|<(?!!--)|<!--(?:[^-]|-(?!->))*-->)*\]\s*)?>/i,greedy:!0,inside:{"internal-subset":{pattern:/(^[^\[]*\[)[\s\S]+(?=\]>$)/,lookbehind:!0,greedy:!0,inside:null},string:{pattern:/"[^"]*"|'[^']*'/,greedy:!0},punctuation:/^<!|>$|[[\]]/,"doctype-tag":/^DOCTYPE/i,name:/[^\s<>'"]+/}},cdata:{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,greedy:!0},tag:{pattern:/<\/?(?!\d)[^\s>\/=$<%]+(?:\s(?:\s*[^\s>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))|(?=[\s/>])))+)?\s*\/?>/,greedy:!0,inside:{tag:{pattern:/^<\/?[^\s>\/]+/,inside:{punctuation:/^<\/?/,namespace:/^[^\s>\/:]+:/}},"special-attr":[],"attr-value":{pattern:/=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+)/,inside:{punctuation:[{pattern:/^=/,alias:"attr-equals"},{pattern:/^(\s*)["']|["']$/,lookbehind:!0}]}},punctuation:/\/?>/,"attr-name":{pattern:/[^\s>\/]+/,inside:{namespace:/^[^\s>\/:]+:/}}}},entity:[{pattern:/&[\da-z]{1,8};/i,alias:"named-entity"},/&#x?[\da-f]{1,8};/i]},t.languages.markup.tag.inside["attr-value"].inside.entity=t.languages.markup.entity,t.languages.markup.doctype.inside["internal-subset"].inside=t.languages.markup,t.hooks.add("wrap",function(a){a.type==="entity"&&(a.attributes.title=a.content.replace(/&amp;/,"&"))}),Object.defineProperty(t.languages.markup.tag,"addInlined",{value:function(r,i){var o={};o["language-"+i]={pattern:/(^<!\[CDATA\[)[\s\S]+?(?=\]\]>$)/i,lookbehind:!0,inside:t.languages[i]},o.cdata=/^<!\[CDATA\[|\]\]>$/i;var l={"included-cdata":{pattern:/<!\[CDATA\[[\s\S]*?\]\]>/i,inside:o}};l["language-"+i]={pattern:/[\s\S]+/,inside:t.languages[i]};var c={};c[r]={pattern:RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g,function(){return r}),"i"),lookbehind:!0,greedy:!0,inside:l},t.languages.insertBefore("markup","cdata",c)}}),Object.defineProperty(t.languages.markup.tag,"addAttribute",{value:function(a,r){t.languages.markup.tag.inside["special-attr"].push({pattern:RegExp(/(^|["'\s])/.source+"(?:"+a+")"+/\s*=\s*(?:"[^"]*"|'[^']*'|[^\s'">=]+(?=[\s>]))/.source,"i"),lookbehind:!0,inside:{"attr-name":/^[^\s=]+/,"attr-value":{pattern:/=[\s\S]+/,inside:{value:{pattern:/(^=\s*(["']|(?!["'])))\S[\s\S]*(?=\2$)/,lookbehind:!0,alias:[r,"language-"+r],inside:t.languages[r]},punctuation:[{pattern:/^=/,alias:"attr-equals"},/"|'/]}}}})}}),t.languages.html=t.languages.markup,t.languages.mathml=t.languages.markup,t.languages.svg=t.languages.markup,t.languages.xml=t.languages.extend("markup",{}),t.languages.ssml=t.languages.xml,t.languages.atom=t.languages.xml,t.languages.rss=t.languages.xml,function(a){var r=/(?:"(?:\\(?:\r\n|[\s\S])|[^"\\\r\n])*"|'(?:\\(?:\r\n|[\s\S])|[^'\\\r\n])*')/;a.languages.css={comment:/\/\*[\s\S]*?\*\//,atrule:{pattern:RegExp("@[\\w-](?:"+/[^;{\s"']|\s+(?!\s)/.source+"|"+r.source+")*?"+/(?:;|(?=\s*\{))/.source),inside:{rule:/^@[\w-]+/,"selector-function-argument":{pattern:/(\bselector\s*\(\s*(?![\s)]))(?:[^()\s]|\s+(?![\s)])|\((?:[^()]|\([^()]*\))*\))+(?=\s*\))/,lookbehind:!0,alias:"selector"},keyword:{pattern:/(^|[^\w-])(?:and|not|only|or)(?![\w-])/,lookbehind:!0}}},url:{pattern:RegExp("\\burl\\((?:"+r.source+"|"+/(?:[^\\\r\n()"']|\\[\s\S])*/.source+")\\)","i"),greedy:!0,inside:{function:/^url/i,punctuation:/^\(|\)$/,string:{pattern:RegExp("^"+r.source+"$"),alias:"url"}}},selector:{pattern:RegExp(`(^|[{}\\s])[^{}\\s](?:[^{};"'\\s]|\\s+(?![\\s{])|`+r.source+")*(?=\\s*\\{)"),lookbehind:!0},string:{pattern:r,greedy:!0},property:{pattern:/(^|[^-\w\xA0-\uFFFF])(?!\s)[-_a-z\xA0-\uFFFF](?:(?!\s)[-\w\xA0-\uFFFF])*(?=\s*:)/i,lookbehind:!0},important:/!important\b/i,function:{pattern:/(^|[^-a-z0-9])[-a-z0-9]+(?=\()/i,lookbehind:!0},punctuation:/[(){};:,]/},a.languages.css.atrule.inside.rest=a.languages.css;var i=a.languages.markup;i&&(i.tag.addInlined("style","css"),i.tag.addAttribute("style","css"))}(t),t.languages.clike={comment:[{pattern:/(^|[^\\])\/\*[\s\S]*?(?:\*\/|$)/,lookbehind:!0,greedy:!0},{pattern:/(^|[^\\:])\/\/.*/,lookbehind:!0,greedy:!0}],string:{pattern:/(["'])(?:\\(?:\r\n|[\s\S])|(?!\1)[^\\\r\n])*\1/,greedy:!0},"class-name":{pattern:/(\b(?:class|extends|implements|instanceof|interface|new|trait)\s+|\bcatch\s+\()[\w.\\]+/i,lookbehind:!0,inside:{punctuation:/[.\\]/}},keyword:/\b(?:break|catch|continue|do|else|finally|for|function|if|in|instanceof|new|null|return|throw|try|while)\b/,boolean:/\b(?:false|true)\b/,function:/\b\w+(?=\()/,number:/\b0x[\da-f]+\b|(?:\b\d+(?:\.\d*)?|\B\.\d+)(?:e[+-]?\d+)?/i,operator:/[<>]=?|[!=]=?=?|--?|\+\+?|&&?|\|\|?|[?*/~^%]/,punctuation:/[{}[\];(),.:]/},t.languages.javascript=t.languages.extend("clike",{"class-name":[t.languages.clike["class-name"],{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$A-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\.(?:constructor|prototype))/,lookbehind:!0}],keyword:[{pattern:/((?:^|\})\s*)catch\b/,lookbehind:!0},{pattern:/(^|[^.]|\.\.\.\s*)\b(?:as|assert(?=\s*\{)|async(?=\s*(?:function\b|\(|[$\w\xA0-\uFFFF]|$))|await|break|case|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally(?=\s*(?:\{|$))|for|from(?=\s*(?:['"]|$))|function|(?:get|set)(?=\s*(?:[#\[$\w\xA0-\uFFFF]|$))|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)\b/,lookbehind:!0}],function:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*(?:\.\s*(?:apply|bind|call)\s*)?\()/,number:{pattern:RegExp(/(^|[^\w$])/.source+"(?:"+(/NaN|Infinity/.source+"|"+/0[bB][01]+(?:_[01]+)*n?/.source+"|"+/0[oO][0-7]+(?:_[0-7]+)*n?/.source+"|"+/0[xX][\dA-Fa-f]+(?:_[\dA-Fa-f]+)*n?/.source+"|"+/\d+(?:_\d+)*n/.source+"|"+/(?:\d+(?:_\d+)*(?:\.(?:\d+(?:_\d+)*)?)?|\.\d+(?:_\d+)*)(?:[Ee][+-]?\d+(?:_\d+)*)?/.source)+")"+/(?![\w$])/.source),lookbehind:!0},operator:/--|\+\+|\*\*=?|=>|&&=?|\|\|=?|[!=]==|<<=?|>>>?=?|[-+*/%&|^!=<>]=?|\.{3}|\?\?=?|\?\.?|[~:]/}),t.languages.javascript["class-name"][0].pattern=/(\b(?:class|extends|implements|instanceof|interface|new)\s+)[\w.\\]+/,t.languages.insertBefore("javascript","keyword",{regex:{pattern:RegExp(/((?:^|[^$\w\xA0-\uFFFF."'\])\s]|\b(?:return|yield))\s*)/.source+/\//.source+"(?:"+/(?:\[(?:[^\]\\\r\n]|\\.)*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}/.source+"|"+/(?:\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.|\[(?:[^[\]\\\r\n]|\\.)*\])*\])*\]|\\.|[^/\\\[\r\n])+\/[dgimyus]{0,7}v[dgimyus]{0,7}/.source+")"+/(?=(?:\s|\/\*(?:[^*]|\*(?!\/))*\*\/)*(?:$|[\r\n,.;:})\]]|\/\/))/.source),lookbehind:!0,greedy:!0,inside:{"regex-source":{pattern:/^(\/)[\s\S]+(?=\/[a-z]*$)/,lookbehind:!0,alias:"language-regex",inside:t.languages.regex},"regex-delimiter":/^\/|\/$/,"regex-flags":/^[a-z]+$/}},"function-variable":{pattern:/#?(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*[=:]\s*(?:async\s*)?(?:\bfunction\b|(?:\((?:[^()]|\([^()]*\))*\)|(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)\s*=>))/,alias:"function"},parameter:[{pattern:/(function(?:\s+(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*)?\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\))/,lookbehind:!0,inside:t.languages.javascript},{pattern:/(^|[^$\w\xA0-\uFFFF])(?!\s)[_$a-z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*=>)/i,lookbehind:!0,inside:t.languages.javascript},{pattern:/(\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*=>)/,lookbehind:!0,inside:t.languages.javascript},{pattern:/((?:\b|\s|^)(?!(?:as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|null|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|undefined|var|void|while|with|yield)(?![$\w\xA0-\uFFFF]))(?:(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*\s*)\(\s*|\]\s*\(\s*)(?!\s)(?:[^()\s]|\s+(?![\s)])|\([^()]*\))+(?=\s*\)\s*\{)/,lookbehind:!0,inside:t.languages.javascript}],constant:/\b[A-Z](?:[A-Z_]|\dx?)*\b/}),t.languages.insertBefore("javascript","string",{hashbang:{pattern:/^#!.*/,greedy:!0,alias:"comment"},"template-string":{pattern:/`(?:\\[\s\S]|\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}|(?!\$\{)[^\\`])*`/,greedy:!0,inside:{"template-punctuation":{pattern:/^`|`$/,alias:"string"},interpolation:{pattern:/((?:^|[^\\])(?:\\{2})*)\$\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})+\}/,lookbehind:!0,inside:{"interpolation-punctuation":{pattern:/^\$\{|\}$/,alias:"punctuation"},rest:t.languages.javascript}},string:/[\s\S]+/}},"string-property":{pattern:/((?:^|[,{])[ \t]*)(["'])(?:\\(?:\r\n|[\s\S])|(?!\2)[^\\\r\n])*\2(?=\s*:)/m,lookbehind:!0,greedy:!0,alias:"property"}}),t.languages.insertBefore("javascript","operator",{"literal-property":{pattern:/((?:^|[,{])[ \t]*)(?!\s)[_$a-zA-Z\xA0-\uFFFF](?:(?!\s)[$\w\xA0-\uFFFF])*(?=\s*:)/m,lookbehind:!0,alias:"property"}}),t.languages.markup&&(t.languages.markup.tag.addInlined("script","javascript"),t.languages.markup.tag.addAttribute(/on(?:abort|blur|change|click|composition(?:end|start|update)|dblclick|error|focus(?:in|out)?|key(?:down|up)|load|mouse(?:down|enter|leave|move|out|over|up)|reset|resize|scroll|select|slotchange|submit|unload|wheel)/.source,"javascript")),t.languages.js=t.languages.javascript,function(){if(typeof t>"u"||typeof document>"u")return;Element.prototype.matches||(Element.prototype.matches=Element.prototype.msMatchesSelector||Element.prototype.webkitMatchesSelector);var a="Loading…",r=function(y,P){return"✖ Error "+y+" while fetching file: "+P},i="✖ Error: File does not exist or is empty",o={js:"javascript",py:"python",rb:"ruby",ps1:"powershell",psm1:"powershell",sh:"bash",bat:"batch",h:"c",tex:"latex"},l="data-src-status",c="loading",f="loaded",b="failed",x="pre[data-src]:not(["+l+'="'+f+'"]):not(['+l+'="'+c+'"])';function m(y,P,u){var s=new XMLHttpRequest;s.open("GET",y,!0),s.onreadystatechange=function(){s.readyState==4&&(s.status<400&&s.responseText?P(s.responseText):s.status>=400?u(r(s.status,s.statusText)):u(i))},s.send(null)}function _(y){var P=/^\s*(\d+)\s*(?:(,)\s*(?:(\d+)\s*)?)?$/.exec(y||"");if(P){var u=Number(P[1]),s=P[2],d=P[3];return s?d?[u,Number(d)]:[u,void 0]:[u,u]}}t.hooks.add("before-highlightall",function(y){y.selector+=", "+x}),t.hooks.add("before-sanity-check",function(y){var P=y.element;if(P.matches(x)){y.code="",P.setAttribute(l,c);var u=P.appendChild(document.createElement("CODE"));u.textContent=a;var s=P.getAttribute("data-src"),d=y.language;if(d==="none"){var p=(/\.(\w+)$/.exec(s)||[,"none"])[1];d=o[p]||p}t.util.setLanguage(u,d),t.util.setLanguage(P,d);var h=t.plugins.autoloader;h&&h.loadLanguages(d),m(s,function(g){P.setAttribute(l,f);var v=_(P.getAttribute("data-range"));if(v){var w=g.split(/\r\n?|\n/g),C=v[0],T=v[1]==null?w.length:v[1];C<0&&(C+=w.length),C=Math.max(0,Math.min(C-1,w.length)),T<0&&(T+=w.length),T=Math.max(0,Math.min(T,w.length)),g=w.slice(C,T).join(`
-`),P.hasAttribute("data-start")||P.setAttribute("data-start",String(C+1))}u.textContent=g,t.highlightElement(u)},function(g){P.setAttribute(l,b),u.textContent=g})}}),t.plugins.fileHighlight={highlight:function(P){for(var u=(P||document).querySelectorAll(x),s=0,d;d=u[s++];)t.highlightElement(d)}};var S=!1;t.fileHighlight=function(){S||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),S=!0),t.plugins.fileHighlight.highlight.apply(this,arguments)}}()})(md);var q1=md.exports;const Yi=Xi(q1);Yi.languages.manim||(Yi.languages.manim={comment:/\/\/.*/,string:/"[^"]*"/,keyword:/\b(version|programmable|bitmap|text|ninepatch|placeholder|staticRef|dynamicRef|slot|spacer|interactive|layers|mask|flow|repeatable|tilegroup|stateanim|point|apply|graphics|pixels|particles|import|filter|settings|curves|paths|atlas2|animatedPath|data)\b/,"attr-name":/\b(sheet|generated|color|file|center|left|right|grid|hex|layout|construct|emit|tiles|loop|count|maxLife|speed|speedRandom|speedRand|gravity|gravityAngle|size|sizeRandom|sizeRand|fadeIn|fadeOut|blendMode|rotationSpeed|rotSpeed|rotateAuto|autoRotate|forwardAngle|emitSync|emitDelay|delay|lifeRandom|lifeRand|bounds|colorStops|sizeCurve|velocityCurve|forceFields|relative|attachTo|spawnCurve|subEmitters|cone|box|circle|path|kill|bounce|wrap|none|dist|distRand|angle|angleSpread|deg|rad|turn|up|down|easeInQuad|easeOutQuad|easeInOutQuad|easeInCubic|easeOutCubic|easeInOutCubic|linear|attractor|repulsor|vortex|wind|turbulence|pathguide|styles|images|condenseWhite|dropShadowXY|dropShadowColor|dropShadowAlpha)\b/,boolean:/\b(true|false)\b/,number:/\b0x[0-9a-fA-F]+\b|\b\d+\.?\d*\b/,operator:/=>|@\(|@if|@any|@all|@else|@default|@\)|!=|>=|<=|>|</,punctuation:/[{}():,;]/,variable:/\$\w+/,"class-name":/#\w+/,tag:/@\w+/});function Q1({source:e,visible:n}){const t=be.useRef(null);return be.useEffect(()=>{t.current&&e&&(t.current.textContent=e,Yi.highlightElement(t.current))},[e]),!n||!e?null:z.jsxs("div",{className:"border-t border-gray-700 flex-1 min-h-0 flex flex-col",children:[z.jsx("div",{className:"px-3 py-1.5 border-b border-gray-700 text-xs font-medium text-gray-300 flex-shrink-0",children:".manim Source"}),z.jsx("div",{className:"flex-1 overflow-auto p-3 bg-gray-900",children:z.jsx("pre",{className:"text-xs leading-relaxed",style:{margin:0},children:z.jsx("code",{ref:t,className:"language-manim",children:e})})})]})}const Jr="nav";function Y1(){const[e,n]=be.useState(Jr),[t,a]=be.useState(!1),[r,i]=be.useState(!1),[o,l]=be.useState(null),[c]=be.useState(()=>new G1);be.useEffect(()=>{window.playgroundLoader=c;const m=window.location.hash.match(/screen=(\w+)/);return window.defaultScreen=m?m[1]:Jr,()=>{c.dispose()}},[c]),be.useEffect(()=>{const x=()=>{const _=window.location.hash.match(/screen=(\w+)/);if(_){const S=_[1];n(S),c.switchScreen(S)}};return x(),window.addEventListener("hashchange",x),()=>window.removeEventListener("hashchange",x)},[c]);const f=x=>{n(x),window.location.hash=`screen=${x}`,c.switchScreen(x);const m=c.getSourceForScreen(x);l(m)},b=()=>{if(!r){const x=c.getSourceForScreen(e);l(x)}i(!r)};return z.jsxs("div",{className:"flex h-screen w-screen bg-gray-900 text-white",children:[z.jsx(U1,{currentScreen:e,onScreenSelect:f,collapsed:t,onToggleCollapse:()=>a(!t)}),z.jsxs("div",{className:"flex-1 flex flex-col h-full min-h-0",children:[z.jsxs("div",{className:"border-b border-gray-700 flex-shrink-0 flex items-center justify-between px-6 py-3",children:[z.jsx("button",{onClick:()=>f(Jr),className:"text-sm font-semibold text-gray-200 hover:text-white transition-colors tracking-wide",children:"hx-multianim Showcase"}),z.jsx("div",{className:"flex items-center space-x-3",children:z.jsx("button",{onClick:b,className:`text-xs px-2 py-0.5 rounded transition-colors ${r?"bg-blue-600 text-white":"text-gray-400 hover:text-white"}`,children:r?"Hide Source":"View .manim"})})]}),z.jsxs("div",{className:"flex-1 flex min-h-0",children:[z.jsx("div",{className:`${r?"w-2/3":"w-full"} min-h-0`,children:z.jsx("canvas",{id:"webgl",className:"w-full h-full block"})}),r&&z.jsx("div",{className:"w-1/3 border-l border-gray-700 flex flex-col min-h-0",children:z.jsx(Q1,{source:o,visible:r})})]})]})]})}var hd={exports:{}};(function(e,n){(function(t,a){e.exports=a()})(ei,function(){var t=function(){},a={},r={},i={};function o(m,_){m=m.push?m:[m];var S=[],y=m.length,P=y,u,s,d,p;for(u=function(h,g){g.length&&S.push(h),P--,P||_(S)};y--;){if(s=m[y],d=r[s],d){u(s,d);continue}p=i[s]=i[s]||[],p.push(u)}}function l(m,_){if(m){var S=i[m];if(r[m]=_,!!S)for(;S.length;)S[0](m,_),S.splice(0,1)}}function c(m,_){m.call&&(m={success:m}),_.length?(m.error||t)(_):(m.success||t)(m)}function f(m,_,S,y){var P=document,u=S.async,s=(S.numRetries||0)+1,d=S.before||t,p=m.replace(/[\?|#].*$/,""),h=m.replace(/^(css|img|module|nomodule)!/,""),g,v,w;if(y=y||0,/(^css!|\.css$)/.test(p))w=P.createElement("link"),w.rel="stylesheet",w.href=h,g="hideFocus"in w,g&&w.relList&&(g=0,w.rel="preload",w.as="style");else if(/(^img!|\.(png|gif|jpg|svg|webp)$)/.test(p))w=P.createElement("img"),w.src=h;else if(w=P.createElement("script"),w.src=h,w.async=u===void 0?!0:u,v="noModule"in w,/^module!/.test(p)){if(!v)return _(m,"l");w.type="module"}else if(/^nomodule!/.test(p)&&v)return _(m,"l");w.onload=w.onerror=w.onbeforeload=function(C){var T=C.type[0];if(g)try{w.sheet.cssText.length||(T="e")}catch(L){L.code!=18&&(T="e")}if(T=="e"){if(y+=1,y<s)return f(m,_,S,y)}else if(w.rel=="preload"&&w.as=="style")return w.rel="stylesheet";_(m,T,C.defaultPrevented)},d(m,w)!==!1&&P.head.appendChild(w)}function b(m,_,S){m=m.push?m:[m];var y=m.length,P=y,u=[],s,d;for(s=function(p,h,g){if(h=="e"&&u.push(p),h=="b")if(g)u.push(p);else return;y--,y||_(u)},d=0;d<P;d++)f(m[d],s,S)}function x(m,_,S){var y,P;if(_&&_.trim&&(y=_),P=(y?S:_)||{},y){if(y in a)throw"LoadJS";a[y]=!0}function u(s,d){b(m,function(p){c(P,p),s&&c({success:s,error:d},p),l(y,p)},P)}if(P.returnPromise)return new Promise(u);u()}return x.ready=function(_,S){return o(_,function(y){c(S,y)}),x},x.done=function(_){l(_,[])},x.reset=function(){a={},r={},i={}},x.isDefined=function(_){return _ in a},x})})(hd);var X1=hd.exports;const K1=Xi(X1);class Z1{constructor(n={}){tn(this,"maxRetries");tn(this,"retryDelay");tn(this,"timeout");tn(this,"retryCount",0);tn(this,"isLoaded",!1);this.maxRetries=n.maxRetries||5,this.retryDelay=n.retryDelay||2e3,this.timeout=n.timeout||1e4}waitForReactApp(){document.getElementById("root")&&window.playgroundLoader?(console.log("React app ready, loading Haxe application..."),this.loadHaxeApp()):setTimeout(()=>this.waitForReactApp(),300)}loadHaxeApp(){console.log(`Attempting to load playground.js (attempt ${this.retryCount+1}/${this.maxRetries+1})`);const n=setTimeout(()=>{console.error("Timeout loading playground.js"),this.handleLoadError()},this.timeout);K1("playground.js",{success:()=>{clearTimeout(n),console.log("playground.js loaded successfully"),this.isLoaded=!0,this.waitForPlaygroundMain()},error:t=>{clearTimeout(n),console.error("Failed to load playground.js:",t),this.handleLoadError()}})}handleLoadError(){this.retryCount++,this.retryCount<=this.maxRetries?(console.log(`Retrying in ${this.retryDelay}ms... (${this.retryCount}/${this.maxRetries})`),setTimeout(()=>this.loadHaxeApp(),this.retryDelay)):console.error(`Failed to load playground.js after ${this.maxRetries} retries`)}waitForPlaygroundMain(){typeof window.PlaygroundMain<"u"&&window.PlaygroundMain.instance?(console.log("Haxe application initialized successfully"),window.playgroundLoader&&(window.playgroundLoader.mainApp=window.PlaygroundMain.instance)):setTimeout(()=>this.waitForPlaygroundMain(),100)}start(){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>this.waitForReactApp()):this.waitForReactApp()}}const gd=new Z1({maxRetries:5,retryDelay:2e3,timeout:1e4});gd.start();window.haxeLoader=gd;ni.createRoot(document.getElementById("root")).render(z.jsx(Ld.StrictMode,{children:z.jsx(Y1,{})}));
-//# sourceMappingURL=index-jRSpO1sB.js.map
+`),P.hasAttribute("data-start")||P.setAttribute("data-start",String(C+1))}u.textContent=g,t.highlightElement(u)},function(g){P.setAttribute(l,b),u.textContent=g})}}),t.plugins.fileHighlight={highlight:function(P){for(var u=(P||document).querySelectorAll(x),s=0,d;d=u[s++];)t.highlightElement(d)}};var S=!1;t.fileHighlight=function(){S||(console.warn("Prism.fileHighlight is deprecated. Use `Prism.plugins.fileHighlight.highlight` instead."),S=!0),t.plugins.fileHighlight.highlight.apply(this,arguments)}}()})(md);var qp=md.exports;const Yi=Xi(qp);Yi.languages.manim||(Yi.languages.manim={comment:/\/\/.*/,string:/"[^"]*"/,keyword:/\b(version|programmable|bitmap|text|ninepatch|placeholder|staticRef|dynamicRef|slot|spacer|interactive|layers|mask|flow|repeatable|tilegroup|stateanim|point|apply|graphics|pixels|particles|import|filter|settings|curves|paths|atlas2|animatedPath|data)\b/,"attr-name":/\b(sheet|generated|color|file|center|left|right|grid|hex|layout|construct|emit|tiles|loop|count|maxLife|speed|speedRandom|speedRand|gravity|gravityAngle|size|sizeRandom|sizeRand|fadeIn|fadeOut|blendMode|rotationSpeed|rotSpeed|rotateAuto|autoRotate|forwardAngle|emitSync|emitDelay|delay|lifeRandom|lifeRand|bounds|colorStops|sizeCurve|velocityCurve|forceFields|relative|attachTo|spawnCurve|subEmitters|cone|box|circle|path|kill|bounce|wrap|none|dist|distRand|angle|angleSpread|deg|rad|turn|up|down|easeInQuad|easeOutQuad|easeInOutQuad|easeInCubic|easeOutCubic|easeInOutCubic|linear|attractor|repulsor|vortex|wind|turbulence|pathguide|styles|images|condenseWhite|dropShadowXY|dropShadowColor|dropShadowAlpha)\b/,boolean:/\b(true|false)\b/,number:/\b0x[0-9a-fA-F]+\b|\b\d+\.?\d*\b/,operator:/=>|@\(|@if|@any|@all|@else|@default|@\)|!=|>=|<=|>|</,punctuation:/[{}():,;]/,variable:/\$\w+/,"class-name":/#\w+/,tag:/@\w+/});function Qp({source:e,visible:n}){const t=be.useRef(null);return be.useEffect(()=>{t.current&&e&&(t.current.textContent=e,Yi.highlightElement(t.current))},[e]),!n||!e?null:z.jsxs("div",{className:"border-t border-gray-700 flex-1 min-h-0 flex flex-col",children:[z.jsx("div",{className:"px-3 py-1.5 border-b border-gray-700 text-xs font-medium text-gray-300 flex-shrink-0",children:".manim Source"}),z.jsx("div",{className:"flex-1 overflow-auto p-3 bg-gray-900",children:z.jsx("pre",{className:"text-xs leading-relaxed",style:{margin:0},children:z.jsx("code",{ref:t,className:"language-manim",children:e})})})]})}const Jr="nav";function Yp(){const[e,n]=be.useState(Jr),[t,a]=be.useState(!1),[r,i]=be.useState(!1),[o,l]=be.useState(null),[c]=be.useState(()=>new Gp);be.useEffect(()=>{window.playgroundLoader=c;const m=window.location.hash.match(/screen=(\w+)/);return window.defaultScreen=m?m[1]:Jr,()=>{c.dispose()}},[c]),be.useEffect(()=>{const x=()=>{const _=window.location.hash.match(/screen=(\w+)/);if(_){const S=_[1];n(S),c.switchScreen(S)}};return x(),window.addEventListener("hashchange",x),()=>window.removeEventListener("hashchange",x)},[c]);const f=x=>{n(x),window.location.hash=`screen=${x}`,c.switchScreen(x);const m=c.getSourceForScreen(x);l(m)},b=()=>{if(!r){const x=c.getSourceForScreen(e);l(x)}i(!r)};return z.jsxs("div",{className:"flex h-screen w-screen bg-gray-900 text-white",children:[z.jsx(Up,{currentScreen:e,onScreenSelect:f,collapsed:t,onToggleCollapse:()=>a(!t)}),z.jsxs("div",{className:"flex-1 flex flex-col h-full min-h-0",children:[z.jsxs("div",{className:"border-b border-gray-700 flex-shrink-0 flex items-center justify-between px-6 py-3",children:[z.jsx("button",{onClick:()=>f(Jr),className:"text-sm font-semibold text-gray-200 hover:text-white transition-colors tracking-wide",children:"hx-multianim Showcase"}),z.jsx("div",{className:"flex items-center space-x-3",children:z.jsx("button",{onClick:b,className:`text-xs px-2 py-0.5 rounded transition-colors ${r?"bg-blue-600 text-white":"text-gray-400 hover:text-white"}`,children:r?"Hide Source":"View .manim"})})]}),z.jsxs("div",{className:"flex-1 flex min-h-0",children:[z.jsx("div",{className:`${r?"w-2/3":"w-full"} min-h-0`,children:z.jsx("canvas",{id:"webgl",className:"w-full h-full block"})}),r&&z.jsx("div",{className:"w-1/3 border-l border-gray-700 flex flex-col min-h-0",children:z.jsx(Qp,{source:o,visible:r})})]})]})]})}var hd={exports:{}};(function(e,n){(function(t,a){e.exports=a()})(ei,function(){var t=function(){},a={},r={},i={};function o(m,_){m=m.push?m:[m];var S=[],y=m.length,P=y,u,s,d,p;for(u=function(h,g){g.length&&S.push(h),P--,P||_(S)};y--;){if(s=m[y],d=r[s],d){u(s,d);continue}p=i[s]=i[s]||[],p.push(u)}}function l(m,_){if(m){var S=i[m];if(r[m]=_,!!S)for(;S.length;)S[0](m,_),S.splice(0,1)}}function c(m,_){m.call&&(m={success:m}),_.length?(m.error||t)(_):(m.success||t)(m)}function f(m,_,S,y){var P=document,u=S.async,s=(S.numRetries||0)+1,d=S.before||t,p=m.replace(/[\?|#].*$/,""),h=m.replace(/^(css|img|module|nomodule)!/,""),g,v,w;if(y=y||0,/(^css!|\.css$)/.test(p))w=P.createElement("link"),w.rel="stylesheet",w.href=h,g="hideFocus"in w,g&&w.relList&&(g=0,w.rel="preload",w.as="style");else if(/(^img!|\.(png|gif|jpg|svg|webp)$)/.test(p))w=P.createElement("img"),w.src=h;else if(w=P.createElement("script"),w.src=h,w.async=u===void 0?!0:u,v="noModule"in w,/^module!/.test(p)){if(!v)return _(m,"l");w.type="module"}else if(/^nomodule!/.test(p)&&v)return _(m,"l");w.onload=w.onerror=w.onbeforeload=function(C){var T=C.type[0];if(g)try{w.sheet.cssText.length||(T="e")}catch(L){L.code!=18&&(T="e")}if(T=="e"){if(y+=1,y<s)return f(m,_,S,y)}else if(w.rel=="preload"&&w.as=="style")return w.rel="stylesheet";_(m,T,C.defaultPrevented)},d(m,w)!==!1&&P.head.appendChild(w)}function b(m,_,S){m=m.push?m:[m];var y=m.length,P=y,u=[],s,d;for(s=function(p,h,g){if(h=="e"&&u.push(p),h=="b")if(g)u.push(p);else return;y--,y||_(u)},d=0;d<P;d++)f(m[d],s,S)}function x(m,_,S){var y,P;if(_&&_.trim&&(y=_),P=(y?S:_)||{},y){if(y in a)throw"LoadJS";a[y]=!0}function u(s,d){b(m,function(p){c(P,p),s&&c({success:s,error:d},p),l(y,p)},P)}if(P.returnPromise)return new Promise(u);u()}return x.ready=function(_,S){return o(_,function(y){c(S,y)}),x},x.done=function(_){l(_,[])},x.reset=function(){a={},r={},i={}},x.isDefined=function(_){return _ in a},x})})(hd);var Xp=hd.exports;const Kp=Xi(Xp);class Zp{constructor(n={}){tn(this,"maxRetries");tn(this,"retryDelay");tn(this,"timeout");tn(this,"retryCount",0);tn(this,"isLoaded",!1);this.maxRetries=n.maxRetries||5,this.retryDelay=n.retryDelay||2e3,this.timeout=n.timeout||1e4}waitForReactApp(){document.getElementById("root")&&window.playgroundLoader?(console.log("React app ready, loading Haxe application..."),this.loadHaxeApp()):setTimeout(()=>this.waitForReactApp(),300)}loadHaxeApp(){console.log(`Attempting to load playground.js (attempt ${this.retryCount+1}/${this.maxRetries+1})`);const n=setTimeout(()=>{console.error("Timeout loading playground.js"),this.handleLoadError()},this.timeout);Kp("playground.js",{success:()=>{clearTimeout(n),console.log("playground.js loaded successfully"),this.isLoaded=!0,this.waitForPlaygroundMain()},error:t=>{clearTimeout(n),console.error("Failed to load playground.js:",t),this.handleLoadError()}})}handleLoadError(){this.retryCount++,this.retryCount<=this.maxRetries?(console.log(`Retrying in ${this.retryDelay}ms... (${this.retryCount}/${this.maxRetries})`),setTimeout(()=>this.loadHaxeApp(),this.retryDelay)):console.error(`Failed to load playground.js after ${this.maxRetries} retries`)}waitForPlaygroundMain(){typeof window.PlaygroundMain<"u"&&window.PlaygroundMain.instance?(console.log("Haxe application initialized successfully"),window.playgroundLoader&&(window.playgroundLoader.mainApp=window.PlaygroundMain.instance)):setTimeout(()=>this.waitForPlaygroundMain(),100)}start(){document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>this.waitForReactApp()):this.waitForReactApp()}}const gd=new Zp({maxRetries:5,retryDelay:2e3,timeout:1e4});gd.start();window.haxeLoader=gd;ni.createRoot(document.getElementById("root")).render(z.jsx(Ld.StrictMode,{children:z.jsx(Yp,{})}));
+//# sourceMappingURL=index-Dmc5Zpq3.js.map

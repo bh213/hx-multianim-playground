@@ -29,7 +29,7 @@ class Main extends hxd.App {
 	// Flat screen order matching sidebar layout, used to determine slide direction
 	static final SCREEN_ORDER:Array<String> = [
 		"nav",
-		"featureShowcase", "incremental", "interactives", "conditionals", "expressions", "settings", "macroPerformance", "loadoutRuntime", "loadoutCodegen",
+		"featureShowcase", "incremental", "interactives", "conditionals", "expressions", "settings", "macroPerformance", "loadoutRuntime", "loadoutCodegen", "extensions",
 		"buttons", "checkboxes", "sliders", "dropdowns", "scrollableList", "radio", "progressBar", "draggable", "dialogs", "tabs", "textInput", "tooltipsPanels",
 		"staticRefs", "dynamicRefs", "flowLayout", "repeatable", "slots", "comboStates",
 		"bitmapsAtlas", "ninepatch", "textFonts", "textCentring", "richText", "richTextAutofit", "pixelsGraphics",
@@ -259,6 +259,7 @@ class Main extends hxd.App {
 		screenManager.addScreen("loadoutRuntime", new LoadoutRuntimeDemoScreen(screenManager));
 		screenManager.addScreen("loadoutCodegen", new LoadoutCodegenDemoScreen(screenManager));
 		screenManager.addScreen("featureShowcase", new FeatureShowcaseDemoScreen(screenManager));
+		screenManager.addScreen("extensions", new ExtensionsDemoScreen(screenManager));
 
 		final window = hxd.Window.getInstance();
 		window.resize(1280, 720);

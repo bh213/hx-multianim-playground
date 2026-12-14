@@ -1,4 +1,6 @@
-import { ScreenInfo, CategoryInfo } from './types';
+import { ScreenInfo, CategoryInfo, CodeFile } from './types';
+import vinePointSource from '../src/screens/advanced/VinePoint.hx?raw';
+import extensionsScreenSource from '../src/screens/advanced/ExtensionsDemoScreen.hx?raw';
 import { getFileContent, fileExists } from './fileLoader';
 
 export const CATEGORIES: CategoryInfo[] = [
@@ -14,6 +16,8 @@ export const CATEGORIES: CategoryInfo[] = [
             { name: 'macroPerformance', displayName: 'Macro Performance', category: 'Advanced Features', manimFile: 'demos/advanced/macro-performance.manim' },
             { name: 'loadoutRuntime', displayName: 'Loadout Lab (runtime)', category: 'Advanced Features', manimFile: 'demos/advanced/loadout-lab.manim' },
             { name: 'loadoutCodegen', displayName: 'Loadout Lab (codegen)', category: 'Advanced Features', manimFile: 'demos/advanced/loadout-lab.manim' },
+            { name: 'extensions', displayName: 'Integration Points', category: 'Advanced Features', manimFile: 'demos/advanced/extensions.manim',
+                codeFiles: [{ name: 'VinePoint.hx', content: vinePointSource }, { name: 'ExtensionsDemoScreen.hx', content: extensionsScreenSource }] },
         ]
     },
     {
@@ -203,6 +207,14 @@ export class PlaygroundBridge {
             }
         }
         return null;
+    }
+
+    public getCodeFilesForScreen(screenName: string): CodeFile[] {
+        for (const cat of CATEGORIES) {
+            const screen = cat.screens.find(s => s.name === screenName);
+            if (screen) return screen.codeFiles ?? [];
+        }
+        return [];
     }
 
     public dispose(): void {

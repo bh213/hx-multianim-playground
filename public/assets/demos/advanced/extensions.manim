@@ -1,0 +1,42 @@
+version: 1.0
+
+// Integration points: `ext name(...)` places a thing another library draws, described as a filter is
+// (its inputs typed, its outputs, its events). This demo's point, `vine`, is written in the playground
+// itself (src/screens/advanced/VinePoint.hx) and registered with Extensions.register as the demo starts.
+
+// By itself: every input bound to a parameter. The panel on the right calls setParameter, and each
+// change is given to the vines in place (Extensions: `set`), so they keep their swing.
+#vineGarden programmable(style:[vine, rope, chain]=vine, length:float=160, segments:int=14, stiffness:float=0.6, gravity:float=600, wind:float=60, gust:float=0.5, width:float=5, color:color=#5DAA3C, leaves:bool=true) {
+	text(exo2_16, "By itself", #7fdbda, left, 400): 0, 0
+	text(exo2_light_14, "Every input is bound to a parameter. The panel calls setParameter; the vines change as they swing.", #aaaaaa, left, 720): 0, 24
+	bitmap(generated(color(700, 6, #6B4A2B))): 0, 58
+
+	// one named vine, its settled outputs read below; a filter on it, as on any element
+	#main ext vine(style: $style, length: $length, segments: $segments, stiffness: $stiffness, gravity: $gravity, wind: $wind, gust: $gust, width: $width, color: $color, leaves: $leaves) {
+		pos: 70, 62
+		filter: glow(color: #FFE08A, alpha: 0.5, radius: 3, smoothColor: true)
+	}
+
+	// one an iteration, each a little longer
+	repeatable($i, step(4, dx: 130)) {
+		#vine[$i] ext vine(style: $style, length: $length * (0.55 + 0.15 * $i), segments: $segments, stiffness: $stiffness, gravity: $gravity, wind: $wind, gust: $gust, width: $width, color: $color, leaves: $leaves): 200, 62
+	}
+
+	// settled outputs: worked out when it is built and again when an input changes, never every frame
+	bitmap(generated(color(24, 2, #FFD166))): $main.point("restTip")
+	text(m6x11, "restLength:", #FFD166, left, 100): 0, 300
+	text(m6x11, $main.out("restLength"), #FFD166, left, 60): 90, 300
+	text(m6x11, "segmentLength:", #FFD166, left, 120): 160, 300
+	text(m6x11, $main.out("segmentLength"), #FFD166, left, 80): 270, 300
+	text(m6x11, "(the yellow tick: point restTip)", #887744, left, 300): 360, 300
+}
+
+// By game logic: the file places the rope and binds nothing that moves. Game code takes the element
+// (result.getExt("rope")), and through its handle drags the end, reads where it is now (a live output),
+// and hears it snap (an event). None of that goes through the .manim.
+#vineGrab programmable() {
+	text(exo2_16, "By game logic", #7fdbda, left, 400): 0, 0
+	text(exo2_light_14, "Drag the end of the rope. Game code holds it through the handle; pull too far and it snaps free.", #aaaaaa, left, 720): 0, 24
+	bitmap(generated(color(14, 14, #6B4A2B))): 293, 55
+	#rope ext vine(style: rope, length: 150, segments: 22, width: 4, color: #C9A26B, wind: 0, gust: 0, stiffness: 0.9): 300, 62
+}

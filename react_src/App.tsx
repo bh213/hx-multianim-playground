@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PlaygroundBridge } from './PlaygroundBridge';
 import Sidebar from './Sidebar';
 import SourceViewer from './SourceViewer';
+import { CodeFile } from './types';
 import './index.css';
 
 export const DEFAULT_SCREEN = 'nav';
@@ -11,6 +12,7 @@ function App() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
   const [showSource, setShowSource] = useState<boolean>(false);
   const [sourceContent, setSourceContent] = useState<string | null>(null);
+  const [codeFiles, setCodeFiles] = useState<CodeFile[]>([]);
   const [bridge] = useState(() => new PlaygroundBridge());
 
   useEffect(() => {
@@ -46,12 +48,14 @@ function App() {
     // Update source viewer
     const source = bridge.getSourceForScreen(screenName);
     setSourceContent(source);
+    setCodeFiles(bridge.getCodeFilesForScreen(screenName));
   };
 
   const toggleSource = () => {
     if (!showSource) {
       const source = bridge.getSourceForScreen(currentScreen);
       setSourceContent(source);
+      setCodeFiles(bridge.getCodeFilesForScreen(currentScreen));
     }
     setShowSource(!showSource);
   };
@@ -65,7 +69,7 @@ function App() {
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
       />
 
-      <div className="flex-1 flex flex-col h-full min-h-0">
+      <div className="flex-1 flex flex-col h-full min-h-0 min-w-0">
         {/* Header */}
         <div className="border-b border-gray-700 flex-shrink-0 flex items-center justify-between px-6 py-3">
           <button
@@ -87,14 +91,14 @@ function App() {
         </div>
 
         {/* Canvas + optional source viewer */}
-        <div className="flex-1 flex min-h-0">
-          <div className={`${showSource ? 'w-2/3' : 'w-full'} min-h-0`}>
+        <div className="flex-1 flex min-h-0 min-w-0">
+          <div className={`${showSource ? 'w-2/3' : 'w-full'} min-h-0 min-w-0 overflow-hidden`}>
             <canvas id="webgl" className="w-full h-full block"></canvas>
           </div>
 
           {showSource && (
-            <div className="w-1/3 border-l border-gray-700 flex flex-col min-h-0">
-              <SourceViewer source={sourceContent} visible={showSource} />
+            <div className="w-1/3 border-l border-gray-700 flex flex-col min-h-0 min-w-0">
+              <SourceViewer source={sourceContent} visible={showSource} codeFiles={codeFiles} />
             </div>
           )}
         </div>

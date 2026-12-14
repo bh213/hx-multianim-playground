@@ -3,6 +3,13 @@ export interface ScreenInfo {
     displayName: string;
     category: string;
     manimFile: string;
+    /** Haxe files shown beside the .manim, as tabs of the source panel (imported with ?raw). */
+    codeFiles?: CodeFile[];
+}
+
+export interface CodeFile {
+    name: string;
+    content: string;
 }
 
 export interface CategoryInfo {

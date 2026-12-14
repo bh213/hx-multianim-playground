@@ -11,51 +11,63 @@ version: 1.0
     snow: 128, 128, 32, 32, index: 0
     ssw: 160, 128, 32, 24, index: 0
     ssw: 192, 128, 32, 24, index: 1
-    sswL: 224, 128, 32, 24, index: 0
-    sswL: 256, 128, 32, 24, index: 1
-    sswR: 288, 128, 32, 24, index: 0
-    sswR: 320, 128, 32, 24, index: 1
-    ssw1: 352, 128, 32, 24, index: 0
-    ssw1: 384, 128, 32, 24, index: 1
-    ss: 416, 128, 32, 24, index: 0
-    ss: 448, 128, 32, 24, index: 1
-    ssL: 480, 128, 32, 24, index: 0
-    ssL: 0, 160, 32, 24, index: 1
-    ssR: 32, 160, 32, 24, index: 0
-    ssR: 64, 160, 32, 24, index: 1
-    ss1: 96, 160, 32, 24, index: 0
-    ss1: 128, 160, 32, 24, index: 1
-    sse: 160, 160, 32, 24, index: 0
-    sse: 192, 160, 32, 24, index: 1
-    sseL: 224, 160, 32, 24, index: 0
-    sseL: 256, 160, 32, 24, index: 1
-    sseR: 288, 160, 32, 24, index: 0
-    sseR: 320, 160, 32, 24, index: 1
-    sse1: 352, 160, 32, 24, index: 0
-    sse1: 384, 160, 32, 24, index: 1
-    door: 416, 160, 32, 24, index: 0
-    door: 448, 160, 32, 24, index: 1
-    duney: 480, 160, 32, 32, index: 0
-    c: 0, 192, 32, 24, index: 0
-    c: 32, 192, 32, 24, index: 1
-    cL: 64, 192, 32, 24, index: 0
-    cL: 96, 192, 32, 24, index: 1
-    cR: 128, 192, 32, 24, index: 0
-    cR: 160, 192, 32, 24, index: 1
-    c1: 192, 192, 32, 24, index: 0
-    c1: 224, 192, 32, 24, index: 1
+    ssw: 224, 128, 32, 24, index: 2
+    sswL: 256, 128, 32, 24, index: 0
+    sswL: 288, 128, 32, 24, index: 1
+    sswL: 320, 128, 32, 24, index: 2
+    sswR: 352, 128, 32, 24, index: 0
+    sswR: 384, 128, 32, 24, index: 1
+    sswR: 416, 128, 32, 24, index: 2
+    ssw1: 448, 128, 32, 24, index: 0
+    ssw1: 480, 128, 32, 24, index: 1
+    ssw1: 0, 160, 32, 24, index: 2
+    ss: 32, 160, 32, 24, index: 0
+    ss: 64, 160, 32, 24, index: 1
+    ss: 96, 160, 32, 24, index: 2
+    ssL: 128, 160, 32, 24, index: 0
+    ssL: 160, 160, 32, 24, index: 1
+    ssL: 192, 160, 32, 24, index: 2
+    ssR: 224, 160, 32, 24, index: 0
+    ssR: 256, 160, 32, 24, index: 1
+    ssR: 288, 160, 32, 24, index: 2
+    ss1: 320, 160, 32, 24, index: 0
+    ss1: 352, 160, 32, 24, index: 1
+    ss1: 384, 160, 32, 24, index: 2
+    sse: 416, 160, 32, 24, index: 0
+    sse: 448, 160, 32, 24, index: 1
+    sse: 480, 160, 32, 24, index: 2
+    sseL: 0, 192, 32, 24, index: 0
+    sseL: 32, 192, 32, 24, index: 1
+    sseL: 64, 192, 32, 24, index: 2
+    sseR: 96, 192, 32, 24, index: 0
+    sseR: 128, 192, 32, 24, index: 1
+    sseR: 160, 192, 32, 24, index: 2
+    sse1: 192, 192, 32, 24, index: 0
+    sse1: 224, 192, 32, 24, index: 1
+    sse1: 256, 192, 32, 24, index: 2
+    door: 288, 192, 32, 24, index: 0
+    door: 320, 192, 32, 24, index: 1
+    duney: 352, 192, 32, 32, index: 0
+    c: 384, 192, 32, 24, index: 0
+    c: 416, 192, 32, 24, index: 1
+    cL: 448, 192, 32, 24, index: 0
+    cL: 480, 192, 32, 24, index: 1
+    cR: 0, 224, 32, 24, index: 0
+    cR: 32, 224, 32, 24, index: 1
+    c1: 64, 224, 32, 24, index: 0
+    c1: 96, 224, 32, 24, index: 1
 }
 #genEdge autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 0, 512, 128] }
-#genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 224, 512, 128] }
-#genEdgeHeath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 352, 512, 128] }
-#genEdgeRock autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 480, 512, 128] }
-#genEdgeSnow autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 608, 512, 128] }
-#genSand autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 736, 512, 128] }
-#genDirt autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 864, 512, 128] }
-#genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 992, 512, 128] }
-#genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1120, 512, 128] }
-#genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1248, 512, 128] }
-#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1376, 512, 128] }
+#genCanopy autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 256, 512, 128] }
+#genEdgeHeath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 384, 512, 128] }
+#genEdgeRock autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 512, 512, 128] }
+#genEdgeSnow autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 640, 512, 128] }
+#genSand autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 768, 512, 128] }
+#genDirt autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 896, 512, 128] }
+#genPath autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1024, 512, 128] }
+#genShore autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1152, 512, 128] }
+#genRiver autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1280, 512, 128] }
+#genDune autotile { format: hex64 tileSize: 32 file: "tile3d/flat-faces.png" region: [0, 1408, 512, 128] }
 #gen tileset {
     grid: hex, 32, 32, flat, odd, 16
     lift: 8
@@ -75,9 +87,9 @@ version: 1.0
     terrain path { autotile: genPath over: true }
     terrain river { autotile: genRiver over: true mouth: water }
     transition grass, sand { autotile: genShore }
-    rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
-    rise any { toward: s side: "ss" left: "ssL" right: "ssR" single: "ss1" collide: full }
-    rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
+    rise any { toward: sw foot: yes side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
+    rise any { toward: s foot: yes side: "ss" left: "ssL" right: "ssR" single: "ss1" collide: full }
+    rise any { toward: se foot: yes side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
     cell duney { countsAs: dune }
 }

@@ -11,43 +11,51 @@ version: 1.0
     snow: 128, 96, 32, 16, index: 0
     ssw: 160, 96, 32, 16, index: 0
     ssw: 192, 96, 32, 16, index: 1
-    sswL: 224, 96, 32, 16, index: 0
-    sswL: 256, 96, 32, 16, index: 1
-    sswR: 288, 96, 32, 16, index: 0
-    sswR: 320, 96, 32, 16, index: 1
-    ssw1: 352, 96, 32, 16, index: 0
-    ssw1: 384, 96, 32, 16, index: 1
-    sse: 416, 96, 32, 16, index: 0
-    sse: 448, 96, 32, 16, index: 1
-    sseL: 480, 96, 32, 16, index: 0
-    sseL: 0, 128, 32, 16, index: 1
-    sseR: 32, 128, 32, 16, index: 0
-    sseR: 64, 128, 32, 16, index: 1
-    sse1: 96, 128, 32, 16, index: 0
-    sse1: 128, 128, 32, 16, index: 1
-    door: 160, 128, 32, 16, index: 0
-    door: 192, 128, 32, 16, index: 1
-    duney: 224, 128, 32, 16, index: 0
-    c: 256, 128, 32, 16, index: 0
-    c: 288, 128, 32, 16, index: 1
-    cL: 320, 128, 32, 16, index: 0
-    cL: 352, 128, 32, 16, index: 1
-    cR: 384, 128, 32, 16, index: 0
-    cR: 416, 128, 32, 16, index: 1
-    c1: 448, 128, 32, 16, index: 0
-    c1: 480, 128, 32, 16, index: 1
+    ssw: 224, 96, 32, 16, index: 2
+    sswL: 256, 96, 32, 16, index: 0
+    sswL: 288, 96, 32, 16, index: 1
+    sswL: 320, 96, 32, 16, index: 2
+    sswR: 352, 96, 32, 16, index: 0
+    sswR: 384, 96, 32, 16, index: 1
+    sswR: 416, 96, 32, 16, index: 2
+    ssw1: 448, 96, 32, 16, index: 0
+    ssw1: 480, 96, 32, 16, index: 1
+    ssw1: 0, 128, 32, 16, index: 2
+    sse: 32, 128, 32, 16, index: 0
+    sse: 64, 128, 32, 16, index: 1
+    sse: 96, 128, 32, 16, index: 2
+    sseL: 128, 128, 32, 16, index: 0
+    sseL: 160, 128, 32, 16, index: 1
+    sseL: 192, 128, 32, 16, index: 2
+    sseR: 224, 128, 32, 16, index: 0
+    sseR: 256, 128, 32, 16, index: 1
+    sseR: 288, 128, 32, 16, index: 2
+    sse1: 320, 128, 32, 16, index: 0
+    sse1: 352, 128, 32, 16, index: 1
+    sse1: 384, 128, 32, 16, index: 2
+    door: 416, 128, 32, 16, index: 0
+    door: 448, 128, 32, 16, index: 1
+    duney: 480, 128, 32, 16, index: 0
+    c: 0, 160, 32, 16, index: 0
+    c: 32, 160, 32, 16, index: 1
+    cL: 64, 160, 32, 16, index: 0
+    cL: 96, 160, 32, 16, index: 1
+    cR: 128, 160, 32, 16, index: 0
+    cR: 160, 160, 32, 16, index: 1
+    c1: 192, 160, 32, 16, index: 0
+    c1: 224, 160, 32, 16, index: 1
 }
 #genEdge autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 0, 512, 96] }
-#genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 160, 512, 96] }
-#genEdgeHeath autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 256, 512, 96] }
-#genEdgeRock autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 352, 512, 96] }
-#genEdgeSnow autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 448, 512, 96] }
-#genSand autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 544, 512, 96] }
-#genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 640, 512, 32] }
-#genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 672, 512, 32] }
-#genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 704, 512, 96] }
-#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 800, 512, 32] }
-#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 832, 512, 32] }
+#genCanopy autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 192, 512, 96] }
+#genEdgeHeath autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 288, 512, 96] }
+#genEdgeRock autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 384, 512, 96] }
+#genEdgeSnow autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 480, 512, 96] }
+#genSand autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 576, 512, 96] }
+#genDirt autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 672, 512, 32] }
+#genPath autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 704, 512, 32] }
+#genShore autotile { format: blob47 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 736, 512, 96] }
+#genDune autotile { format: corner tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 832, 512, 32] }
+#genFence autotile { format: connect16 tileSize: 32 file: "tile3d/iso-faces.png" region: [0, 864, 512, 32] }
 #gen tileset {
     grid: isometric, 32, 16
     lift: 8
@@ -66,8 +74,8 @@ version: 1.0
     terrain dune { autotile: genDune }
     terrain path { autotile: genPath over: true }
     transition grass, sand { autotile: genShore }
-    rise any { toward: sw side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
-    rise any { toward: se side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
+    rise any { toward: sw foot: yes side: "ssw" left: "sswL" right: "sswR" single: "ssw1" collide: full }
+    rise any { toward: se foot: yes side: "sse" left: "sseL" right: "sseR" single: "sse1" collide: full }
     cell door { draw: side }
     cell duney { countsAs: dune }
     cell fence { autotile: genFence }

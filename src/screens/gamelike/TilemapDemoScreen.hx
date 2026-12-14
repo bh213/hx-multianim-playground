@@ -25,6 +25,9 @@ class TilemapDemoScreen extends DemoScreenBase {
 	var raiseButton:Null<UIStandardMultiAnimButton>;
 	var lowerButton:Null<UIStandardMultiAnimButton>;
 	var resetButton:Null<UIStandardMultiAnimButton>;
+	var gapsButton:Null<UIStandardMultiAnimButton>;
+	/** Whether the cells the art cannot draw are marked (`showArtGaps`), kept across a reset. **/
+	var showGaps:Bool = false;
 
 	var map:Null<TileMap>;
 	var mapContainer:Null<h2d.Object>;
@@ -46,6 +49,7 @@ class TilemapDemoScreen extends DemoScreenBase {
 			raiseBtn => addButtonWithSingleBuilder(buttonsBuilder, "main", "Raise"),
 			lowerBtn => addButtonWithSingleBuilder(buttonsBuilder, "main", "Lower"),
 			resetBtn => addButtonWithSingleBuilder(buttonsBuilder, "main", "Reset"),
+			gapsBtn => addButtonWithSingleBuilder(buttonsBuilder, "main", "Gaps"),
 		]);
 		demoResult = ui.builderResults;
 		grassButton = ui.grassBtn;
@@ -54,6 +58,7 @@ class TilemapDemoScreen extends DemoScreenBase {
 		raiseButton = ui.raiseBtn;
 		lowerButton = ui.lowerBtn;
 		resetButton = ui.resetBtn;
+		gapsButton = ui.gapsBtn;
 		addBuilderResult(demoResult);
 
 		final containerEl = demoResult.getSingleItemByName("mapContainer");
@@ -78,6 +83,7 @@ class TilemapDemoScreen extends DemoScreenBase {
 		TileMap.defaultChunkSize = was;
 		map.setScale(SCALE);
 		map.cullToScene = false; // the whole map is in view
+		map.showArtGaps = showGaps; // magenta over any cell the tileset has no art for
 		mapContainer.addChild(map);
 
 		final w = map.width * map.tileSize * SCALE;
@@ -114,49 +120,55 @@ class TilemapDemoScreen extends DemoScreenBase {
 		if (!map.inside(c.x, c.y))
 			return;
 		switch brush {
-			// The sheet's cliff has no pieces for a ledge one cell wide (a border on both sides of a
-			// cell), so the brush never makes one: it raises 2 x 2, and lowering takes away what is
-			// left too thin. A game with this art keeps the same rule.
-			case "+":
-				final x0 = Std.int(Math.min(c.x, map.width - 2));
-				final y0 = Std.int(Math.min(c.y, map.height - 2));
-				for (y in y0...y0 + 2)
-					for (x in x0...x0 + 2)
-						if (map.levelAt(x, y) < 1) map.setLevel(x, y, 1);
-			case "-":
-				if (map.levelAt(c.x, c.y) > 0) {
-					map.setLevel(c.x, c.y, 0);
-					lowerThinCells();
+			// The tileset's levelBlock: 3, 2 makes setLevel raise or lower the whole block the cell is
+			// in, the only steps this cliff's 13 pieces draw. gapsIfLevel says first whether the art
+			// draws the change whole (an empty list), changing nothing. The stairs stay whole: raising
+			// onto a flight, or lowering cells one hangs from, takes the whole flight away.
+			case "+" | "-":
+				final level = brush == "+" ? 1 : 0;
+				final b = map.levelBlockOf(c.x, c.y);
+				final gaps = map.levelAt(b.x0, b.y0) == level ? [] : map.gapsIfLevel(c.x, c.y, level);
+				if (map.levelAt(b.x0, b.y0) == level) {
+					// already at that level
+				} else if (gaps.length > 0)
+					setStatus(gaps[0].message);
+				else {
+					for (y in b.y0...b.y1)
+						for (x in b.x0...b.x1) {
+							removeFlightAt(x, y);
+							if (level == 0 && map.inside(x, y + 1)) removeFlightAt(x, y + 1);
+							// a flower's frame is drawn on its own grass, which would hide the cliff's edge
+							if (map.cellAt("props", x, y) != null) map.setCell("props", x, y, " ");
+						}
+					map.setLevel(c.x, c.y, level);
 				}
 			default:
-				if (map.terrainAt(c.x, c.y) != terrainOf(brush)) map.setTerrain(c.x, c.y, brush);
+				// Dirt and water say rim: grass: painted on a plateau's rim they are drawn as grass
+				// (the sheet's cliff has a grass top only), and are their own again inside it
+				if (map.terrainAt(c.x, c.y) != terrainOf(brush))
+					map.setTerrain(c.x, c.y, brush);
 		}
 		describeAt(relX, relY);
 	}
 
-	/** Lowers every raised cell that is in no 2 x 2 block of raised cells, until none is left. **/
-	function lowerThinCells():Void {
-		inline function raised(x:Int, y:Int):Bool
-			return map.inside(x, y) && map.levelAt(x, y) > 0;
-		var changed = true;
-		while (changed) {
-			changed = false;
-			for (y in 0...map.height)
-				for (x in 0...map.width) {
-					if (!raised(x, y))
-						continue;
-					var inBlock = false;
-					for (dy in -1...1)
-						for (dx in -1...1)
-							if (raised(x + dx, y + dy) && raised(x + dx + 1, y + dy) && raised(x + dx, y + dy + 1)
-								&& raised(x + dx + 1, y + dy + 1))
-								inBlock = true;
-					if (!inBlock) {
-						map.setLevel(x, y, 0);
-						changed = true;
-					}
-				}
-		}
+	function setStatus(text:String):Void {
+		final updatable = demoResult == null ? null : demoResult.getUpdatable("statusText");
+		if (updatable != null)
+			updatable.updateText(text);
+	}
+
+	/** The flight of stairs a cell is in, made plain ground again: every ramp cell of its run. **/
+	function removeFlightAt(x:Int, y:Int):Void {
+		if (map.rampAt(x, y) == null)
+			return;
+		var x0 = x;
+		while (map.inside(x0 - 1, y) && map.rampAt(x0 - 1, y) != null)
+			x0--;
+		var x1 = x;
+		while (map.inside(x1 + 1, y) && map.rampAt(x1 + 1, y) != null)
+			x1++;
+		for (rx in x0...x1 + 1)
+			map.setLevel(rx, y, map.levelAt(rx, y));
 	}
 
 	static function terrainOf(brush:String):String {
@@ -180,7 +192,13 @@ class TilemapDemoScreen extends DemoScreenBase {
 			return;
 		}
 		final meta = map.metadataAt(c.x, c.y);
-		final parts = ['cell ${c.x}, ${c.y}', 'terrain: ${map.terrainAt(c.x, c.y)}', 'level: ${map.levelAt(c.x, c.y)}'];
+		final terrain = map.terrainAt(c.x, c.y);
+		final drawn = map.drawnTerrainAt(c.x, c.y);
+		final parts = [
+			'cell ${c.x}, ${c.y}',
+			'terrain: $terrain' + (drawn != terrain ? ' (drawn as $drawn on the rim)' : ''),
+			'level: ${map.levelAt(c.x, c.y)}'
+		];
 		if (map.sideAt(c.x, c.y) > 0)
 			parts.push('side of a rise of ${map.sideAt(c.x, c.y)}');
 		final cell = map.cellAt("props", c.x, c.y);
@@ -207,6 +225,7 @@ class TilemapDemoScreen extends DemoScreenBase {
 		if (waterButton != null) waterButton.getObject().alpha = brush == "~" ? 1.0 : 0.4;
 		if (raiseButton != null) raiseButton.getObject().alpha = brush == "+" ? 1.0 : 0.4;
 		if (lowerButton != null) lowerButton.getObject().alpha = brush == "-" ? 1.0 : 0.4;
+		if (gapsButton != null) gapsButton.getObject().alpha = showGaps ? 1.0 : 0.4;
 	}
 
 	function setBrush(b:String):Void {
@@ -229,6 +248,15 @@ class TilemapDemoScreen extends DemoScreenBase {
 					setBrush("-");
 				else if (source == resetButton)
 					buildMap();
+				else if (source == gapsButton) {
+					showGaps = !showGaps;
+					if (map != null) map.showArtGaps = showGaps;
+					updateSelection();
+					if (map != null) {
+						final gaps = map.artGaps();
+						setStatus(gaps.length == 0 ? 'no art gaps: the tileset draws every cell' : '${gaps.length} cells the tileset has no art for');
+					}
+				}
 			default:
 		}
 	}
@@ -247,6 +275,7 @@ class TilemapDemoScreen extends DemoScreenBase {
 		raiseButton = null;
 		lowerButton = null;
 		resetButton = null;
+		gapsButton = null;
 		isPainting = false;
 	}
 }

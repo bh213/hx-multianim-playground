@@ -70,12 +70,16 @@ class TileWalkDemoScreen extends TileMapDemoBase {
 		map.setActorLevel(h, HERO_LEVEL);
 		hero = h;
 
-		// the boat: no level, so a bridge over it hides it
+		// the boat: no level, so a bridge over it hides it. A rowboat low enough for the stone
+		// bridge's arches (about 12 px high, 11 wide at the water): it is drawn in front of the
+		// bridge until its keel passes under, so anything taller would cross the stonework.
 		final b = new h2d.Object();
-		final hull = new h2d.Bitmap(h2d.Tile.fromColor(0x8A5A2A, 10, 6), b);
-		hull.setPosition(-5, -6);
-		final sail = new h2d.Bitmap(h2d.Tile.fromColor(0xEEEEEE, 4, 8), b);
-		sail.setPosition(-1, -14);
+		final hull = new h2d.Bitmap(h2d.Tile.fromColor(0x8A5A2A, 8, 4), b);
+		hull.setPosition(-4, -4);
+		final rower = new h2d.Bitmap(h2d.Tile.fromColor(0xC03030, 3, 3), b);
+		rower.setPosition(-2, -7);
+		final head = new h2d.Bitmap(h2d.Tile.fromColor(0xF0C890, 3, 2), b);
+		head.setPosition(-2, -9);
 		final top = map.mark("boatTop");
 		final bottom = map.mark("boatBottom");
 		final p0 = top == null ? map.centerOf(12, 0) : map.centerOf(top.x, top.y);

@@ -3,7 +3,7 @@ version: 1.0
 // Tile Map Demo
 // A map of character rows drawn from a tileset: three terrains (grass variants, a dirt corner
 // autotile, animated water with a sandy shore where it meets grass), a plateau one level up with
-// its rim and its side, stairs and flowers as a layer of cells, metadata the game reads
+// its rim and its side, stairs up it (a ramp), flowers as a layer of cells, metadata the game reads
 // (swim, wall, climb), and marks. Paint it live: the chunk a cell is in is drawn again, not the map.
 // In a .manim, `tilemap(meadow): x, y` places it; here Haxe builds it with buildTilemap("meadow")
 // to paint it, and puts it under #mapContainer.
@@ -24,7 +24,16 @@ version: 1.0
     // arm's border, from its left (276) and its right (316)
     cliffInR: 276, 104, 8, 8
     cliffInL: 316, 104, 8, 8
-    stairs: 88, 160, 8, 8
+    // the sheet's stairs (of its stone cliff: the brown cliff has none), three wide with dark sides:
+    // the top step on the plateau's edge, then the bottom step row, as this face is one row tall
+    stairsTopL: 80, 152, 8, 8
+    stairsTop: 88, 152, 8, 8
+    stairsTopR: 96, 152, 8, 8
+    stairsL: 80, 168, 8, 8
+    stairs: 88, 168, 8, 8
+    stairsR: 96, 168, 8, 8
+    stairs1Top: 32, 144, 8, 8
+    stairs1: 32, 160, 8, 8
 }
 
 // The dirt patch of the sheet is a corner set: one tile per grid corner
@@ -71,15 +80,24 @@ version: 1.0
     tileSize: 8
     atlas: "fp"
     edge: cliffTop
+    // the cliff's 13 pieces draw no ledge or step narrower than this, its sides being thick slopes:
+    // levels go in blocks of 3 x 2 cells, and setLevel raises or lowers the block a cell is in
+    levelBlock: 3, 2
     terrain grass { cells: "grass" metadata { cost:int => 1 } }
-    terrain dirt { autotile: dirtCorner metadata { cost:int => 2 } }
-    terrain water { autotile: water, waterB duration: 600 metadata { swim:bool => true, cost:int => 4 } }
+    // the cliff's top is grass: dirt and water on a plateau's rim are drawn as grass
+    terrain dirt { autotile: dirtCorner rim: grass metadata { cost:int => 2 } }
+    terrain water { autotile: water, waterB duration: 600 rim: grass metadata { swim:bool => true, cost:int => 4 } }
     transition grass, water { autotile: shore, shoreB }
     rise 1 {
         side: "cliff" left: "cliffL" right: "cliffR" innerLeft: "cliffInL" innerRight: "cliffInR" span: 1
         metadata { wall:bool => true }
     }
-    cell stairs { metadata { wall:bool => false, climb:bool => true } }
+    // stairs in the side's place where the levels rows mark them "/", the top step over them
+    ramp stairs {
+        piece: "stairs" left: "stairsL" right: "stairsR" single: "stairs1"
+        top: "stairsTop" topLeft: "stairsTopL" topRight: "stairsTopR" topSingle: "stairs1Top"
+        metadata { climb:bool => true }
+    }
 }
 
 #meadow tilemap {
@@ -112,7 +130,9 @@ version: 1.0
         "........................................",
         "........................................",
     ]
-    levels: [
+    levels {
+        legend { "/": ramp stairs }
+        rows: [
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
@@ -125,11 +145,11 @@ version: 1.0
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
-        "0000000011111111111111000000000000000000",
-        "0000000011111111111111000000000000000000",
-        "0000000011111111111111000000000000000000",
-        "0000000011111111111111000000000000000000",
-        "0000000011111111111111000000000000000000",
+        "0000000001111111111110000000000000000000",
+        "0000000001111111111110000000000000000000",
+        "0000000001111111111110000000000000000000",
+        "0000000001111111111110000000000000000000",
+        "0000000000000///000000000000000000000000",
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
@@ -137,9 +157,10 @@ version: 1.0
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
         "0000000000000000000000000000000000000000",
-    ]
+        ]
+    }
     layer props {
-        legend { "f": flower, "s": stairs }
+        legend { "f": flower }
         rows: [
             "                                        ",
             "                                        ",
@@ -158,7 +179,7 @@ version: 1.0
             "                          f             ",
             " f                                      ",
             "                                        ",
-            "              s                         ",
+            "                                        ",
             "                                        ",
             "                                        ",
             "     f                                  ",
@@ -203,6 +224,10 @@ version: 1.0
         pos: 380, 30
         settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
     }
+    placeholder(generated(cross(80, 20, white)), builderParameter("gapsBtn")) {
+        pos: 470, 30
+        settings{width:int=>80, height:int=>30, font=>"m6x11", fontColor=>#ffffff}
+    }
 
     // The map goes here, built in Haxe so it can be painted
     #mapContainer(updatable) point: 0, 70
@@ -212,5 +237,5 @@ version: 1.0
     text(exo2_14, "What is in the file", #7fdbda): 660, 70
     text(exo2_light_14, "A tileset says what to draw with: terrains bottom first, a transition for the shore, the rim of a higher level and the side below it, and metadata the game reads. A map is rows of characters: terrain, levels, layers of cells, marks.", #aaaaaa, left, 220): 660, 90
     text(exo2_14, "Painting", #7fdbda): 660, 240
-    text(exo2_light_14, "setTerrain and setLevel change the map's own rows. The map is drawn in chunks of 8 cells here: only the chunk a cell is in is drawn again. Raise next to the plateau and watch its side follow. The brush raises 2 x 2 and lowering takes away what is left too thin: this cliff has no art for a ledge 1 cell wide.", #aaaaaa, left, 220): 660, 260
+    text(exo2_light_14, "setTerrain and setLevel change the map's own rows. The map is drawn in chunks of 8 cells here: only the chunk a cell is in is drawn again. Raise next to the plateau and watch its side follow. The tileset says levelBlock: 3, 2, as this cliff's 13 pieces draw no narrower ledge or step: the ground is raised and lowered in blocks of 3 x 2. Its top is grass, and dirt and water say rim: grass. Gaps marks any cell the art cannot draw.", #aaaaaa, left, 220): 660, 260
 }

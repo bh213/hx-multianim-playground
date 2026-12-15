@@ -10566,6 +10566,16 @@ h2d_Bitmap.prototype = $extend(h2d_Drawable.prototype,{
 	,__class__: h2d_Bitmap
 });
 var bh_base_FramedBitmap = function(tile,parent) {
+	this.mirrorTile = null;
+	this.mirrorH = 0.;
+	this.mirrorW = 0.;
+	this.mirrorV = 0.;
+	this.mirrorU = 0.;
+	this.mirrorDy = 0.;
+	this.mirrorDx = 0.;
+	this.mirrorOf = null;
+	this.mirrorY = false;
+	this.mirrorX = false;
 	this.frameH = 0.;
 	this.frameW = 0.;
 	this.frameY = 0.;
@@ -10586,9 +10596,30 @@ bh_base_FramedBitmap.placed = function(tile,frame,ax,ay) {
 	var top = frame.height - tile.height - frame.offsety;
 	return tile.sub(0,0,tile.width,tile.height,frame.offsetx - ax * frame.width,top - ay * frame.height);
 };
+bh_base_FramedBitmap.mirrored = function(tile,x,y,boxX,boxY,boxW,boxH) {
+	var m = tile.clone();
+	if(x) {
+		m.flipX();
+		var tmp = boxX;
+		var bx = tmp != null ? tmp : tile.dx;
+		var tmp = boxW;
+		var bw = tmp != null ? tmp : tile.width;
+		m.dx = 2 * bx + bw - tile.dx - tile.width;
+	}
+	if(y) {
+		m.flipY();
+		var tmp = boxY;
+		var by = tmp != null ? tmp : tile.dy;
+		var tmp = boxH;
+		var bh = tmp != null ? tmp : tile.height;
+		m.dy = 2 * by + bh - tile.dy - tile.height;
+	}
+	return m;
+};
 bh_base_FramedBitmap.__super__ = h2d_Bitmap;
 bh_base_FramedBitmap.prototype = $extend(h2d_Bitmap.prototype,{
 	setFrame: function(frame,ax,ay) {
+		this.mirrorTile = null;
 		if(frame == null) {
 			this.framed = false;
 			return;
@@ -10604,6 +10635,35 @@ bh_base_FramedBitmap.prototype = $extend(h2d_Bitmap.prototype,{
 		if(this.framed && forSize) {
 			this.addBounds(relativeTo,out,this.frameX,this.frameY,this.frameW,this.frameH);
 		}
+	}
+	,setMirror: function(x,y) {
+		if(this.mirrorX == x && this.mirrorY == y) {
+			return;
+		}
+		this.mirrorX = x;
+		this.mirrorY = y;
+		this.mirrorOf = null;
+		this.mirrorTile = null;
+	}
+	,draw: function(ctx) {
+		var t = this.tile;
+		if(!this.mirrorX && !this.mirrorY || t == null || this.width != null || this.height != null) {
+			h2d_Bitmap.prototype.draw.call(this,ctx);
+			return;
+		}
+		var m = this.mirrorTile;
+		if(m == null || this.mirrorOf != t || this.mirrorDx != t.dx || this.mirrorDy != t.dy || this.mirrorU != t.x || this.mirrorV != t.y || this.mirrorW != t.width || this.mirrorH != t.height) {
+			m = this.framed ? bh_base_FramedBitmap.mirrored(t,this.mirrorX,this.mirrorY,this.frameX,this.frameY,this.frameW,this.frameH) : bh_base_FramedBitmap.mirrored(t,this.mirrorX,this.mirrorY);
+			this.mirrorTile = m;
+			this.mirrorOf = t;
+			this.mirrorDx = t.dx;
+			this.mirrorDy = t.dy;
+			this.mirrorU = t.x;
+			this.mirrorV = t.y;
+			this.mirrorW = t.width;
+			this.mirrorH = t.height;
+		}
+		this.emitTile(ctx,m);
 	}
 	,__class__: bh_base_FramedBitmap
 });
@@ -11580,6 +11640,68 @@ var bh_base_InkText = function(font,parent) {
 };
 $hxClasses["bh.base.InkText"] = bh_base_InkText;
 bh_base_InkText.__name__ = "bh.base.InkText";
+bh_base_InkText.dropEmptyWrapLines = function(text,out,sizes) {
+	if(out.length == text.length && out.indexOf("\n") == text.indexOf("\n")) {
+		return out;
+	}
+	var buf = null;
+	var i = 0;
+	var line = 0;
+	var lineEmpty = true;
+	var _g = 0;
+	var _g1 = out.length;
+	while(_g < _g1) {
+		var j = _g++;
+		var oc = out.charCodeAt(j);
+		var sc = i < text.length ? text.charCodeAt(i) : -1;
+		if(oc == sc) {
+			++i;
+			if(oc == 10) {
+				++line;
+				lineEmpty = true;
+			} else {
+				lineEmpty = false;
+			}
+			if(buf != null) {
+				buf.b += String.fromCodePoint(oc);
+			}
+			continue;
+		}
+		if(oc != 10) {
+			return out;
+		}
+		if(sc == 32) {
+			++i;
+			++line;
+			lineEmpty = true;
+			if(buf != null) {
+				buf.b += String.fromCodePoint(oc);
+			}
+			continue;
+		}
+		if(lineEmpty) {
+			if(buf == null) {
+				buf = new StringBuf();
+				buf.b += j == null ? HxOverrides.substr(out,0,null) : HxOverrides.substr(out,0,j);
+			}
+			if(sizes != null && line + 1 < sizes.length) {
+				sizes[line] += sizes[line + 1];
+				sizes.splice(line + 1,1);
+			}
+			continue;
+		}
+		++line;
+		lineEmpty = true;
+		if(buf != null) {
+			buf.b += String.fromCodePoint(oc);
+		}
+	}
+	if(buf == null) {
+		return out;
+	} else {
+		return buf.b;
+	}
+};
 bh_base_InkText.__super__ = h2d_Text;
 bh_base_InkText.prototype = $extend(h2d_Text.prototype,{
 	splitRawText: function(text,leftMargin,afterData,font,sizes,prevChar) {
@@ -11593,6 +11715,9 @@ bh_base_InkText.prototype = $extend(h2d_Text.prototype,{
 			leftMargin = 0.;
 		}
 		var out = h2d_Text.prototype.splitRawText.call(this,text,leftMargin,afterData,font,sizes,prevChar);
+		if(this.realMaxWidth >= 0 && leftMargin == 0) {
+			out = bh_base_InkText.dropEmptyWrapLines(text,out,sizes);
+		}
 		if(sizes == null) {
 			return out;
 		}
@@ -14427,6 +14552,7 @@ h2d_col_IPoint.prototype = {
 	__class__: h2d_col_IPoint
 };
 var bh_base_TileMap = function(mapName,sourceName,def,tileset,tiles,parent) {
+	this.pieceTurns = 0;
 	this.passHighest = -1;
 	this.passPlatformMasks = new haxe_ds_IntMap();
 	this.passLevelMasks = new haxe_ds_IntMap();
@@ -14469,6 +14595,12 @@ var bh_base_TileMap = function(mapName,sourceName,def,tileset,tiles,parent) {
 	this.mergedSettings = new haxe_ds_StringMap();
 	this.mergedByKey = new haxe_ds_IntMap();
 	this.pieceMask = [[0,0,0],[0,0,0],[0,0,0]];
+	this.riseEnds = 1;
+	this.riseNumbered = [];
+	this.riseOuterRights = [];
+	this.riseOuterLefts = [];
+	this.riseRights = [];
+	this.riseLefts = [];
 	this.riseSpan = 0;
 	this.clipHalf = [];
 	var _g = [];
@@ -14930,10 +15062,7 @@ bh_base_TileMap.riseFor = function(tileset,levels,toward,terrain,platform) {
 	}
 	return any;
 };
-bh_base_TileMap.sideRoleOf = function(rise,before,after,innerFirst,innerLast) {
-	if(before && after) {
-		return 0;
-	}
+bh_base_TileMap.sideRoleOf = function(rise,lefts,rights,before,after,along,ahead,innerFirst,innerLast) {
 	if(!before && !after) {
 		if(innerFirst && innerLast && rise.singleInner != null) {
 			return 10;
@@ -14955,22 +15084,39 @@ bh_base_TileMap.sideRoleOf = function(rise,before,after,innerFirst,innerLast) {
 		}
 		return 0;
 	}
-	if(before) {
-		if(innerLast && rise.innerRight != null) {
-			return 7;
-		} else if(rise.right != null) {
-			return 2;
-		} else {
-			return 0;
-		}
-	}
-	if(innerFirst && rise.innerLeft != null) {
-		return 6;
-	} else if(rise.left != null) {
+	switch(bh_base_TileMap.endOf(rise,lefts,rights,along,ahead,innerFirst,innerLast)) {
+	case 1:
 		return 1;
-	} else {
+	case 2:
+		return 6;
+	case 3:
+		return 2;
+	case 4:
+		return 7;
+	default:
 		return 0;
 	}
+};
+bh_base_TileMap.endOf = function(rise,lefts,rights,along,ahead,innerFirst,innerLast) {
+	var innerLeft = innerFirst && rise.innerLeft != null;
+	var innerRight = innerLast && rise.innerRight != null;
+	var leftZone = innerLeft ? 1 : lefts;
+	var rightZone = innerRight ? 1 : rights;
+	if(along < leftZone && (along <= ahead || ahead >= rightZone)) {
+		if(innerLeft) {
+			return 2;
+		} else {
+			return 1;
+		}
+	}
+	if(ahead < rightZone) {
+		if(innerRight) {
+			return 4;
+		} else {
+			return 3;
+		}
+	}
+	return 0;
 };
 bh_base_TileMap.standsAlone = function(entry) {
 	var cell = entry.cell;
@@ -15079,6 +15225,9 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		this.grid = bh_base_TileGrid.of(tileset.grid,tileset.tileSize,tileset.tileOffsetX,tileset.tileOffsetY);
 		this.tileSize = this.grid.tileWidth;
 		this.lift = this.grid.kind == bh_base_TileGridKind.Orthogonal ? 0 : tileset.lift != null ? tileset.lift : this.grid.tileHeight / 2;
+		if(this.grid.kind != bh_base_TileGridKind.Orthogonal) {
+			this.checkNoQuarterTurns(tileset,tiles);
+		}
 		this.width = def.width;
 		this.height = def.height;
 		var _g = [];
@@ -15120,6 +15269,95 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			++_g;
 			if(r.span > this.riseSpan) {
 				this.riseSpan = r.span;
+			}
+		}
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = tileset.rises;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			var several = r.lefts;
+			var one = r.left;
+			_g.push(several != null ? several : one != null ? [one] : []);
+		}
+		this.riseLefts = _g;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = tileset.rises;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			var several = r.rights;
+			var one = r.right;
+			_g.push(several != null ? several : one != null ? [one] : []);
+		}
+		this.riseRights = _g;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = tileset.rises;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			var several = r.outerLefts;
+			var one = r.outerLeft;
+			_g.push(several != null ? several : one != null ? [one] : []);
+		}
+		this.riseOuterLefts = _g;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = tileset.rises;
+		while(_g1 < _g2.length) {
+			var r = _g2[_g1];
+			++_g1;
+			var several = r.outerRights;
+			var one = r.outerRight;
+			_g.push(several != null ? several : one != null ? [one] : []);
+		}
+		this.riseOuterRights = _g;
+		var _g = [];
+		var _g1 = 0;
+		var _g2 = tileset.rises.length;
+		while(_g1 < _g2) {
+			var i = _g1++;
+			_g.push(tileset.rises[i].sides.length > 1 || this.riseLefts[i].length > 1);
+		}
+		this.riseNumbered = _g;
+		this.riseEnds = 1;
+		var list = this.riseLefts;
+		var _g = 0;
+		while(_g < list.length) {
+			var pieces = list[_g];
+			++_g;
+			if(pieces.length > this.riseEnds) {
+				this.riseEnds = pieces.length;
+			}
+		}
+		var list = this.riseRights;
+		var _g = 0;
+		while(_g < list.length) {
+			var pieces = list[_g];
+			++_g;
+			if(pieces.length > this.riseEnds) {
+				this.riseEnds = pieces.length;
+			}
+		}
+		var list = this.riseOuterLefts;
+		var _g = 0;
+		while(_g < list.length) {
+			var pieces = list[_g];
+			++_g;
+			if(pieces.length > this.riseEnds) {
+				this.riseEnds = pieces.length;
+			}
+		}
+		var list = this.riseOuterRights;
+		var _g = 0;
+		while(_g < list.length) {
+			var pieces = list[_g];
+			++_g;
+			if(pieces.length > this.riseEnds) {
+				this.riseEnds = pieces.length;
 			}
 		}
 		var _g = 0;
@@ -15299,7 +15537,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					++_g4;
 					_g3.push(t.ignore.indexOf(terrain.name) != -1);
 				}
-				tmp = _g3;
+				tmp = _g3.concat([t.ignore.indexOf("none") != -1]);
 			}
 			_g.push(tmp);
 		}
@@ -15855,6 +16093,80 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		var h = cell != null && cell.height != null ? cell.height : 1;
 		if(w != h) {
 			throw new bh_multianim_BuilderError(where + ("cell " + name + " is turned a quarter, and it covers " + w + " x " + h + " cells: an object turned a quarter covers as many cells each way"),null,"tilemap_cell_turn");
+		}
+	}
+	,checkNoQuarterTurns: function(tileset,tiles) {
+		var turns = tiles.autotileTurnsAQuarter;
+		if(turns == null) {
+			return;
+		}
+		var names = [];
+		var _g = 0;
+		var _g1 = tileset.terrains;
+		while(_g < _g1.length) {
+			var t = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = t.autotiles;
+			while(_g2 < _g3.length) {
+				var a = _g3[_g2];
+				++_g2;
+				names.push(a);
+			}
+		}
+		var _g = 0;
+		var _g1 = tileset.transitions;
+		while(_g < _g1.length) {
+			var t = _g1[_g];
+			++_g;
+			var _g2 = 0;
+			var _g3 = t.autotiles;
+			while(_g2 < _g3.length) {
+				var a = _g3[_g2];
+				++_g2;
+				names.push(a);
+			}
+		}
+		var edge = tileset.edge;
+		if(edge != null) {
+			names.push(edge);
+		}
+		var h = tileset.edges.h;
+		var e_h = h;
+		var e_keys = Object.keys(h);
+		var e_length = e_keys.length;
+		var e_current = 0;
+		while(e_current < e_length) {
+			var e = e_h[e_keys[e_current++]];
+			names.push(e);
+		}
+		var _g = 0;
+		var _g1 = tileset.platforms;
+		while(_g < _g1.length) {
+			var p = _g1[_g];
+			++_g;
+			var top = p.edge;
+			if(top != null) {
+				names.push(top);
+			}
+		}
+		var _g = 0;
+		var _g1 = tileset.cells;
+		while(_g < _g1.length) {
+			var c = _g1[_g];
+			++_g;
+			var a = c.autotile;
+			if(a != null) {
+				names.push(a);
+			}
+		}
+		var _g = 0;
+		while(_g < names.length) {
+			var name = names[_g];
+			++_g;
+			if(turns(name)) {
+				throw new bh_multianim_BuilderError("tilemap " + this.mapName + ": autotile " + name + " turns a piece a quarter (rot90, rot270), which is on the square grid; its tileset " + "lays its tiles on the " + Std.string(this.grid.kind) + " grid, where flipX, flipY and rot180 are",null,"tilemap_grid");
+			}
 		}
 	}
 	,readRules: function() {
@@ -18764,7 +19076,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		this.rowsVersion++;
 	}
 	,touchRises: function(cx,cy) {
-		var span = this.riseSpan;
+		var span = this.riseSpan > this.riseEnds ? this.riseSpan : this.riseEnds;
 		var reach = (this.bridgeSpan > span ? this.bridgeSpan : span) + (this.cutDefs.length > 0 ? 3 : 1);
 		this.touch(cx,cy,reach);
 		var _g = 0;
@@ -20092,6 +20404,44 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			return own;
 		}
 		var mask = this.passTransitionMasks[ti];
+		var tmp;
+		if(mask == null) {
+			var ignored1 = this.transitionIgnored[ti];
+			tmp = ignored1 != null && ignored1[ignored1.length - 1];
+		} else {
+			tmp = false;
+		}
+		if(tmp) {
+			mask = [];
+			var _g = this.passRect.y0 - 1;
+			var _g1 = this.passRect.y1 + 1;
+			while(_g < _g1) {
+				var cy = _g++;
+				var row = [];
+				var _g2 = this.passRect.x0 - 1;
+				var _g3 = this.passRect.x1 + 1;
+				while(_g2 < _g3) {
+					var cx = _g2++;
+					var inPass = cx >= this.passRect.x0 && cx < this.passRect.x1 && cy >= this.passRect.y0 && cy < this.passRect.y1;
+					var t = inPass ? this.terrainIndex[cy * this.width + cx] : -1;
+					var tmp;
+					if(this.inside(cx,cy)) {
+						if(inPass) {
+							var x = cx - this.passRect.x0;
+							var y = cy - this.passRect.y0;
+							tmp = y >= 0 && y < own.length && x >= 0 && x < own[y].length && own[y][x] != 0 || t < 0 || ignored[t];
+						} else {
+							tmp = false;
+						}
+					} else {
+						tmp = true;
+					}
+					row.push(tmp ? 1 : 0);
+				}
+				mask.push(row);
+			}
+			this.passTransitionMasks[ti] = mask;
+		}
 		if(mask == null) {
 			mask = this.gridOver(this.passRect);
 			var _g = this.passRect.y0;
@@ -20111,6 +20461,21 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			this.passTransitionMasks[ti] = mask;
 		}
 		return mask;
+	}
+	,transitionGroup: function(ti,autotile,own,where,i) {
+		var mask = this.transitionMask(ti,own);
+		var ignored = this.transitionIgnored[ti];
+		if(!(ignored != null && ignored[ignored.length - 1])) {
+			return this.autotileGroup(autotile,mask,where,this.passRect.x0,this.passRect.y0,i);
+		}
+		var ringed = [bh_base_TileMap.EMPTY_ROW];
+		var _g = 0;
+		while(_g < where.length) {
+			var row = where[_g];
+			++_g;
+			ringed.push(row.length == 0 ? bh_base_TileMap.EMPTY_ROW : [0].concat(row));
+		}
+		return this.autotileGroup(autotile,mask,ringed,this.passRect.x0 - 1,this.passRect.y0 - 1,i);
 	}
 	,terrainMask: function(i) {
 		var mask = this.passTerrainMasks[i];
@@ -20354,7 +20719,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					var positions = this.positionsOf(c,format);
 					var where = this.withoutJoined(this.meetingPositions(i,this.transitionFrom[ti],format,positions,this.transitionIgnored[ti]),i,format,positions);
 					if(where != null) {
-						this.partOf(c,i).addChild(this.autotileGroup(t.autotiles[0],this.transitionMask(ti,this.autotileMask(i,format)),where,this.passRect.x0,this.passRect.y0,i));
+						this.partOf(c,i).addChild(this.transitionGroup(ti,t.autotiles[0],this.autotileMask(i,format),where,i));
 					}
 				}
 				continue;
@@ -20443,7 +20808,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					}
 					var where1 = meeting[ti3][fi];
 					if(where1 != null) {
-						frame.addChild(this.autotileGroup(autotile,this.transitionMask(tIndex,mask),where1,this.passRect.x0,this.passRect.y0,i));
+						frame.addChild(this.transitionGroup(tIndex,autotile,mask,where1,i));
 					}
 				}
 				frameGroups.push(frame);
@@ -20558,7 +20923,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					var meets = where != null ? this.rowOnly(where,cy) : null;
 					if(meets != null) {
 						var tIndex = transitionIndices[n];
-						frame.addChild(this.autotileGroup(this.tileset.transitions[tIndex].autotiles[k],this.transitionMask(tIndex,mask),meets,this.passRect.x0,this.passRect.y0,i));
+						frame.addChild(this.transitionGroup(tIndex,this.tileset.transitions[tIndex].autotiles[k],mask,meets,i));
 					}
 				}
 				frameObjects.push(frame);
@@ -20929,7 +21294,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				after = this.faceGoesOn(cx,cy,direction,1,k);
 			}
 		}
-		return this.sidePiece(rise,before,after,along);
+		return this.sidePiece(rise,this.riseLefts[index],this.riseRights[index],before,after,along,after ? 1 : 0);
 	}
 	,faceGoesOn: function(cx,cy,direction,way,band) {
 		var faces = this.grid.below();
@@ -21327,7 +21692,10 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						var tf = this.tiles.autotileFormat(t.autotiles[0]);
 						var meeting = this.withoutJoined(this.meetingPositions(i,this.transitionFrom[ti],tf,this.positionsOf(c,tf),this.transitionIgnored[ti]),i,tf,this.positionsOf(c,tf));
 						if(meeting != null) {
-							transitions.push({ autotiles : [t.autotiles[0]], format : tf, where : meeting, mask : this.transitionMask(ti,this.autotileMask(i,tf))});
+							var tmp = [t.autotiles[0]];
+							var tmp1 = this.transitionMask(ti,this.autotileMask(i,tf));
+							var ignored = this.transitionIgnored[ti];
+							transitions.push({ autotiles : tmp, format : tf, where : meeting, mask : tmp1, ringed : ignored != null && ignored[ignored.length - 1]});
 						}
 					}
 				}
@@ -21357,7 +21725,10 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					var tf1 = this.tiles.autotileFormat(t1.autotiles[0]);
 					var meeting1 = this.withoutJoined(this.meetingPositions(i,this.transitionFrom[ti1],tf1,this.positionsOf(c,tf1),this.transitionIgnored[ti1]),i,tf1,this.positionsOf(c,tf1));
 					if(meeting1 != null) {
-						transitions1.push({ autotiles : t1.autotiles, format : tf1, where : meeting1, mask : this.transitionMask(ti1,mask)});
+						var t2 = t1.autotiles;
+						var tmp2 = this.transitionMask(ti1,mask);
+						var ignored1 = this.transitionIgnored[ti1];
+						transitions1.push({ autotiles : t2, format : tf1, where : meeting1, mask : tmp2, ringed : ignored1 != null && ignored1[ignored1.length - 1]});
 					}
 				}
 			}
@@ -21405,7 +21776,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				var x = cx - this.passRect.x0;
 				var y = cy - this.passRect.y0;
 				if(y >= 0 && y < grid.length && x >= 0 && x < grid[y].length && grid[y][x] != 0) {
-					this.placeAutotileTile(t.autotiles[0],t.format,t.mask,cx,cy,groups,up,plan.terrain,-1);
+					this.placeAutotileTile(t.autotiles[0],t.format,t.mask,cx,cy,groups,up,plan.terrain,-1,1,0,t.ringed);
 				}
 			}
 			return;
@@ -21442,20 +21813,25 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				var x = cx - ox;
 				var y = cy - oy;
 				if(y >= 0 && y < grid.length && x >= 0 && x < grid[y].length && grid[y][x] != 0) {
-					this.placeAutotileTile(t.autotiles[k < t.autotiles.length ? k : t.autotiles.length - 1],t.format,t.mask,cx,cy,groups,up,plan.terrain,frame,count);
+					this.placeAutotileTile(t.autotiles[k < t.autotiles.length ? k : t.autotiles.length - 1],t.format,t.mask,cx,cy,groups,up,plan.terrain,frame,count,0,t.ringed);
 				}
 			}
 		}
 	}
-	,placeAutotileTile: function(name,format,mask,cx,cy,groups,up,terrain,frame,frames,mouth) {
+	,placeAutotileTile: function(name,format,mask,cx,cy,groups,up,terrain,frame,frames,mouth,ringed) {
+		if(ringed == null) {
+			ringed = false;
+		}
 		if(mouth == null) {
 			mouth = 0;
 		}
 		if(frames == null) {
 			frames = 1;
 		}
-		var lx = cx - this.passRect.x0;
-		var ly = cy - this.passRect.y0;
+		var ox = ringed ? this.passRect.x0 - 1 : this.passRect.x0;
+		var oy = ringed ? this.passRect.y0 - 1 : this.passRect.y0;
+		var lx = cx - ox;
+		var ly = cy - oy;
 		var index;
 		switch(format._hx_index) {
 		case 0:
@@ -21468,7 +21844,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			index = bh_base_Autotile.getCornerIndex(mask,lx,ly);
 			break;
 		case 3:
-			index = bh_base_Autotile.getHexIndex(mask,lx,ly,this.grid,this.passRect.x0,this.passRect.y0) | mouth;
+			index = bh_base_Autotile.getHexIndex(mask,lx,ly,this.grid,ox,oy) | mouth;
 			break;
 		case 4:
 			index = bh_base_Autotile.getNeighborMask4(mask,lx,ly);
@@ -21794,7 +22170,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t == from) {
 						++outsideCount;
-					} else if(ignored == null || t < 0 || !ignored[t]) {
+					} else if(ignored == null || !ignored[t < 0 ? ignored.length - 1 : t]) {
 						other = true;
 					}
 					var cx1 = this.grid.neighbourX(cx,cy,0);
@@ -21812,7 +22188,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t1 == from) {
 						++outsideCount;
-					} else if(ignored == null || t1 < 0 || !ignored[t1]) {
+					} else if(ignored == null || !ignored[t1 < 0 ? ignored.length - 1 : t1]) {
 						other = true;
 					}
 					var cx2 = this.grid.neighbourX(cx,cy,1);
@@ -21830,7 +22206,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t2 == from) {
 						++outsideCount;
-					} else if(ignored == null || t2 < 0 || !ignored[t2]) {
+					} else if(ignored == null || !ignored[t2 < 0 ? ignored.length - 1 : t2]) {
 						other = true;
 					}
 					var cx3 = this.grid.neighbourX(cx,cy,2);
@@ -21848,7 +22224,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t3 == from) {
 						++outsideCount;
-					} else if(ignored == null || t3 < 0 || !ignored[t3]) {
+					} else if(ignored == null || !ignored[t3 < 0 ? ignored.length - 1 : t3]) {
 						other = true;
 					}
 					var cx4 = this.grid.neighbourX(cx,cy,3);
@@ -21866,7 +22242,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t4 == from) {
 						++outsideCount;
-					} else if(ignored == null || t4 < 0 || !ignored[t4]) {
+					} else if(ignored == null || !ignored[t4 < 0 ? ignored.length - 1 : t4]) {
 						other = true;
 					}
 					var cx5 = this.grid.neighbourX(cx,cy,4);
@@ -21884,7 +22260,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t5 == from) {
 						++outsideCount;
-					} else if(ignored == null || t5 < 0 || !ignored[t5]) {
+					} else if(ignored == null || !ignored[t5 < 0 ? ignored.length - 1 : t5]) {
 						other = true;
 					}
 					var cx6 = this.grid.neighbourX(cx,cy,5);
@@ -21902,7 +22278,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						++insideCount;
 					} else if(t6 == from) {
 						++outsideCount;
-					} else if(ignored == null || t6 < 0 || !ignored[t6]) {
+					} else if(ignored == null || !ignored[t6 < 0 ? ignored.length - 1 : t6]) {
 						other = true;
 					}
 				} else {
@@ -21929,7 +22305,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 								++insideCount;
 							} else if(t7 == from) {
 								++outsideCount;
-							} else if(ignored == null || t7 < 0 || !ignored[t7]) {
+							} else if(ignored == null || !ignored[t7 < 0 ? ignored.length - 1 : t7]) {
 								other = true;
 							}
 						}
@@ -22191,6 +22567,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			return;
 		}
 		var span = this.riseSpan;
+		var spanAlong = span > this.riseEnds ? span : this.riseEnds;
 		var _g = 0;
 		var _g1 = this.towardNames.length;
 		while(_g < _g1) {
@@ -22203,8 +22580,8 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			var alongX = px == 1;
 			var a0 = alongX ? c.rect.y0 - span : c.rect.x0 - span;
 			var a1 = alongX ? c.rect.y1 + span : c.rect.x1 + span;
-			var b0 = alongX ? c.rect.x0 - span : c.rect.y0 - span;
-			var b1 = alongX ? c.rect.x1 + span : c.rect.y1 + span;
+			var b0 = alongX ? c.rect.x0 - spanAlong : c.rect.y0 - spanAlong;
+			var b1 = alongX ? c.rect.x1 + spanAlong : c.rect.y1 + spanAlong;
 			var lines = alongX ? this.height : this.width;
 			var _g2 = a0;
 			var _g3 = a1;
@@ -22242,14 +22619,15 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					}
 					var after = next == index;
 					var before = known ? previous == index : this.inside(cx - px,cy - py) && this.riseIndexAt(cx - px,cy - py,ti,dx,dy) == index;
+					var numbered = this.riseNumbered[index];
 					if(!before) {
 						along = 0;
 					} else if(known) {
 						++along;
 					} else {
-						along = rise.sides.length > 1 ? this.runAlong(slot,b,index,cx,cy,px,py,ti) : 0;
+						along = numbered ? this.runAlong(slot,b,index,cx,cy,px,py,ti) : 1;
 					}
-					if(rise.sides.length > 1) {
+					if(numbered) {
 						this.runVersion[slot] = this.rowsVersion;
 						this.runIndex[slot] = index;
 						this.runStart[slot] = b - along;
@@ -22282,6 +22660,19 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 							}
 							innerLast = corner1 == 2;
 						}
+					}
+					var lefts = this.riseLefts[index];
+					var rights = this.riseRights[index];
+					var ends = lefts.length > rights.length ? lefts.length : rights.length;
+					var ahead = after ? 1 : 0;
+					if(after && ends > 1) {
+						while(ahead < ends && this.riseIndexAt(cx + px * (ahead + 1),cy + py * (ahead + 1),ti,dx,dy) == index) ++ahead;
+					}
+					if(before && along < lefts.length && rise.innerLeft != null) {
+						innerFirst = this.cornerAt(cx - px * along,cy - py * along,cx - px * (along + 1),cy - py * (along + 1),dx,dy) == 2;
+					}
+					if(after && ahead < rights.length && rise.innerRight != null) {
+						innerLast = this.cornerAt(cx + px * ahead,cy + py * ahead,cx + px * (ahead + 1),cy + py * (ahead + 1),dx,dy) == 2;
 					}
 					var frames = null;
 					var overLeft = null;
@@ -22359,7 +22750,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 							}
 						}
 					}
-					var role = this.risePieceCollide[index] != null ? bh_base_TileMap.sideRoleOf(rise,before,after,innerFirst,innerLast) : -1;
+					var role = this.risePieceCollide[index] != null ? bh_base_TileMap.sideRoleOf(rise,lefts.length,rights.length,before,after,along,ahead,innerFirst,innerLast) : -1;
 					var _g6 = 0;
 					var _g7 = rise.span;
 					while(_g6 < _g7) {
@@ -22419,7 +22810,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 						}
 						if(groups != null && !(this.hasSideCells && this.sideCellOver(sy * this.width + sx))) {
 							if(frames == null) {
-								frames = this.pieceFramesOf(this.sidePiece(rise,before,after,along,innerFirst,innerLast));
+								frames = this.pieceFramesOf(this.sidePiece(rise,lefts,rights,before,after,along,ahead,innerFirst,innerLast));
 							}
 							var f3 = frames[k < frames.length ? k : frames.length - 1];
 							var _this6 = this.grid;
@@ -22659,46 +23050,57 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 			var top = this.wedges[at + 4];
 			var index = this.wedges[at + 5];
 			var rise = this.tileset.rises[index];
-			var piece = this.wedges[at + 6] == 0 ? rise.outerLeft : rise.outerRight;
-			if(piece == null) {
-				continue;
-			}
-			var frames = null;
+			var left = this.wedges[at + 6] == 0;
+			var pieces = left ? this.riseOuterLefts[index] : this.riseOuterRights[index];
+			var ox = dy != 0 ? left ? -1 : 1 : 0;
+			var oy = dx != 0 ? left ? -1 : 1 : 0;
 			var _g2 = 0;
-			var _g3 = rise.span;
+			var _g3 = pieces.length;
 			while(_g2 < _g3) {
-				var k = _g2++;
-				var sx = bx + dx * (k + 1);
-				var sy = by + dy * (k + 1);
-				if(!this.inside(sx,sy)) {
+				var j = _g2++;
+				var baseX = bx + ox * j;
+				var baseY = by + oy * j;
+				if(j > 0 && (!this.inside(baseX,baseY) || this.levelIndex[baseY * this.width + baseX] >= top)) {
 					break;
 				}
-				if(sx < c.rect.x0 || sx >= c.rect.x1 || sy < c.rect.y0 || sy >= c.rect.y1) {
-					continue;
-				}
-				var i = sy * this.width + sx;
-				var deck = this.bridgeDeck[i];
-				var level = this.levelIndex[i];
-				if((deck > level ? deck : level) >= top || this.sides[i] != 0) {
-					continue;
-				}
-				if(groups != null && !(this.hasSideCells && this.sideCellOver(i))) {
-					if(frames == null) {
-						frames = this.pieceFramesOf(piece);
+				var piece = pieces[left ? pieces.length - 1 - j : j];
+				var frames = null;
+				var _g4 = 0;
+				var _g5 = rise.span;
+				while(_g4 < _g5) {
+					var k = _g4++;
+					var sx = baseX + dx * (k + 1);
+					var sy = baseY + dy * (k + 1);
+					if(!this.inside(sx,sy)) {
+						break;
 					}
-					var f = frames[k < frames.length ? k : frames.length - 1];
-					var _this = this.grid;
-					var frameWidth = f.width;
-					var boxX = _this.pixelX(sx,sy);
-					var tmp = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((_this.tileWidth - frameWidth) / 2 | 0)) + _this.offsetX;
-					var _this1 = this.grid;
-					var frameHeight = f.height;
-					var boxY = _this1.pixelY(sx,sy);
-					groups.add(tmp,(_this1.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + _this1.tileHeight - frameHeight) + _this1.offsetY,f.tile);
+					if(sx < c.rect.x0 || sx >= c.rect.x1 || sy < c.rect.y0 || sy >= c.rect.y1) {
+						continue;
+					}
+					var i = sy * this.width + sx;
+					var deck = this.bridgeDeck[i];
+					var level = this.levelIndex[i];
+					if((deck > level ? deck : level) >= top || this.sides[i] != 0) {
+						continue;
+					}
+					if(groups != null && !(this.hasSideCells && this.sideCellOver(i))) {
+						if(frames == null) {
+							frames = this.pieceFramesOf(piece);
+						}
+						var f = frames[k < frames.length ? k : frames.length - 1];
+						var _this = this.grid;
+						var frameWidth = f.width;
+						var boxX = _this.pixelX(sx,sy);
+						var tmp = (_this.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((_this.tileWidth - frameWidth) / 2 | 0)) + _this.offsetX;
+						var _this1 = this.grid;
+						var frameHeight = f.height;
+						var boxY = _this1.pixelY(sx,sy);
+						groups.add(tmp,(_this1.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + _this1.tileHeight - frameHeight) + _this1.offsetY,f.tile);
+					}
+					this.sides[i] = this.wedges[at + 7];
+					this.sideRises[i] = index;
+					this.sideRole[i] = left ? 4 : 5;
 				}
-				this.sides[i] = this.wedges[at + 7];
-				this.sideRises[i] = index;
-				this.sideRole[i] = this.wedges[at + 6] == 0 ? 4 : 5;
 			}
 		}
 		this.wedgeCount = 0;
@@ -22966,35 +23368,48 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		while(this.riseIndexAt(cx - px * (along + 1),cy - py * (along + 1),toward,step.dx,step.dy) == index) ++along;
 		return along;
 	}
-	,sidePiece: function(rise,before,after,along,innerFirst,innerLast) {
+	,sidePiece: function(rise,lefts,rights,before,after,along,ahead,innerFirst,innerLast) {
 		if(innerLast == null) {
 			innerLast = false;
 		}
 		if(innerFirst == null) {
 			innerFirst = false;
 		}
-		var innerLeft = innerFirst ? rise.innerLeft : null;
-		var innerRight = innerLast ? rise.innerRight : null;
-		var piece;
-		if(before && after) {
-			piece = null;
-		} else if(!before && !after) {
+		if(!before && !after) {
+			var innerLeft = innerFirst ? rise.innerLeft : null;
+			var innerRight = innerLast ? rise.innerRight : null;
 			var inner = innerFirst && innerLast ? rise.singleInner : innerFirst ? rise.singleInnerLeft : innerLast ? rise.singleInnerRight : null;
 			var tmp = inner;
 			var tmp1 = tmp != null ? tmp : rise.single;
 			var tmp = tmp1 != null ? tmp1 : innerLeft;
-			piece = tmp != null ? tmp : innerRight;
-		} else if(before) {
-			var tmp = innerRight;
-			piece = tmp != null ? tmp : rise.right;
+			var piece = tmp != null ? tmp : innerRight;
+			if(piece != null) {
+				return piece;
+			}
 		} else {
-			var tmp = innerLeft;
-			piece = tmp != null ? tmp : rise.left;
+			var at = before && along == 0 ? 1 : along;
+			var piece;
+			switch(bh_base_TileMap.endOf(rise,lefts.length,rights.length,at,ahead,innerFirst,innerLast)) {
+			case 1:
+				piece = lefts[at];
+				break;
+			case 2:
+				piece = rise.innerLeft;
+				break;
+			case 3:
+				piece = rights[rights.length - 1 - ahead];
+				break;
+			case 4:
+				piece = rise.innerRight;
+				break;
+			default:
+				piece = null;
+			}
+			if(piece != null) {
+				return piece;
+			}
 		}
-		if(piece != null) {
-			return piece;
-		}
-		var turn = rise.left != null && along > 0 ? along - 1 : along;
+		var turn = along >= lefts.length ? along - lefts.length : along;
 		return rise.sides[turn % rise.sides.length];
 	}
 	,cellDef: function(name) {
@@ -23166,7 +23581,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 							frame = frames[frame1];
 						}
 						var tile = frame.tile;
-						var turns = entry.turns;
+						var turns = autotiled != null ? this.pieceTurns : entry.turns;
 						var angle = turns * Math.PI / 2;
 						var x;
 						var y;
@@ -23429,13 +23844,15 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 		var x = cx - 1;
 		var e3 = x < 0 || cy < 0 || x >= _gthis.width || cy >= _gthis.height ? -1 : at[cy * _gthis.width + x];
 		var index = (e >= 0 && entries[e].name == name ? 1 : 0) | (e1 >= 0 && entries[e1].name == name ? 2 : 0) | (e2 >= 0 && entries[e2].name == name ? 4 : 0) | (e3 >= 0 && entries[e3].name == name ? 8 : 0);
+		var tmp = entry.autotile;
+		return this.autotilePiece(tmp != null ? tmp : "",index,cx,cy);
+	}
+	,autotilePiece: function(name,index,x,y) {
 		var tileAt = this.tiles.autotileTile;
-		if(tileAt == null) {
-			return null;
-		} else {
-			var tmp = entry.autotile;
-			return tileAt(tmp != null ? tmp : "",index,cx,cy);
-		}
+		var f = tileAt == null ? null : tileAt(name,index,x,y);
+		var turnAt = this.tiles.autotileTurn;
+		this.pieceTurns = f == null || turnAt == null ? 0 : turnAt(name,index,x,y);
+		return f;
 	}
 	,drawCorners: function(c,entries,corners,under,over,top) {
 		var _gthis = this;
@@ -23471,7 +23888,7 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				var n3 = nx1 < 0 || y < 0 || nx1 > _gthis.width || y > _gthis.height ? -1 : corners[y * stride + nx1];
 				var index = (n >= 0 && entries[n].name == name ? 1 : 0) | (n1 >= 0 && entries[n1].name == name ? 2 : 0) | (n2 >= 0 && entries[n2].name == name ? 4 : 0) | (n3 >= 0 && entries[n3].name == name ? 8 : 0);
 				var tmp = entry.autotile;
-				var f = tileAt(tmp != null ? tmp : "",index,x,y);
+				var f = this.autotilePiece(tmp != null ? tmp : "",index,x,y);
 				if(f == null) {
 					continue;
 				}
@@ -23481,10 +23898,24 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 				}
 				var px = x * this.tileSize - (f.width / 2 | 0) + this.grid.offsetX + entry.offsetX;
 				var py = y * this.tileSize + half - f.height + this.grid.offsetY + entry.offsetY;
+				var turns = this.pieceTurns;
+				var angle = turns * Math.PI / 2;
+				var tx = turns == 1 ? px + f.width : px;
+				var ty = turns == 3 ? py + f.width : py;
 				switch(entry.draw) {
 				case "actors":
-					var t = f.tile.clone();
 					var feet = y * this.tileSize + this.grid.offsetY;
+					if(turns != 0) {
+						var g = new h2d_TileGroup(f.tile);
+						g.posChanged = true;
+						g.y = feet;
+						g.content.addTransform(tx,ty - feet,1,1,angle,g.curColor,f.tile);
+						g.set_visible(c.shown);
+						this.actors.add(g,0);
+						c.objects.push(g);
+						continue;
+					}
+					var t = f.tile.clone();
 					t.dy += py - feet;
 					var sprite = new h2d_Bitmap(t);
 					sprite.posChanged = true;
@@ -23496,13 +23927,25 @@ bh_base_TileMap.prototype = $extend(h2d_Object.prototype,{
 					c.objects.push(sprite);
 					break;
 				case "over":
-					over.add(px,py,f.tile);
+					if(turns != 0) {
+						over.addTurned(tx,ty,f.tile,angle);
+					} else {
+						over.add(px,py,f.tile);
+					}
 					break;
 				case "top":
-					top.add(px,py,f.tile);
+					if(turns != 0) {
+						top.addTurned(tx,ty,f.tile,angle);
+					} else {
+						top.add(px,py,f.tile);
+					}
 					break;
 				default:
-					under.add(px,py,f.tile);
+					if(turns != 0) {
+						under.addTurned(tx,ty,f.tile,angle);
+					} else {
+						under.add(px,py,f.tile);
+					}
 				}
 			}
 		}
@@ -32048,6 +32491,9 @@ bh_multianim_MacroManimParser.isHexDigits = function(s) {
 	}
 	return true;
 };
+bh_multianim_MacroManimParser.testedTwice = function(key) {
+	return "loop variable \"" + key + "\" is tested twice in one condition: a condition takes one expression per loop variable (@($" + key + " % 6 == 0) for \"every second and every third\")";
+};
 bh_multianim_MacroManimParser.isShaderGround = function(ts) {
 	if(ts._hx_index == 3) {
 		var _g = ts.type;
@@ -32062,6 +32508,18 @@ bh_multianim_MacroManimParser.isShaderGround = function(ts) {
 		}
 	} else {
 		return false;
+	}
+};
+bh_multianim_MacroManimParser.negated = function(v) {
+	switch(v._hx_index) {
+	case 2:
+		var i = v.i;
+		return bh_multianim_ReferenceableValue.RVInteger(-i);
+	case 5:
+		var f = v.f;
+		return bh_multianim_ReferenceableValue.RVFloat(-f);
+	default:
+		return bh_multianim_ReferenceableValue.EBinop(bh_multianim_RvOp.OpMul,bh_multianim_ReferenceableValue.RVFloat(-1.0),bh_multianim_ReferenceableValue.RVParenthesis(v));
 	}
 };
 bh_multianim_MacroManimParser.rangeStepDirection = function(step) {
@@ -34741,6 +35199,123 @@ bh_multianim_MacroManimParser.prototype = {
 			}
 		}
 	}
+	,conditionIsExpression: function() {
+		var _g = this.tokens[this.tpos].type;
+		switch(_g._hx_index) {
+		case 29:
+			var _g1 = _g.s;
+			return true;
+		case 30:
+			var _g1 = _g.s;
+			return true;
+		case 34:
+			var _g1 = _g.s;
+			if(this.tpos + 1 < this.tokens.length) {
+				var _g = this.tokens[this.tpos + 1].type;
+				switch(_g._hx_index) {
+				case 16:case 17:case 18:case 19:case 20:case 27:
+					return true;
+				case 32:
+					var s = _g.s;
+					if(bh_multianim_MacroManimParser.isKeyword(s,"div")) {
+						return true;
+					} else {
+						return false;
+					}
+					break;
+				default:
+					return false;
+				}
+			} else {
+				return false;
+			}
+			break;
+		default:
+			return false;
+		}
+	}
+	,checkConditionExpression: function(expr,at,defs) {
+		var shown = "@(" + bh_multianim_MultiAnimParser_indexText(expr) + ")";
+		var sides;
+		if(expr._hx_index == 16) {
+			var _g = expr.e1;
+			var _g1 = expr.e2;
+			switch(expr.op._hx_index) {
+			case 6:case 7:case 8:case 9:case 10:case 11:
+				var a = _g;
+				var b = _g1;
+				sides = [a,b];
+				break;
+			default:
+				this.errorAtLine(at.line,at.col,"" + shown + ": a condition that is an expression compares two sides with ==, !=, <, >, <= or >=. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+				sides = [];
+			}
+		} else {
+			this.errorAtLine(at.line,at.col,"" + shown + ": a condition that is an expression compares two sides with ==, !=, <, >, <= or >=. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+			sides = [];
+		}
+		var vars = [];
+		var _g = 0;
+		while(_g < sides.length) {
+			var side = sides[_g];
+			++_g;
+			this.walkConditionExpression(side,shown,at,defs,vars);
+		}
+		if(vars.length == 0) {
+			this.errorAtLine(at.line,at.col,"" + shown + " uses no loop variable, so it is the same for every element. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+		}
+		return vars[0];
+	}
+	,walkConditionExpression: function(rv,shown,at,defs,vars) {
+		switch(rv._hx_index) {
+		case 2:
+			var _g = rv.i;
+			break;
+		case 5:
+			var _g = rv.f;
+			break;
+		case 6:
+			var v = rv.ref;
+			if(Object.prototype.hasOwnProperty.call(defs.h,v)) {
+				this.errorAtLine(at.line,at.col,"" + shown + ": $" + v + " is a parameter, and a condition that is an expression takes only loop variables and numbers: it is worked out as each iteration is built, and a parameter can change after. Test a parameter on its own: @(" + v + " >= 3), @(" + v + " => [a, b])");
+			}
+			if(this.activeFinalNames != null && this.activeFinalNames.indexOf(v) != -1) {
+				this.errorAtLine(at.line,at.col,"" + shown + ": $" + v + " is a @final, and a condition that is an expression takes only loop variables and numbers. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+			}
+			if(this.scopeVars == null || this.scopeVars.indexOf(v) == -1) {
+				this.errorAtLine(at.line,at.col,"" + shown + ": $" + v + " is no loop variable here. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+			}
+			if(vars.indexOf(v) < 0) {
+				vars.push(v);
+			}
+			break;
+		case 10:
+			var e = rv.e;
+			this.walkConditionExpression(e,shown,at,defs,vars);
+			break;
+		case 16:
+			var _g = rv.e1;
+			var _g1 = rv.e2;
+			switch(rv.op._hx_index) {
+			case 0:case 1:case 2:case 3:case 4:case 5:
+				var a = _g;
+				var b = _g1;
+				this.walkConditionExpression(a,shown,at,defs,vars);
+				this.walkConditionExpression(b,shown,at,defs,vars);
+				break;
+			default:
+				this.errorAtLine(at.line,at.col,"" + shown + ": " + bh_multianim_MultiAnimParser_indexText(rv) + " cannot be part of it. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+			}
+			break;
+		case 17:
+			var _g = rv.op;
+			var e = rv.e;
+			this.walkConditionExpression(e,shown,at,defs,vars);
+			break;
+		default:
+			this.errorAtLine(at.line,at.col,"" + shown + ": " + bh_multianim_MultiAnimParser_indexText(rv) + " cannot be part of it. " + bh_multianim_MacroManimParser.conditionExpressionUses);
+		}
+	}
 	,parseConditionalParameters: function(defs) {
 		var result = new haxe_ds_StringMap();
 		while(true) {
@@ -34763,6 +35338,16 @@ bh_multianim_MacroManimParser.prototype = {
 			if(inlStringMapKeyIterator_current1 < inlStringMapKeyIterator_length1) {
 				this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
 			}
+			if(this.conditionIsExpression()) {
+				var at = this.tokens[this.tpos];
+				var expr = this.parseAnything();
+				var key = this.checkConditionExpression(expr,at,defs);
+				if(Object.prototype.hasOwnProperty.call(result.h,key)) {
+					this.errorAtLine(at.line,at.col,bh_multianim_MacroManimParser.testedTwice(key));
+				}
+				result.h[key] = bh_multianim_ConditionalValues.CoTrue(expr);
+				continue;
+			}
 			var paramName;
 			var _g = this.tokens[this.tpos].type;
 			if(_g._hx_index == 34) {
@@ -34779,6 +35364,13 @@ bh_multianim_MacroManimParser.prototype = {
 				this.error("conditional key \"" + paramName + "\" is a @final constant — @final cannot be used as a conditional key (no runtime value slot). Use a programmable parameter instead.");
 			}
 			if(Object.prototype.hasOwnProperty.call(result.h,paramName)) {
+				var _g1 = result.h[paramName];
+				if(_g1 != null) {
+					if(_g1._hx_index == 9) {
+						var _g2 = _g1.expr;
+						this.error(bh_multianim_MacroManimParser.testedTwice(paramName));
+					}
+				}
 				this.error("conditional parameter \"" + paramName + "\" already defined");
 			}
 			switch(this.tokens[this.tpos].type._hx_index) {
@@ -34810,22 +35402,22 @@ bh_multianim_MacroManimParser.prototype = {
 					result.h[paramName] = bh_multianim_ConditionalValues.CoAny;
 					break;
 				default:
-					var _g1 = this.tokens[this.tpos].type;
-					if(_g1._hx_index == 32) {
-						var _g2 = _g1.s;
-						var s1 = _g2;
+					var _g3 = this.tokens[this.tpos].type;
+					if(_g3._hx_index == 32) {
+						var _g4 = _g3.s;
+						var s1 = _g4;
 						if(bh_multianim_MacroManimParser.isKeyword(s1,"greaterthanorequal")) {
 							this.advance();
 							var val1 = this.numericOperand(paramName,defs,">=",this.parseAnything());
 							result.h[paramName] = bh_multianim_ConditionalValues.CoRange(val1,null,false,false);
 						} else {
-							var s2 = _g2;
+							var s2 = _g4;
 							if(bh_multianim_MacroManimParser.isKeyword(s2,"lessthanorequal")) {
 								this.advance();
 								var val2 = this.numericOperand(paramName,defs,"<=",this.parseAnything());
 								result.h[paramName] = bh_multianim_ConditionalValues.CoRange(null,val2,false,false);
 							} else {
-								var s3 = _g2;
+								var s3 = _g4;
 								if(bh_multianim_MacroManimParser.isKeyword(s3,"bit")) {
 									this.advance();
 									this.checkBitTest(paramName,defs);
@@ -34834,7 +35426,7 @@ bh_multianim_MacroManimParser.prototype = {
 									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TBracketClosed);
 									result.h[paramName] = bh_multianim_ConditionalValues.CoFlag(1 << bitIndex);
 								} else {
-									var s4 = _g2;
+									var s4 = _g4;
 									if(bh_multianim_MacroManimParser.isKeyword(s4,"between")) {
 										this.advance();
 										var from = this.numericOperand(paramName,defs,"a range",this.parseAnything());
@@ -36271,6 +36863,9 @@ bh_multianim_MacroManimParser.prototype = {
 		var layerIndex = -1;
 		var alpha = null;
 		var scale = null;
+		var scaleY = null;
+		var flipX = false;
+		var flipY = false;
 		var rotation = null;
 		var tint = null;
 		var conditional = bh_multianim_NodeConditionalValues.NoConditional;
@@ -36354,144 +36949,161 @@ bh_multianim_MacroManimParser.prototype = {
 											this.advance();
 											this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
 											scale = this.parseFloatOrReference();
+											if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TComma)) {
+												scaleY = this.parseFloatOrReference();
+											}
 											this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
 											++atCount;
 										} else {
 											var s6 = _g1;
-											if(bh_multianim_MacroManimParser.isKeyword(s6,"rotate")) {
+											if(bh_multianim_MacroManimParser.isKeyword(s6,"flipX")) {
 												this.advance();
-												this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
-												rotation = this.parseAngleOrReference();
-												this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+												flipX = true;
 												++atCount;
 											} else {
 												var s7 = _g1;
-												if(bh_multianim_MacroManimParser.isKeyword(s7,"else")) {
-													if(conditional._hx_index != 3) {
-														this.error("stacked conditionals are not allowed — use @all() or @any() with comma-separated parameters");
-													}
+												if(bh_multianim_MacroManimParser.isKeyword(s7,"flipY")) {
 													this.advance();
-													if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TOpen)) {
-														conditional = bh_multianim_NodeConditionalValues.ConditionalElse(this.parseConditionalParameters(currentDefs));
-													} else {
-														conditional = bh_multianim_NodeConditionalValues.ConditionalElse(null);
-													}
+													flipY = true;
 													++atCount;
 												} else {
 													var s8 = _g1;
-													if(bh_multianim_MacroManimParser.isKeyword(s8,"default")) {
-														if(conditional._hx_index != 3) {
-															this.error("stacked conditionals are not allowed — use @all() or @any() with comma-separated parameters");
-														}
+													if(bh_multianim_MacroManimParser.isKeyword(s8,"rotate")) {
 														this.advance();
-														conditional = bh_multianim_NodeConditionalValues.ConditionalDefault;
+														this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
+														rotation = this.parseAngleOrReference();
+														this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
 														++atCount;
 													} else {
 														var s9 = _g1;
-														if(bh_multianim_MacroManimParser.isKeyword(s9,"switch")) {
-															if(atCount > 0) {
-																this.error("@switch cannot be combined with other @ modifiers");
-															}
-															if(parent == null) {
-																this.error("@switch cannot be used at root level");
-															}
-															if(!(updatableName._hx_index == 0 && updatableName.name == null)) {
-																this.error("#name cannot be applied to @switch — name the elements inside the arms instead");
+														if(bh_multianim_MacroManimParser.isKeyword(s9,"else")) {
+															if(conditional._hx_index != 3) {
+																this.error("stacked conditionals are not allowed — use @all() or @any() with comma-separated parameters");
 															}
 															this.advance();
-															this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
-															var switchParam;
-															var _g2 = this.tokens[this.tpos].type;
-															if(_g2._hx_index == 34) {
-																var s10 = _g2.s;
-																this.advance();
-																switchParam = s10;
+															if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TOpen)) {
+																conditional = bh_multianim_NodeConditionalValues.ConditionalElse(this.parseConditionalParameters(currentDefs));
 															} else {
-																switchParam = this.expectIdentifierOrString();
+																conditional = bh_multianim_NodeConditionalValues.ConditionalElse(null);
 															}
-															if(this.activeFinalNames != null && this.activeFinalNames.indexOf(switchParam) != -1) {
-																this.error("@switch key \"" + switchParam + "\" is a @final constant — @final cannot be used as a @switch key (no runtime value slot). Use a programmable parameter instead.");
-															}
-															var switchDef = currentDefs.h[switchParam];
-															if(switchDef == null) {
-																this.error("@switch parameter \"" + switchParam + "\" does not have definition");
-															}
-															var _g3 = switchDef.type;
-															switch(_g3._hx_index) {
-															case 2:
-																var _g4 = _g3.bits;
-																this.error("@switch parameter \"" + switchParam + "\" has type Flags which is not supported by @switch — use @(param => bit[N]) instead");
-																break;
-															case 6:
-																this.error("@switch parameter \"" + switchParam + "\" has non-discrete type Float — @switch requires a discrete type (enum, int, string, color, bool, or range)");
-																break;
-															case 11:
-																this.error("@switch parameter \"" + switchParam + "\" has type Array which cannot be matched — @switch requires a discrete type");
-																break;
-															case 12:
-																this.error("@switch parameter \"" + switchParam + "\" has type Tile which cannot be matched — @switch requires a discrete type");
-																break;
-															default:
-															}
-															this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
-															this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
-															this.parseSwitchArms(parent,switchParam,currentDefs);
-															return null;
+															++atCount;
 														} else {
-															var s11 = _g1;
-															if(bh_multianim_MacroManimParser.isKeyword(s11,"flow") && this.tpos + 1 < this.tokens.length && this.tokens[this.tpos + 1].type._hx_index == 12) {
-																this.advance();
-																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TDot);
-																var flowProp = this.expectIdentifierOrString();
-																switch(flowProp.toLowerCase()) {
-																case "absolute":
-																	flowIsAbsolute = true;
-																	break;
-																case "halign":
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
-																	flowHAlign = this.parseFlowAlign();
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
-																	break;
-																case "offset":
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
-																	flowOffsetX = this.parseIntegerOrReference();
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
-																	flowOffsetY = this.parseIntegerOrReference();
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
-																	break;
-																case "valign":
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
-																	flowVAlign = this.parseFlowAlign();
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
-																	break;
-																default:
-																	this.error("unknown flow property: " + flowProp + " (expected halign, valign, offset, absolute)");
+															var s10 = _g1;
+															if(bh_multianim_MacroManimParser.isKeyword(s10,"default")) {
+																if(conditional._hx_index != 3) {
+																	this.error("stacked conditionals are not allowed — use @all() or @any() with comma-separated parameters");
 																}
-																hasFlowProps = true;
+																this.advance();
+																conditional = bh_multianim_NodeConditionalValues.ConditionalDefault;
 																++atCount;
 															} else {
-																var s12 = _g1;
-																if(bh_multianim_MacroManimParser.isKeyword(s12,"final")) {
+																var s11 = _g1;
+																if(bh_multianim_MacroManimParser.isKeyword(s11,"switch")) {
 																	if(atCount > 0) {
-																		this.error("@final cannot be combined with other @ modifiers or conditionals — a @final is always unconditional");
+																		this.error("@switch cannot be combined with other @ modifiers");
+																	}
+																	if(parent == null) {
+																		this.error("@switch cannot be used at root level");
+																	}
+																	if(!(updatableName._hx_index == 0 && updatableName.name == null)) {
+																		this.error("#name cannot be applied to @switch — name the elements inside the arms instead");
 																	}
 																	this.advance();
-																	var name = this.expectIdentifierOrString();
-																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TEquals);
-																	var expr = this.parseAnything();
-																	if(this.scopeVars != null) {
-																		this.scopeVars.push(name);
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
+																	var switchParam;
+																	var _g2 = this.tokens[this.tpos].type;
+																	if(_g2._hx_index == 34) {
+																		var s12 = _g2.s;
+																		this.advance();
+																		switchParam = s12;
+																	} else {
+																		switchParam = this.expectIdentifierOrString();
 																	}
-																	if(this.activeFinalNames != null) {
-																		this.activeFinalNames.push(name);
+																	if(this.activeFinalNames != null && this.activeFinalNames.indexOf(switchParam) != -1) {
+																		this.error("@switch key \"" + switchParam + "\" is a @final constant — @final cannot be used as a @switch key (no runtime value slot). Use a programmable parameter instead.");
 																	}
-																	var finalLiteralType = bh_multianim_MacroManimParser.inferFinalLiteralType(expr);
-																	if(finalLiteralType != null && this.activeFinals != null) {
-																		this.activeFinals.h[name] = finalLiteralType;
+																	var switchDef = currentDefs.h[switchParam];
+																	if(switchDef == null) {
+																		this.error("@switch parameter \"" + switchParam + "\" does not have definition");
 																	}
-																	return this.createNode(bh_multianim_NodeType.FINAL_VAR(name,expr),parent,bh_multianim_NodeConditionalValues.NoConditional,null,null,null,null,-1,bh_multianim_UpdatableNameType.UNTObject(name));
+																	var _g3 = switchDef.type;
+																	switch(_g3._hx_index) {
+																	case 2:
+																		var _g4 = _g3.bits;
+																		this.error("@switch parameter \"" + switchParam + "\" has type Flags which is not supported by @switch — use @(param => bit[N]) instead");
+																		break;
+																	case 6:
+																		this.error("@switch parameter \"" + switchParam + "\" has non-discrete type Float — @switch requires a discrete type (enum, int, string, color, bool, or range)");
+																		break;
+																	case 11:
+																		this.error("@switch parameter \"" + switchParam + "\" has type Array which cannot be matched — @switch requires a discrete type");
+																		break;
+																	case 12:
+																		this.error("@switch parameter \"" + switchParam + "\" has type Tile which cannot be matched — @switch requires a discrete type");
+																		break;
+																	default:
+																	}
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
+																	this.parseSwitchArms(parent,switchParam,currentDefs);
+																	return null;
 																} else {
-																	break _hx_loop1;
+																	var s13 = _g1;
+																	if(bh_multianim_MacroManimParser.isKeyword(s13,"flow") && this.tpos + 1 < this.tokens.length && this.tokens[this.tpos + 1].type._hx_index == 12) {
+																		this.advance();
+																		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TDot);
+																		var flowProp = this.expectIdentifierOrString();
+																		switch(flowProp.toLowerCase()) {
+																		case "absolute":
+																			flowIsAbsolute = true;
+																			break;
+																		case "halign":
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
+																			flowHAlign = this.parseFlowAlign();
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+																			break;
+																		case "offset":
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
+																			flowOffsetX = this.parseIntegerOrReference();
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TComma);
+																			flowOffsetY = this.parseIntegerOrReference();
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+																			break;
+																		case "valign":
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TOpen);
+																			flowVAlign = this.parseFlowAlign();
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TClosed);
+																			break;
+																		default:
+																			this.error("unknown flow property: " + flowProp + " (expected halign, valign, offset, absolute)");
+																		}
+																		hasFlowProps = true;
+																		++atCount;
+																	} else {
+																		var s14 = _g1;
+																		if(bh_multianim_MacroManimParser.isKeyword(s14,"final")) {
+																			if(atCount > 0) {
+																				this.error("@final cannot be combined with other @ modifiers or conditionals — a @final is always unconditional");
+																			}
+																			this.advance();
+																			var name = this.expectIdentifierOrString();
+																			this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TEquals);
+																			var expr = this.parseAnything();
+																			if(this.scopeVars != null) {
+																				this.scopeVars.push(name);
+																			}
+																			if(this.activeFinalNames != null) {
+																				this.activeFinalNames.push(name);
+																			}
+																			var finalLiteralType = bh_multianim_MacroManimParser.inferFinalLiteralType(expr);
+																			if(finalLiteralType != null && this.activeFinals != null) {
+																				this.activeFinals.h[name] = finalLiteralType;
+																			}
+																			return this.createNode(bh_multianim_NodeType.FINAL_VAR(name,expr),parent,bh_multianim_NodeConditionalValues.NoConditional,null,null,null,null,-1,bh_multianim_UpdatableNameType.UNTObject(name));
+																		} else {
+																			break _hx_loop1;
+																		}
+																	}
 																}
 															}
 														}
@@ -36714,6 +37326,7 @@ bh_multianim_MacroManimParser.prototype = {
 				this.advance();
 				var wrapper = this.createNode(bh_multianim_NodeType.POINT,parent,conditional,scale,rotation,alpha,tint,layerIndex,updatableName);
 				this.parseNodes(wrapper,currentDefs);
+				this.finishTransform(wrapper,scale,scaleY,flipX,flipY);
 				return wrapper;
 			} else {
 				node = this.error("expected valid node type, got " + Std.string(this.tokens[this.tpos].type));
@@ -38427,7 +39040,43 @@ bh_multianim_MacroManimParser.prototype = {
 			this.namedElements = slotSavedNamedElements;
 			slotScopeSaved = false;
 		}
+		this.finishTransform(node,scale,scaleY,flipX,flipY);
 		return node;
+	}
+	,finishTransform: function(node,prefixScale,prefixScaleY,prefixFlipX,prefixFlipY) {
+		if(prefixScaleY != null && prefixScale != null && node.scale == prefixScale && node.scaleY == null) {
+			node.scaleY = prefixScaleY;
+		}
+		var tmp = node.flipX;
+		var fx = tmp != null ? tmp : prefixFlipX;
+		var tmp = node.flipY;
+		var fy = tmp != null ? tmp : prefixFlipY;
+		var _g = node.type;
+		var tmp;
+		if(_g._hx_index == 2) {
+			var _g1 = _g.tileSource;
+			var _g1 = _g.hAlign;
+			var _g1 = _g.vAlign;
+			tmp = true;
+		} else {
+			tmp = false;
+		}
+		if(tmp) {
+			node.flipX = fx ? true : null;
+			node.flipY = fy ? true : null;
+			return;
+		}
+		node.flipX = null;
+		node.flipY = null;
+		if(!fx && !fy) {
+			return;
+		}
+		var tmp = node.scale;
+		var sx = tmp != null ? tmp : bh_multianim_ReferenceableValue.RVFloat(1.0);
+		var tmp = node.scaleY;
+		var sy = tmp != null ? tmp : sx;
+		node.scale = fx ? bh_multianim_MacroManimParser.negated(sx) : sx;
+		node.scaleY = fy ? bh_multianim_MacroManimParser.negated(sy) : sy;
 	}
 	,parseRangeStep: function() {
 		var step = this.parseIntegerOrReference();
@@ -39957,175 +40606,192 @@ bh_multianim_MacroManimParser.prototype = {
 										this.error("scale not supported on root");
 									}
 									node.scale = this.parseFloatOrReference();
+									node.scaleY = this.match(bh_multianim__$MacroManimParser_MacroTokenType.TComma) ? this.parseFloatOrReference() : null;
 									this.eatSemicolon();
 								} else {
 									this.parseChildNode(node,defs);
 								}
 							} else {
 								var s4 = _g1;
-								if(bh_multianim_MacroManimParser.isKeyword(s4,"rotate")) {
-									if(this.isPropertyColon()) {
-										this.advance();
-										this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-										if(node == null) {
-											this.error("rotate not supported on root");
-										}
-										node.rotation = this.parseAngleOrReference();
-										this.eatSemicolon();
-									} else {
-										this.parseChildNode(node,defs);
+								if((bh_multianim_MacroManimParser.isKeyword(s4,"flipX") || bh_multianim_MacroManimParser.isKeyword(s4,"flipY")) && this.isPropertyColon()) {
+									this.advance();
+									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+									if(node == null) {
+										this.error("" + s4 + " not supported on root");
 									}
+									var on = this.parseBool();
+									if(bh_multianim_MacroManimParser.isKeyword(s4,"flipX")) {
+										node.flipX = on;
+									} else {
+										node.flipY = on;
+									}
+									this.eatSemicolon();
 								} else {
 									var s5 = _g1;
-									if(bh_multianim_MacroManimParser.isKeyword(s5,"alpha")) {
+									if(bh_multianim_MacroManimParser.isKeyword(s5,"rotate")) {
 										if(this.isPropertyColon()) {
 											this.advance();
 											this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 											if(node == null) {
-												this.error("alpha not supported on root");
+												this.error("rotate not supported on root");
 											}
-											node.alpha = this.parseFloatOrReference();
+											node.rotation = this.parseAngleOrReference();
 											this.eatSemicolon();
 										} else {
 											this.parseChildNode(node,defs);
 										}
 									} else {
 										var s6 = _g1;
-										if(bh_multianim_MacroManimParser.isKeyword(s6,"tint")) {
+										if(bh_multianim_MacroManimParser.isKeyword(s6,"alpha")) {
 											if(this.isPropertyColon()) {
 												this.advance();
 												this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 												if(node == null) {
-													this.error("tint not supported on root");
+													this.error("alpha not supported on root");
 												}
-												node.tint = this.parseColorOrReference();
+												node.alpha = this.parseFloatOrReference();
 												this.eatSemicolon();
 											} else {
 												this.parseChildNode(node,defs);
 											}
 										} else {
 											var s7 = _g1;
-											if(bh_multianim_MacroManimParser.isKeyword(s7,"filter")) {
+											if(bh_multianim_MacroManimParser.isKeyword(s7,"tint")) {
 												if(this.isPropertyColon()) {
 													this.advance();
 													this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 													if(node == null) {
-														this.error("filter not supported on root");
+														this.error("tint not supported on root");
 													}
-													this.rejectFilterOnGround(node);
-													node.filter = this.parseFilter();
+													node.tint = this.parseColorOrReference();
 													this.eatSemicolon();
 												} else {
 													this.parseChildNode(node,defs);
 												}
 											} else {
 												var s8 = _g1;
-												if(bh_multianim_MacroManimParser.isKeyword(s8,"layer")) {
+												if(bh_multianim_MacroManimParser.isKeyword(s8,"filter")) {
 													if(this.isPropertyColon()) {
 														this.advance();
 														this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 														if(node == null) {
-															this.error("layer not supported on root");
+															this.error("filter not supported on root");
 														}
-														node.layer = this.parseInteger();
+														this.rejectFilterOnGround(node);
+														node.filter = this.parseFilter();
 														this.eatSemicolon();
 													} else {
 														this.parseChildNode(node,defs);
 													}
 												} else {
 													var s9 = _g1;
-													if(bh_multianim_MacroManimParser.isKeyword(s9,"smooth")) {
+													if(bh_multianim_MacroManimParser.isKeyword(s9,"layer")) {
 														if(this.isPropertyColon()) {
 															this.advance();
 															this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 															if(node == null) {
-																this.error("smooth not supported on root");
+																this.error("layer not supported on root");
 															}
-															node.smooth = this.parseBool();
+															node.layer = this.parseInteger();
 															this.eatSemicolon();
 														} else {
 															this.parseChildNode(node,defs);
 														}
 													} else {
 														var s10 = _g1;
-														if(bh_multianim_MacroManimParser.isKeyword(s10,"blendmode")) {
+														if(bh_multianim_MacroManimParser.isKeyword(s10,"smooth")) {
 															if(this.isPropertyColon()) {
 																this.advance();
 																this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
 																if(node == null) {
-																	this.error("blendMode not supported on root");
+																	this.error("smooth not supported on root");
 																}
-																var bm = this.tryParseBlendMode();
-																if(bm == null) {
-																	this.error("unknown blend mode");
-																}
-																node.blendMode = bm;
+																node.smooth = this.parseBool();
 																this.eatSemicolon();
 															} else {
 																this.parseChildNode(node,defs);
 															}
 														} else {
 															var s11 = _g1;
-															if(bh_multianim_MacroManimParser.isKeyword(s11,"import")) {
-																if(node != null) {
-																	this.error("import goes at the top level of a file, not in a body");
-																}
-																this.advance();
-																var file = this.expectIdentifierOrString();
-																this.expectKeyword("as");
-																var aliasAt = this.tokens[this.tpos];
-																var importName = this.expectIdentifierOrString();
-																this.eatSemicolon();
-																if(Object.prototype.hasOwnProperty.call(this.importPaths.h,importName)) {
-																	this.errorAtLine(aliasAt.line,aliasAt.col,"import alias \"" + importName + "\" is already taken by import \"" + this.importPaths.h[importName] + "\": give each import its own alias");
-																}
-																this.importPaths.h[importName] = file;
-																if(this.resourceLoader != null) {
-																	var loadedFile = this.resourceLoader.loadMultiAnim(file);
-																	if(loadedFile == null) {
-																		this.error("could not load multiAnim file " + file);
+															if(bh_multianim_MacroManimParser.isKeyword(s11,"blendmode")) {
+																if(this.isPropertyColon()) {
+																	this.advance();
+																	this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
+																	if(node == null) {
+																		this.error("blendMode not supported on root");
 																	}
-																	this.imports.h[importName] = loadedFile;
+																	var bm = this.tryParseBlendMode();
+																	if(bm == null) {
+																		this.error("unknown blend mode");
+																	}
+																	node.blendMode = bm;
+																	this.eatSemicolon();
+																} else {
+																	this.parseChildNode(node,defs);
 																}
 															} else {
-																var firstIndex = this.tpos;
-																var newNode = this.parseNode(bh_multianim_UpdatableNameType.UNTObject(null),node,defs);
-																if(node == null) {
-																	this.currentName = null;
-																}
-																if(newNode != null) {
+																var s12 = _g1;
+																if(bh_multianim_MacroManimParser.isKeyword(s12,"import")) {
+																	if(node != null) {
+																		this.error("import goes at the top level of a file, not in a body");
+																	}
+																	this.advance();
+																	var file = this.expectIdentifierOrString();
+																	this.expectKeyword("as");
+																	var aliasAt = this.tokens[this.tpos];
+																	var importName = this.expectIdentifierOrString();
+																	this.eatSemicolon();
+																	if(Object.prototype.hasOwnProperty.call(this.importPaths.h,importName)) {
+																		this.errorAtLine(aliasAt.line,aliasAt.col,"import alias \"" + importName + "\" is already taken by import \"" + this.importPaths.h[importName] + "\": give each import its own alias");
+																	}
+																	this.importPaths.h[importName] = file;
+																	if(this.resourceLoader != null) {
+																		var loadedFile = this.resourceLoader.loadMultiAnim(file);
+																		if(loadedFile == null) {
+																			this.error("could not load multiAnim file " + file);
+																		}
+																		this.imports.h[importName] = loadedFile;
+																	}
+																} else {
+																	var firstIndex = this.tpos;
+																	var newNode = this.parseNode(bh_multianim_UpdatableNameType.UNTObject(null),node,defs);
 																	if(node == null) {
-																		var n2;
-																		var _g4 = newNode.updatableName;
-																		switch(_g4._hx_index) {
-																		case 0:
-																			var n3 = _g4.name;
-																			n2 = n3;
-																			break;
-																		case 1:
-																			var n4 = _g4.name;
-																			n2 = n4;
-																			break;
-																		case 2:
-																			var _g5 = _g4.index;
-																			var n5 = _g4.name;
-																			n2 = n5;
-																			break;
-																		case 3:
-																			var _g6 = _g4.indexX;
-																			var _g7 = _g4.indexY;
-																			var n6 = _g4.name;
-																			n2 = n6;
-																			break;
+																		this.currentName = null;
+																	}
+																	if(newNode != null) {
+																		if(node == null) {
+																			var n2;
+																			var _g4 = newNode.updatableName;
+																			switch(_g4._hx_index) {
+																			case 0:
+																				var n3 = _g4.name;
+																				n2 = n3;
+																				break;
+																			case 1:
+																				var n4 = _g4.name;
+																				n2 = n4;
+																				break;
+																			case 2:
+																				var _g5 = _g4.index;
+																				var n5 = _g4.name;
+																				n2 = n5;
+																				break;
+																			case 3:
+																				var _g6 = _g4.indexX;
+																				var _g7 = _g4.indexY;
+																				var n6 = _g4.name;
+																				n2 = n6;
+																				break;
+																			}
+																			if(n2 == null) {
+																				var at = this.tokens[firstIndex];
+																				this.errorAtLine(at.line,at.col,"a root element needs a #name (#name " + this.elementWord(firstIndex) + "…), or goes inside a programmable");
+																			}
+																			this.addNode(n2,newNode);
+																			this.markRootBlock(newNode,n2,firstIndex,false);
+																		} else {
+																			node.children.push(newNode);
 																		}
-																		if(n2 == null) {
-																			var at = this.tokens[firstIndex];
-																			this.errorAtLine(at.line,at.col,"a root element needs a #name (#name " + this.elementWord(firstIndex) + "…), or goes inside a programmable");
-																		}
-																		this.addNode(n2,newNode);
-																		this.markRootBlock(newNode,n2,firstIndex,false);
-																	} else {
-																		node.children.push(newNode);
 																	}
 																}
 															}
@@ -40150,8 +40816,8 @@ bh_multianim_MacroManimParser.prototype = {
 				if(this.match(bh_multianim__$MacroManimParser_MacroTokenType.TOpen)) {
 					var _g8 = this.tokens[this.tpos].type;
 					if(_g8._hx_index == 32) {
-						var s12 = _g8.s;
-						if(bh_multianim_MacroManimParser.isKeyword(s12,"updatable")) {
+						var s13 = _g8.s;
+						if(bh_multianim_MacroManimParser.isKeyword(s13,"updatable")) {
 							this.advance();
 							nameType = bh_multianim_UpdatableNameType.UNTUpdatable(name);
 						}
@@ -40212,8 +40878,8 @@ bh_multianim_MacroManimParser.prototype = {
 				var exported = false;
 				var _g19 = this.tokens[this.tpos].type;
 				if(_g19._hx_index == 32) {
-					var s13 = _g19.s;
-					if(bh_multianim_MacroManimParser.isKeyword(s13,"export")) {
+					var s14 = _g19.s;
+					if(bh_multianim_MacroManimParser.isKeyword(s14,"export")) {
 						if(node != null) {
 							this.error("#" + name + ": only a root block can be exported — export goes between a root block's #name and its kind: #name export programmable(...)");
 						}
@@ -42478,6 +43144,26 @@ bh_multianim_MacroManimParser.prototype = {
 				}
 			}
 		}
+		if(fmt == bh_multianim_AutotileFormat.Hex64 && transforms != null) {
+			var map = transforms;
+			var _g_map = map;
+			var _g_keys = map.keys();
+			while(_g_keys.hasNext()) {
+				var key = _g_keys.next();
+				var _g_value = _g_map.get(key);
+				var _g_key = key;
+				var key1 = _g_key;
+				var turns = _g_value;
+				var _g = 0;
+				while(_g < turns.length) {
+					var turn = turns[_g];
+					++_g;
+					if((turn >> 2 & 3 & 1) != 0) {
+						this.error("autotile mapping " + key1 + ": a hex64 piece is laid on a hex, which a quarter turn (rot90, rot270) does not keep; flipX, flipY and rot180 do");
+					}
+				}
+			}
+		}
 		if(sides != null || facingOther) {
 			var tmp = sides;
 			var order = tmp != null ? tmp : [0,1,2,3,4,5];
@@ -43698,8 +44384,8 @@ bh_multianim_MacroManimParser.prototype = {
 																	do {
 																		var at = this.tokens[this.tpos];
 																		var name = this.expectIdentifierOrString();
-																		if(name == "none") {
-																			this.errorAtLine(at.line,at.col,"transition " + from + ", " + to + ": ignore: none - none is no terrain (the map's edge and its none cells are not ignored); ignore: names terrains below " + to);
+																		if(name == "none" && from == "none") {
+																			this.errorAtLine(at.line,at.col,"transition " + from + ", " + to + ": ignore: none - none is the terrain the edge is drawn toward; leave it out of ignore:");
 																		}
 																		if(name == to) {
 																			this.errorAtLine(at.line,at.col,"transition " + from + ", " + to + ": ignore: " + to + " is the transition's own terrain; leave it out (ignore: names terrains below " + to + " that count as " + to + ")");
@@ -44024,6 +44710,9 @@ bh_multianim_MacroManimParser.prototype = {
 			if(gridKind != "orthogonal" && (r.outerLeft != null || r.outerRight != null || r.innerLeft != null || r.innerRight != null || r.singleInnerLeft != null || r.singleInnerRight != null || r.singleInner != null)) {
 				this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + ": outerLeft:, outerRight:, innerLeft:, innerRight:, singleInnerLeft:, singleInnerRight: and singleInner: are for the square grid; off it a raised cell is lifted and shows its own faces");
 			}
+			if(gridKind != "orthogonal" && (r.lefts != null || r.rights != null)) {
+				this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + ": left: and right: of several pieces are for the square grid; off it a raised cell is lifted, a piece a level");
+			}
 			if(r.foot == true && gridKind == "orthogonal") {
 				this.error("rise " + (r.rise == 0 ? "any" : r.rise == null ? "null" : "" + r.rise) + ": foot: is for the isometric and hex grids, where a side is a piece a level; on the square grid a rise of that many levels draws its own foot in its span: frames");
 			}
@@ -44290,6 +44979,9 @@ bh_multianim_MacroManimParser.prototype = {
 			while(_g2 < _g3) {
 				var k = _g2++;
 				var name = [t[0].ignore[k]];
+				if(name[0] == "none") {
+					continue;
+				}
 				var at = transitionIgnoreAt[ti][k];
 				var ignoredIndex = Lambda.findIndex(terrains,(function(name) {
 					return function(x) {
@@ -44893,10 +45585,12 @@ bh_multianim_MacroManimParser.prototype = {
 	}
 	,parseTilesetRise: function(riseLevels,terrain,rise) {
 		var sides = [];
-		var left = null;
-		var right = null;
+		var lefts = [];
+		var rights = [];
 		var single = null;
 		var corners_h = Object.create(null);
+		var outerLefts = [];
+		var outerRights = [];
 		var span = null;
 		var foot = null;
 		var toward = "down";
@@ -44937,68 +45631,65 @@ bh_multianim_MacroManimParser.prototype = {
 							this.parseNameList(sides);
 						} else {
 							var s3 = _g1;
-							if(bh_multianim_MacroManimParser.isKeyword(s3,"left")) {
+							if(bh_multianim_MacroManimParser.isKeyword(s3,"left") || bh_multianim_MacroManimParser.isKeyword(s3,"right") || bh_multianim_MacroManimParser.isKeyword(s3,"outerleft") || bh_multianim_MacroManimParser.isKeyword(s3,"outerright")) {
 								this.advance();
 								this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-								left = this.expectIdentifierOrString();
+								var list = bh_multianim_MacroManimParser.isKeyword(s3,"left") ? lefts : bh_multianim_MacroManimParser.isKeyword(s3,"right") ? rights : bh_multianim_MacroManimParser.isKeyword(s3,"outerleft") ? outerLefts : outerRights;
+								if(list.length > 0) {
+									this.error("rise " + rise + ": " + s3 + ": is given twice (several are one list: " + s3 + ": \"a\", \"b\")");
+								}
+								this.parseNameList(list);
 							} else {
 								var s4 = _g1;
-								if(bh_multianim_MacroManimParser.isKeyword(s4,"right")) {
+								if(bh_multianim_MacroManimParser.isKeyword(s4,"single")) {
 									this.advance();
 									this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-									right = this.expectIdentifierOrString();
+									single = this.expectIdentifierOrString();
 								} else {
 									var s5 = _g1;
-									if(bh_multianim_MacroManimParser.isKeyword(s5,"single")) {
+									if(bh_multianim_MacroManimParser.isKeyword(s5,"innerleft") || bh_multianim_MacroManimParser.isKeyword(s5,"innerright") || bh_multianim_MacroManimParser.isKeyword(s5,"singleinnerleft") || bh_multianim_MacroManimParser.isKeyword(s5,"singleinnerright") || bh_multianim_MacroManimParser.isKeyword(s5,"singleinner")) {
 										this.advance();
 										this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-										single = this.expectIdentifierOrString();
+										var key = s5.toLowerCase();
+										if(Object.prototype.hasOwnProperty.call(corners_h,key)) {
+											this.error("rise " + rise + ": " + s5 + ": is given twice");
+										}
+										corners_h[key] = this.expectIdentifierOrString();
 									} else {
 										var s6 = _g1;
-										if(bh_multianim_MacroManimParser.isKeyword(s6,"outerleft") || bh_multianim_MacroManimParser.isKeyword(s6,"outerright") || bh_multianim_MacroManimParser.isKeyword(s6,"innerleft") || bh_multianim_MacroManimParser.isKeyword(s6,"innerright") || bh_multianim_MacroManimParser.isKeyword(s6,"singleinnerleft") || bh_multianim_MacroManimParser.isKeyword(s6,"singleinnerright") || bh_multianim_MacroManimParser.isKeyword(s6,"singleinner")) {
+										if(bh_multianim_MacroManimParser.isKeyword(s6,"span")) {
 											this.advance();
 											this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-											var key = s6.toLowerCase();
-											if(Object.prototype.hasOwnProperty.call(corners_h,key)) {
-												this.error("rise " + rise + ": " + s6 + ": is given twice");
+											var cells = this.parseInteger();
+											if(cells <= 0) {
+												this.error("span is 1 cell or more");
 											}
-											corners_h[key] = this.expectIdentifierOrString();
+											span = cells;
 										} else {
 											var s7 = _g1;
-											if(bh_multianim_MacroManimParser.isKeyword(s7,"span")) {
+											if(bh_multianim_MacroManimParser.isKeyword(s7,"foot")) {
 												this.advance();
 												this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-												var cells = this.parseInteger();
-												if(cells <= 0) {
-													this.error("span is 1 cell or more");
+												if(foot != null) {
+													this.error("rise " + rise + ": foot: is given twice");
 												}
-												span = cells;
+												foot = this.parseBool();
 											} else {
 												var s8 = _g1;
-												if(bh_multianim_MacroManimParser.isKeyword(s8,"foot")) {
+												if(bh_multianim_MacroManimParser.isKeyword(s8,"toward")) {
 													this.advance();
 													this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-													if(foot != null) {
-														this.error("rise " + rise + ": foot: is given twice");
+													toward = this.expectIdentifierOrString().toLowerCase();
+													if(["down","up","left","right","se","sw","s","lower"].indexOf(toward) == -1) {
+														this.error("rise " + rise + ": toward: is down, up, left or right (se, sw, s or lower on the isometric and hex grids), got " + toward);
 													}
-													foot = this.parseBool();
 												} else {
 													var s9 = _g1;
-													if(bh_multianim_MacroManimParser.isKeyword(s9,"toward")) {
+													if(bh_multianim_MacroManimParser.isKeyword(s9,"metadata")) {
 														this.advance();
-														this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TColon);
-														toward = this.expectIdentifierOrString().toLowerCase();
-														if(["down","up","left","right","se","sw","s","lower"].indexOf(toward) == -1) {
-															this.error("rise " + rise + ": toward: is down, up, left or right (se, sw, s or lower on the isometric and hex grids), got " + toward);
-														}
+														metadata = this.parseTileMetadata();
 													} else {
-														var s10 = _g1;
-														if(bh_multianim_MacroManimParser.isKeyword(s10,"metadata")) {
-															this.advance();
-															metadata = this.parseTileMetadata();
-														} else {
-															this.error("unexpected rise property: " + Std.string(this.tokens[this.tpos].type));
-														}
+														this.error("unexpected rise property: " + Std.string(this.tokens[this.tpos].type));
 													}
 												}
 											}
@@ -45027,10 +45718,16 @@ bh_multianim_MacroManimParser.prototype = {
 				var has;
 				switch(piece) {
 				case "left":
-					has = left != null;
+					has = lefts.length > 0;
+					break;
+				case "outerLeft":
+					has = outerLefts.length > 0;
+					break;
+				case "outerRight":
+					has = outerRights.length > 0;
 					break;
 				case "right":
-					has = right != null;
+					has = rights.length > 0;
 					break;
 				case "side":
 					has = true;
@@ -45046,7 +45743,7 @@ bh_multianim_MacroManimParser.prototype = {
 				}
 			}
 		}
-		return { rise : riseLevels, terrain : terrain, side : sides[0], sides : sides, left : left, right : right, single : single, outerLeft : corners_h["outerleft"], outerRight : corners_h["outerright"], innerLeft : corners_h["innerleft"], innerRight : corners_h["innerright"], singleInnerLeft : corners_h["singleinnerleft"], singleInnerRight : corners_h["singleinnerright"], singleInner : corners_h["singleinner"], span : span != null ? span : 0, foot : foot, toward : toward, collide : collide, collidePieces : collidePieces, metadata : metadata};
+		return { rise : riseLevels, terrain : terrain, side : sides[0], sides : sides, left : lefts.length > 0 ? lefts[0] : null, right : rights.length > 0 ? rights[rights.length - 1] : null, lefts : lefts.length > 1 ? lefts : null, rights : rights.length > 1 ? rights : null, single : single, outerLeft : outerLefts.length > 0 ? outerLefts[outerLefts.length - 1] : null, outerRight : outerRights.length > 0 ? outerRights[0] : null, outerLefts : outerLefts.length > 1 ? outerLefts : null, outerRights : outerRights.length > 1 ? outerRights : null, innerLeft : corners_h["innerleft"], innerRight : corners_h["innerright"], singleInnerLeft : corners_h["singleinnerleft"], singleInnerRight : corners_h["singleinnerright"], singleInner : corners_h["singleinner"], span : span != null ? span : 0, foot : foot, toward : toward, collide : collide, collidePieces : collidePieces, metadata : metadata};
 	}
 	,parseRiseCollide: function(rise) {
 		this.expect(bh_multianim__$MacroManimParser_MacroTokenType.TCurlyOpen);
@@ -48320,6 +49017,10 @@ bh_multianim_IncrementalUpdateContext.prototype = {
 		if(scale != null) {
 			bh_multianim_MultiAnimBuilder.collectParamRefs(scale,refs);
 		}
+		var scaleY = node.scaleY;
+		if(scaleY != null) {
+			bh_multianim_MultiAnimBuilder.collectParamRefs(scaleY,refs);
+		}
 		var rotation = node.rotation;
 		if(rotation != null) {
 			bh_multianim_MultiAnimBuilder.collectParamRefs(rotation,refs);
@@ -50664,6 +51365,7 @@ bh_multianim_SwitchArmResults.prototype = {
 	,__class__: bh_multianim_SwitchArmResults
 };
 var bh_multianim_MultiAnimBuilder = function(data,resourceLoader,sourceName) {
+	this.autotileTurnPages = new haxe_ds_StringMap();
 	this.updateRoot = null;
 	this.extContextInUpdate = null;
 	this.tweenManager = null;
@@ -51118,6 +51820,10 @@ bh_multianim_MultiAnimBuilder.collectConditionalValueParamRefs = function(cv,res
 			++_g;
 			bh_multianim_MultiAnimBuilder.collectConditionalValueParamRefs(v,result);
 		}
+		break;
+	case 9:
+		var expr = cv.expr;
+		bh_multianim_MultiAnimBuilder.collectParamRefs(expr,result);
 		break;
 	default:
 	}
@@ -52180,6 +52886,7 @@ bh_multianim_MultiAnimBuilder.collectNodeParamRefs = function(node,inPlace,extIn
 		}
 	}
 	value(node.scale);
+	value(node.scaleY);
 	value(node.rotation);
 	value(node.alpha);
 	value(node.tint);
@@ -52556,6 +53263,21 @@ bh_multianim_MultiAnimBuilder.effectiveSmooth = function(node) {
 		n = n.parent;
 	}
 	return null;
+};
+bh_multianim_MultiAnimBuilder.mirroredInFrame = function(tile,flipX,flipY,fw,fh) {
+	if(!flipX && !flipY) {
+		return tile;
+	}
+	var placed = tile.clone();
+	if(flipX) {
+		placed.flipX();
+	}
+	if(flipY) {
+		placed.flipY();
+	}
+	placed.dx = flipX ? fw - tile.dx - tile.width : tile.dx;
+	placed.dy = flipY ? fh - tile.dy - tile.height : tile.dy;
+	return placed;
 };
 bh_multianim_MultiAnimBuilder.autotileTileCount = function(format) {
 	switch(format._hx_index) {
@@ -54884,7 +55606,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(textDef.textAlignWidth == null) {
 			return;
 		}
-		var scaleAdjust = node.scale != null ? this.resolveAsNumber(node.scale) : 1.0;
+		var scaleAdjust = node.scale != null ? Math.abs(this.resolveAsNumber(node.scale)) : 1.0;
 		var _g = textDef.textAlignWidth;
 		switch(_g._hx_index) {
 		case 0:
@@ -54941,6 +55663,9 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(sized && node.scale != null) {
 			bh_multianim_MultiAnimBuilder.collectParamRefs(node.scale,refs);
 		}
+		if(sized && node.scaleY != null) {
+			bh_multianim_MultiAnimBuilder.collectParamRefs(node.scaleY,refs);
+		}
 	}
 	,applyAutoFit: function(t,textDef,node) {
 		var autoFitFonts = textDef.autoFitFonts;
@@ -54948,7 +55673,9 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(autoFitFonts == null || autoFitMode == null) {
 			return;
 		}
-		var scaleAdjust = node.scale != null ? this.resolveAsNumber(node.scale) : 1.0;
+		var scaleAdjust = node.scale != null ? Math.abs(this.resolveAsNumber(node.scale)) : 1.0;
+		var scaleYRV = node.scaleY;
+		var scaleAdjustY = scaleYRV != null ? Math.abs(this.resolveAsNumber(scaleYRV)) : scaleAdjust;
 		var fitWidth = null;
 		var fitHeight = null;
 		switch(autoFitMode._hx_index) {
@@ -54956,7 +55683,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var w = autoFitMode.w;
 			var h = autoFitMode.h;
 			fitWidth = this.resolveAsNumber(w) / scaleAdjust;
-			fitHeight = this.resolveAsNumber(h) / scaleAdjust;
+			fitHeight = this.resolveAsNumber(h) / scaleAdjustY;
 			break;
 		case 0:case 2:
 			fitWidth = t.maxWidth != null ? t.maxWidth : null;
@@ -54965,7 +55692,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var w = autoFitMode.w;
 			var h = autoFitMode.h;
 			fitWidth = this.resolveAsNumber(w) / scaleAdjust;
-			fitHeight = this.resolveAsNumber(h) / scaleAdjust;
+			fitHeight = this.resolveAsNumber(h) / scaleAdjustY;
 			break;
 		}
 		if(fitWidth == null) {
@@ -55213,6 +55940,9 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				}
 			}
 			return false;
+		case 9:
+			var expr = condValue.expr;
+			return this.resolveAsBool(expr);
 		}
 		return true;
 	}
@@ -56120,13 +56850,15 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					var hexCapture = bh_multianim_MultiAnimParser.getHexCoordinateSystem(node);
 					var _nodeScale = node.scale;
 					var pixelScaleCapture = _nodeScale != null ? this.resolveAsNumber(_nodeScale) : 1.0;
+					var _nodeScaleY = node.scaleY;
+					var pixelScaleYCapture = _nodeScaleY != null ? this.resolveAsNumber(_nodeScaleY) : pixelScaleCapture;
 					ctx.trackExpression(function() {
 						var result = _gthis.drawPixels(shapesCapture,gridCapture,hexCapture);
 						pl.set_tile(result.pixelLines.tile);
 						pl.data = result.pixelLines.data;
 						pl.set_width(result.pixelLines.tile.width);
 						pl.set_height(result.pixelLines.tile.height);
-						pl.moveShapesTo(result.minX * pixelScaleCapture,result.minY * pixelScaleCapture);
+						pl.moveShapesTo(result.minX * pixelScaleCapture,result.minY * pixelScaleYCapture);
 					},pxRefs,object);
 				}
 			}
@@ -56498,6 +57230,10 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var _scale = node.scale;
 		if(_scale != null) {
 			bh_multianim_MultiAnimBuilder.collectParamRefs(_scale,extRefs);
+		}
+		var _scaleY = node.scaleY;
+		if(_scaleY != null) {
+			bh_multianim_MultiAnimBuilder.collectParamRefs(_scaleY,extRefs);
 		}
 		var _rotation = node.rotation;
 		if(_rotation != null) {
@@ -58067,60 +58803,130 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var _g = node.type;
 		switch(_g._hx_index) {
 		case 2:
-			var tileSource = _g.tileSource;
-			var hAlign = _g.hAlign;
-			var vAlign = _g.vAlign;
-			var tile = this.loadTileSource(tileSource);
-			var frame = this.framedSheetFrame(tileSource);
-			if(frame != null) {
-				tile = bh_base_FramedBitmap.placed(tile,frame,bh_multianim_MultiAnimBuilder.frameAnchorX(tileSource,hAlign),bh_multianim_MultiAnimBuilder.frameAnchorY(tileSource,vAlign));
+			var _g1 = _g.tileSource;
+			var _g2 = _g.hAlign;
+			var _g3 = _g.vAlign;
+			if(_g1._hx_index == 3) {
+				var _g4 = _g1.type;
+				if(_g4._hx_index == 3) {
+					var autotileName = _g4.autotileName;
+					var index = _g4.index;
+					var hAlign = _g2;
+					var vAlign = _g3;
+					this.addAutotileToTileGroup(node,this.resolveAsString(autotileName),this.resolveAsInteger(index),hAlign,vAlign,currentPos,tileGroup);
+					tileGroupTile = null;
+				} else {
+					var tileSource = _g1;
+					var hAlign = _g2;
+					var vAlign = _g3;
+					var tile = this.loadTileSource(tileSource);
+					var frame = this.framedSheetFrame(tileSource);
+					if(frame != null) {
+						tile = bh_base_FramedBitmap.placed(tile,frame,bh_multianim_MultiAnimBuilder.frameAnchorX(tileSource,hAlign),bh_multianim_MultiAnimBuilder.frameAnchorY(tileSource,vAlign));
+					} else {
+						var height = tile.height;
+						var width = tile.width;
+						var hasPivot;
+						if(tileSource._hx_index == 6) {
+							var _g4 = tileSource.pivotX;
+							var _g4 = tileSource.pivotY;
+							var _g4 = tileSource.inner;
+							hasPivot = true;
+						} else {
+							hasPivot = false;
+						}
+						var dh;
+						if(hasPivot) {
+							dh = tile.dy;
+						} else {
+							switch(vAlign._hx_index) {
+							case 0:
+								dh = 0.;
+								break;
+							case 1:
+								dh = -(height * .5);
+								break;
+							case 2:
+								dh = -height;
+								break;
+							}
+						}
+						var wh;
+						if(hasPivot) {
+							wh = tile.dx;
+						} else {
+							switch(hAlign._hx_index) {
+							case 0:
+								wh = 0.;
+								break;
+							case 1:
+								wh = -width;
+								break;
+							case 2:
+								wh = -(width * .5);
+								break;
+							}
+						}
+						tile = tile.sub(0,0,width,height,wh,dh);
+					}
+					tileGroupTile = tile;
+				}
 			} else {
-				var height = tile.height;
-				var width = tile.width;
-				var hasPivot;
-				if(tileSource._hx_index == 6) {
-					var _g1 = tileSource.pivotX;
-					var _g1 = tileSource.pivotY;
-					var _g1 = tileSource.inner;
-					hasPivot = true;
+				var tileSource = _g1;
+				var hAlign = _g2;
+				var vAlign = _g3;
+				var tile = this.loadTileSource(tileSource);
+				var frame = this.framedSheetFrame(tileSource);
+				if(frame != null) {
+					tile = bh_base_FramedBitmap.placed(tile,frame,bh_multianim_MultiAnimBuilder.frameAnchorX(tileSource,hAlign),bh_multianim_MultiAnimBuilder.frameAnchorY(tileSource,vAlign));
 				} else {
-					hasPivot = false;
-				}
-				var dh;
-				if(hasPivot) {
-					dh = tile.dy;
-				} else {
-					switch(vAlign._hx_index) {
-					case 0:
-						dh = 0.;
-						break;
-					case 1:
-						dh = -(height * .5);
-						break;
-					case 2:
-						dh = -height;
-						break;
+					var height = tile.height;
+					var width = tile.width;
+					var hasPivot;
+					if(tileSource._hx_index == 6) {
+						var _g1 = tileSource.pivotX;
+						var _g1 = tileSource.pivotY;
+						var _g1 = tileSource.inner;
+						hasPivot = true;
+					} else {
+						hasPivot = false;
 					}
-				}
-				var wh;
-				if(hasPivot) {
-					wh = tile.dx;
-				} else {
-					switch(hAlign._hx_index) {
-					case 0:
-						wh = 0.;
-						break;
-					case 1:
-						wh = -width;
-						break;
-					case 2:
-						wh = -(width * .5);
-						break;
+					var dh;
+					if(hasPivot) {
+						dh = tile.dy;
+					} else {
+						switch(vAlign._hx_index) {
+						case 0:
+							dh = 0.;
+							break;
+						case 1:
+							dh = -(height * .5);
+							break;
+						case 2:
+							dh = -height;
+							break;
+						}
 					}
+					var wh;
+					if(hasPivot) {
+						wh = tile.dx;
+					} else {
+						switch(hAlign._hx_index) {
+						case 0:
+							wh = 0.;
+							break;
+						case 1:
+							wh = -width;
+							break;
+						case 2:
+							wh = -(width * .5);
+							break;
+						}
+					}
+					tile = tile.sub(0,0,width,height,wh,dh);
 				}
-				tile = tile.sub(0,0,width,height,wh,dh);
+				tileGroupTile = tile;
 			}
-			tileGroupTile = tile;
 			break;
 		case 3:
 			tileGroupTile = null;
@@ -58313,15 +59119,90 @@ bh_multianim_MultiAnimBuilder.prototype = {
 	}
 	,addToTileGroup: function(node,currentPos,tileGroupTile,tileGroup) {
 		if(tileGroupTile != null) {
+			this.tileGroupDrawChecks(node,tileGroup);
 			var scale = node.scale == null ? 1.0 : this.resolveAsNumber(node.scale);
-			tileGroup.setDefaultColor(16777215,node.alpha != null ? this.resolveAsNumber(node.alpha) : 1.0);
-			if(node.filter != null && node.filter != bh_multianim_FilterType.FilterNone) {
-				throw new bh_multianim_BuilderError("tileGroup does not support filters for " + Std.string(node.type),node,null);
-			}
-			if(node.blendMode != null && node.blendMode != bh_multianim_MacroBlendMode.MBAlpha) {
-				throw new bh_multianim_BuilderError("tileGroup does not support blendMode other than Alpha for " + Std.string(node.type),node,null);
-			}
-			tileGroup.content.addTransform(currentPos.x,currentPos.y,scale,scale,0,tileGroup.curColor,tileGroupTile);
+			var scaleYRV = node.scaleY;
+			var scaleY = scaleYRV == null ? scale : this.resolveAsNumber(scaleYRV);
+			var drawn = node.flipX == true || node.flipY == true ? bh_base_FramedBitmap.mirrored(tileGroupTile,node.flipX == true,node.flipY == true) : tileGroupTile;
+			tileGroup.content.addTransform(currentPos.x,currentPos.y,scale,scaleY,0,tileGroup.curColor,drawn);
+		}
+	}
+	,tileGroupDrawChecks: function(node,tileGroup) {
+		tileGroup.setDefaultColor(16777215,node.alpha != null ? this.resolveAsNumber(node.alpha) : 1.0);
+		if(node.filter != null && node.filter != bh_multianim_FilterType.FilterNone) {
+			throw new bh_multianim_BuilderError("tileGroup does not support filters for " + Std.string(node.type),node,null);
+		}
+		if(node.blendMode != null && node.blendMode != bh_multianim_MacroBlendMode.MBAlpha) {
+			throw new bh_multianim_BuilderError("tileGroup does not support blendMode other than Alpha for " + Std.string(node.type),node,null);
+		}
+	}
+	,addAutotileToTileGroup: function(node,name,index,hAlign,vAlign,currentPos,tileGroup) {
+		var placed = this.autotilePlacement(name,this.getAutotileDef(name),index,0,0);
+		if(placed == null) {
+			return;
+		}
+		this.tileGroupDrawChecks(node,tileGroup);
+		var scale = node.scale == null ? 1.0 : this.resolveAsNumber(node.scale);
+		var scaleYRV = node.scaleY;
+		var scaleY = scaleYRV == null ? scale : this.resolveAsNumber(scaleYRV);
+		var r = placed.rotation;
+		var odd = (r & 1) != 0;
+		var mirrorX = node.flipX == true;
+		var mirrorY = node.flipY == true;
+		var flipX = (placed.transform & 1) != 0 != (odd ? mirrorY : mirrorX);
+		var flipY = (placed.transform & 2) != 0 != (odd ? mirrorX : mirrorY);
+		var source = placed.source;
+		var tile = source.clone();
+		if(flipX) {
+			tile.flipX();
+		}
+		if(flipY) {
+			tile.flipY();
+		}
+		tile.dx = 0;
+		tile.dy = 0;
+		var tw = source.width;
+		var th = source.height;
+		var pw = odd ? th : tw;
+		var ph = odd ? tw : th;
+		var wh;
+		switch(hAlign._hx_index) {
+		case 0:
+			wh = 0.;
+			break;
+		case 1:
+			wh = -pw;
+			break;
+		case 2:
+			wh = -(pw * .5);
+			break;
+		}
+		var dh;
+		switch(vAlign._hx_index) {
+		case 0:
+			dh = 0.;
+			break;
+		case 1:
+			dh = -(ph * .5);
+			break;
+		case 2:
+			dh = -ph;
+			break;
+		}
+		var px = currentPos.x + wh * scale;
+		var py = currentPos.y + dh * scaleY;
+		switch(r) {
+		case 0:
+			tileGroup.content.addTransform(px,py,scale,scaleY,0,tileGroup.curColor,tile);
+			break;
+		case 1:
+			tileGroup.content.addTransform(px + th * scale,py,scaleY,scale,Math.PI / 2,tileGroup.curColor,tile);
+			break;
+		case 2:
+			tileGroup.content.addTransform(px + tw * scale,py + th * scaleY,scale,scaleY,Math.PI,tileGroup.curColor,tile);
+			break;
+		default:
+			tileGroup.content.addTransform(px,py + tw * scaleY,scaleY,scale,-Math.PI / 2,tileGroup.curColor,tile);
 		}
 	}
 	,addNinePatchToTileGroup: function(node,sheet,tilename,widthRV,heightRV,currentPos,tileGroup,index,tiled) {
@@ -58354,6 +59235,8 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var targetW = this.resolveAsNumber(widthRV);
 		var targetH = this.resolveAsNumber(heightRV);
 		var scale = node.scale == null ? 1.0 : this.resolveAsNumber(node.scale);
+		var scaleYRV = node.scaleY;
+		var scaleY = scaleYRV == null ? scale : this.resolveAsNumber(scaleYRV);
 		if(node.filter != null && node.filter != bh_multianim_FilterType.FilterNone) {
 			throw new bh_multianim_BuilderError("tileGroup does not support filters for " + Std.string(node.type),node,null);
 		}
@@ -58369,26 +59252,26 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var innerH = targetH - bt - bb;
 		if(bl > 0 && bt > 0) {
 			var t = srcTile.sub(0,0,bl,bt);
-			tileGroup.content.addTransform(px,py,scale,scale,0,tileGroup.curColor,t);
+			tileGroup.content.addTransform(px,py,scale,scaleY,0,tileGroup.curColor,t);
 		}
 		if(br > 0 && bt > 0) {
 			var t = srcTile.sub(srcTile.width - br,0,br,bt);
-			tileGroup.content.addTransform(px + (targetW - br) * scale,py,scale,scale,0,tileGroup.curColor,t);
+			tileGroup.content.addTransform(px + (targetW - br) * scale,py,scale,scaleY,0,tileGroup.curColor,t);
 		}
 		if(bl > 0 && bb > 0) {
 			var t = srcTile.sub(0,srcTile.height - bb,bl,bb);
-			tileGroup.content.addTransform(px,py + (targetH - bb) * scale,scale,scale,0,tileGroup.curColor,t);
+			tileGroup.content.addTransform(px,py + (targetH - bb) * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 		}
 		if(br > 0 && bb > 0) {
 			var t = srcTile.sub(srcTile.width - br,srcTile.height - bb,br,bb);
-			tileGroup.content.addTransform(px + (targetW - br) * scale,py + (targetH - bb) * scale,scale,scale,0,tileGroup.curColor,t);
+			tileGroup.content.addTransform(px + (targetW - br) * scale,py + (targetH - bb) * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 		}
 		if(srcInnerW > 0 && bt > 0 && innerW > 0) {
 			var x = px + bl * scale;
 			if(!tiled) {
 				var t = srcTile.sub(bl,0,srcInnerW,bt);
 				t.scaleToSize(innerW,bt);
-				tileGroup.content.addTransform(x,py,scale,scale,0,tileGroup.curColor,t);
+				tileGroup.content.addTransform(x,py,scale,scaleY,0,tileGroup.curColor,t);
 			} else {
 				var dy = 0.;
 				while(dy < bt) {
@@ -58397,7 +59280,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					while(dx < innerW) {
 						var pw = Math.min(srcInnerW,innerW - dx);
 						var t = srcTile.sub(bl,0,pw,ph);
-						tileGroup.content.addTransform(x + dx * scale,py + dy * scale,scale,scale,0,tileGroup.curColor,t);
+						tileGroup.content.addTransform(x + dx * scale,py + dy * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 						dx += srcInnerW;
 					}
 					dy += bt;
@@ -58407,11 +59290,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(srcInnerW > 0 && bb > 0 && innerW > 0) {
 			var sy = srcTile.height - bb;
 			var x = px + bl * scale;
-			var y = py + (targetH - bb) * scale;
+			var y = py + (targetH - bb) * scaleY;
 			if(!tiled) {
 				var t = srcTile.sub(bl,sy,srcInnerW,bb);
 				t.scaleToSize(innerW,bb);
-				tileGroup.content.addTransform(x,y,scale,scale,0,tileGroup.curColor,t);
+				tileGroup.content.addTransform(x,y,scale,scaleY,0,tileGroup.curColor,t);
 			} else {
 				var dy = 0.;
 				while(dy < bb) {
@@ -58420,7 +59303,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					while(dx < innerW) {
 						var pw = Math.min(srcInnerW,innerW - dx);
 						var t = srcTile.sub(bl,sy,pw,ph);
-						tileGroup.content.addTransform(x + dx * scale,y + dy * scale,scale,scale,0,tileGroup.curColor,t);
+						tileGroup.content.addTransform(x + dx * scale,y + dy * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 						dx += srcInnerW;
 					}
 					dy += bb;
@@ -58428,11 +59311,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			}
 		}
 		if(bl > 0 && srcInnerH > 0 && innerH > 0) {
-			var y = py + bt * scale;
+			var y = py + bt * scaleY;
 			if(!tiled) {
 				var t = srcTile.sub(0,bt,bl,srcInnerH);
 				t.scaleToSize(bl,innerH);
-				tileGroup.content.addTransform(px,y,scale,scale,0,tileGroup.curColor,t);
+				tileGroup.content.addTransform(px,y,scale,scaleY,0,tileGroup.curColor,t);
 			} else {
 				var dy = 0.;
 				while(dy < innerH) {
@@ -58441,7 +59324,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					while(dx < bl) {
 						var pw = Math.min(bl,bl - dx);
 						var t = srcTile.sub(0,bt,pw,ph);
-						tileGroup.content.addTransform(px + dx * scale,y + dy * scale,scale,scale,0,tileGroup.curColor,t);
+						tileGroup.content.addTransform(px + dx * scale,y + dy * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 						dx += bl;
 					}
 					dy += srcInnerH;
@@ -58451,11 +59334,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(br > 0 && srcInnerH > 0 && innerH > 0) {
 			var sx = srcTile.width - br;
 			var x = px + (targetW - br) * scale;
-			var y = py + bt * scale;
+			var y = py + bt * scaleY;
 			if(!tiled) {
 				var t = srcTile.sub(sx,bt,br,srcInnerH);
 				t.scaleToSize(br,innerH);
-				tileGroup.content.addTransform(x,y,scale,scale,0,tileGroup.curColor,t);
+				tileGroup.content.addTransform(x,y,scale,scaleY,0,tileGroup.curColor,t);
 			} else {
 				var dy = 0.;
 				while(dy < innerH) {
@@ -58464,7 +59347,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					while(dx < br) {
 						var pw = Math.min(br,br - dx);
 						var t = srcTile.sub(sx,bt,pw,ph);
-						tileGroup.content.addTransform(x + dx * scale,y + dy * scale,scale,scale,0,tileGroup.curColor,t);
+						tileGroup.content.addTransform(x + dx * scale,y + dy * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 						dx += br;
 					}
 					dy += srcInnerH;
@@ -58473,11 +59356,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		}
 		if(srcInnerW > 0 && srcInnerH > 0 && innerW > 0 && innerH > 0) {
 			var x = px + bl * scale;
-			var y = py + bt * scale;
+			var y = py + bt * scaleY;
 			if(!tiled) {
 				var t = srcTile.sub(bl,bt,srcInnerW,srcInnerH);
 				t.scaleToSize(innerW,innerH);
-				tileGroup.content.addTransform(x,y,scale,scale,0,tileGroup.curColor,t);
+				tileGroup.content.addTransform(x,y,scale,scaleY,0,tileGroup.curColor,t);
 			} else {
 				var dy = 0.;
 				while(dy < innerH) {
@@ -58486,7 +59369,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 					while(dx < innerW) {
 						var pw = Math.min(srcInnerW,innerW - dx);
 						var t = srcTile.sub(bl,bt,pw,ph);
-						tileGroup.content.addTransform(x + dx * scale,y + dy * scale,scale,scale,0,tileGroup.curColor,t);
+						tileGroup.content.addTransform(x + dx * scale,y + dy * scaleY,scale,scaleY,0,tileGroup.curColor,t);
 						dx += srcInnerW;
 					}
 					dy += srcInnerH;
@@ -58809,10 +59692,14 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				}
 				tile = tile.sub(0,0,width,height,wh,dh);
 			}
+			var mirror = node.flipX == true || node.flipY == true;
 			var b;
-			if(bh_multianim_MultiAnimBuilder.isSheetSource(tileSource)) {
+			if(bh_multianim_MultiAnimBuilder.isSheetSource(tileSource) || mirror) {
 				var fb = new bh_base_FramedBitmap(tile);
 				fb.setFrame(frame,ax,ay);
+				if(mirror) {
+					fb.setMirror(node.flipX == true,node.flipY == true);
+				}
 				b = fb;
 			} else {
 				b = new h2d_Bitmap(tile);
@@ -58930,7 +59817,9 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			var shapes = _g.shapes;
 			var pixelsResult = this.drawPixels(shapes,gridCoordinateSystem,hexCoordinateSystem);
 			var pixelScale = node.scale != null ? this.resolveAsNumber(node.scale) : 1.0;
-			pixelsResult.pixelLines.moveShapesTo(pixelsResult.minX * pixelScale,pixelsResult.minY * pixelScale);
+			var pixelScaleYRV = node.scaleY;
+			var pixelScaleY = pixelScaleYRV != null ? this.resolveAsNumber(pixelScaleYRV) : pixelScale;
+			pixelsResult.pixelLines.moveShapesTo(pixelsResult.minX * pixelScale,pixelsResult.minY * pixelScaleY);
 			builtObject = bh_multianim_BuiltHeapsComponent.Pixels(pixelsResult.pixelLines);
 			break;
 		case 7:
@@ -61176,9 +62065,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			inPlace = false;
 		}
 		if(node.scale != null) {
-			var v = this.resolveAsNumber(node.scale);
+			var sx = this.resolveAsNumber(node.scale);
 			object.posChanged = true;
-			object.scaleX = v;
+			object.scaleX = sx;
+			var sy = node.scaleY;
+			var v = sy != null ? this.resolveAsNumber(sy) : sx;
 			object.posChanged = true;
 			object.scaleY = v;
 		}
@@ -62373,6 +63264,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		if(x0 == null) {
 			x0 = 0;
 		}
+		var _gthis = this;
 		var at = this.getAutotileDef(name);
 		var tiles = this.getAutotileTiles(name,at.node,at.def);
 		var tileSize = this.resolveAsInteger(at.def.tileSize);
@@ -62399,18 +63291,22 @@ bh_multianim_MultiAnimBuilder.prototype = {
 			}
 			var v1 = variants[v];
 			if(offGrid) {
+				if((v1.rotation & 1) != 0) {
+					throw new bh_multianim_BuilderError("autotile \"" + name + "\": index " + index + " turns a piece a quarter (rot90, rot270), which is on the square grid; it is laid on the " + Std.string(cell.kind) + " grid, where flipX, flipY and rot180 are",at.node,"autotile_turn");
+				}
+				var drawn = _gthis.turnedTile(name,v1);
 				if(at.def.format == bh_multianim_AutotileFormat.Corner) {
 					var boxX = cell.cornerX(px,py);
 					var x1 = (cell.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((cell.tileWidth - v1.width) / 2 | 0)) + cell.offsetX;
 					var boxY = cell.cornerY(px,py);
-					tileGroup.content.add(x1,(cell.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + cell.tileHeight - v1.height) + cell.offsetY,tileGroup.curColor.x,tileGroup.curColor.y,tileGroup.curColor.z,tileGroup.curColor.w,v1.tile);
+					tileGroup.content.add(x1,(cell.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + cell.tileHeight - v1.height) + cell.offsetY,tileGroup.curColor.x,tileGroup.curColor.y,tileGroup.curColor.z,tileGroup.curColor.w,drawn);
 				} else {
 					var frameWidth = v1.width;
 					var boxX = cell.pixelX(px,py);
 					var x1 = (cell.kind == bh_base_TileGridKind.Orthogonal ? boxX : boxX + ((cell.tileWidth - frameWidth) / 2 | 0)) + cell.offsetX;
 					var frameHeight = v1.height;
 					var boxY = cell.pixelY(px,py);
-					tileGroup.content.add(x1,(cell.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + cell.tileHeight - frameHeight) + cell.offsetY,tileGroup.curColor.x,tileGroup.curColor.y,tileGroup.curColor.z,tileGroup.curColor.w,v1.tile);
+					tileGroup.content.add(x1,(cell.kind == bh_base_TileGridKind.Orthogonal ? boxY : boxY + cell.tileHeight - frameHeight) + cell.offsetY,tileGroup.curColor.x,tileGroup.curColor.y,tileGroup.curColor.z,tileGroup.curColor.w,drawn);
 				}
 				return;
 			}
@@ -62419,13 +63315,13 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				tileGroup.content.add(x,y,tileGroup.curColor.x,tileGroup.curColor.y,tileGroup.curColor.z,tileGroup.curColor.w,v1.tile);
 				break;
 			case 1:
-				tileGroup.content.addTransform(x + tileSize,y,1,1,Math.PI / 2,tileGroup.curColor,v1.tile);
+				tileGroup.content.addTransform(x + v1.height,y,1,1,Math.PI / 2,tileGroup.curColor,v1.tile);
 				break;
 			case 2:
-				tileGroup.content.addTransform(x + tileSize,y + tileSize,1,1,Math.PI,tileGroup.curColor,v1.tile);
+				tileGroup.content.addTransform(x + v1.width,y + v1.height,1,1,Math.PI,tileGroup.curColor,v1.tile);
 				break;
 			default:
-				tileGroup.content.addTransform(x,y + tileSize,1,1,-Math.PI / 2,tileGroup.curColor,v1.tile);
+				tileGroup.content.addTransform(x,y + v1.width,1,1,-Math.PI / 2,tileGroup.curColor,v1.tile);
 			}
 		};
 		switch(at.def.format._hx_index) {
@@ -62520,13 +63416,225 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		var at = this.getAutotileDef(name);
 		var placed = this.autotilePlacement(name,at,index,x,y);
 		if(placed != null) {
-			return placed.tile;
+			return this.turnedTile(name,placed);
 		}
 		var tileSize = this.resolveAsInteger(at.def.tileSize);
 		return h2d_Tile.fromColor(0,tileSize,tileSize,0.0);
 	}
+	,turnedTile: function(name,placed) {
+		var rotation = placed.rotation;
+		if(rotation == 0) {
+			return placed.tile;
+		}
+		var made = placed.turned;
+		if(made != null) {
+			return made;
+		}
+		var flipX = (placed.transform & 1) != 0;
+		var flipY = (placed.transform & 2) != 0;
+		var turned;
+		if(rotation == 2) {
+			turned = bh_multianim_MultiAnimBuilder.mirroredInFrame(placed.source,!flipX,!flipY,placed.width,placed.height);
+		} else {
+			var quarter = this.autotileTurnPage(name).h[placed.sourceIndex];
+			if(quarter == null) {
+				throw new bh_multianim_BuilderError("autotile \"" + name + "\": source tile " + placed.sourceIndex + " is not on its page of turned tiles",this.currentNode,"autotile_turn");
+			}
+			var clockwise = rotation == 1;
+			turned = bh_multianim_MultiAnimBuilder.mirroredInFrame(quarter,clockwise ? flipY : !flipY,clockwise ? flipX : !flipX,placed.height,placed.width);
+		}
+		placed.turned = turned;
+		return turned;
+	}
+	,autotileTurnPage: function(name) {
+		var made = this.autotileTurnPages.h[name];
+		if(made != null) {
+			return made;
+		}
+		var at = this.getAutotileDef(name);
+		var tiles = this.getAutotileTiles(name,at.node,at.def);
+		var sources = [];
+		var seen_h = { };
+		var _g = 0;
+		while(_g < tiles.length) {
+			var variants = tiles[_g];
+			++_g;
+			if(variants != null) {
+				var _g1 = 0;
+				while(_g1 < variants.length) {
+					var v = variants[_g1];
+					++_g1;
+					if((v.rotation & 1) != 0 && !seen_h.hasOwnProperty(v.sourceIndex)) {
+						seen_h[v.sourceIndex] = true;
+						sources.push(v);
+					}
+				}
+			}
+		}
+		var page = new haxe_ds_IntMap();
+		this.autotileTurnPages.h[name] = page;
+		if(sources.length == 0) {
+			return page;
+		}
+		var gap = 1;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < sources.length) {
+			var s = sources[_g1];
+			++_g1;
+			_g.push(Math.ceil(s.source.height));
+		}
+		var slotW = _g;
+		var _g = [];
+		var _g1 = 0;
+		while(_g1 < sources.length) {
+			var s = sources[_g1];
+			++_g1;
+			_g.push(Math.ceil(s.source.width));
+		}
+		var slotH = _g;
+		var widest = 0;
+		var _g = 0;
+		while(_g < slotW.length) {
+			var w = slotW[_g];
+			++_g;
+			if(w > widest) {
+				widest = w;
+			}
+		}
+		var columns = Math.ceil(Math.sqrt(sources.length));
+		var pageW = Math.min(2048,columns * (widest + gap) - gap) | 0;
+		var slotPage = [];
+		var slotX = [];
+		var slotY = [];
+		var pageH = [];
+		var x = 0;
+		var y = 0;
+		var rowH = 0;
+		var _g = 0;
+		var _g1 = sources.length;
+		while(_g < _g1) {
+			var k = _g++;
+			if(x > 0 && x + slotW[k] > pageW) {
+				x = 0;
+				y += rowH + gap;
+				rowH = 0;
+			}
+			if(y > 0 && y + slotH[k] > 2048) {
+				pageH.push(y - gap);
+				x = 0;
+				y = 0;
+				rowH = 0;
+			}
+			slotPage.push(pageH.length);
+			slotX.push(x);
+			slotY.push(y);
+			x += slotW[k] + gap;
+			if(slotH[k] > rowH) {
+				rowH = slotH[k];
+			}
+		}
+		pageH.push(y + rowH);
+		var _g = 0;
+		var _g1 = pageH.length;
+		while(_g < _g1) {
+			var p = [_g++];
+			var texture = [new h3d_mat_Texture(pageW,pageH[p[0]],[h3d_mat_TextureFlags.Target])];
+			texture[0].set_filter(sources[slotPage.indexOf(p[0])].source.innerTex.filter);
+			var paint = (function(texture,p) {
+				return function() {
+					texture[0].clear(0,0);
+					var groups = [];
+					var _g = 0;
+					var _g1 = sources.length;
+					while(_g < _g1) {
+						var k = _g++;
+						if(slotPage[k] != p[0]) {
+							continue;
+						}
+						var s = sources[k].source;
+						var group = null;
+						var _g2 = 0;
+						while(_g2 < groups.length) {
+							var g = groups[_g2];
+							++_g2;
+							if(g.tile.innerTex == s.innerTex) {
+								group = g;
+							}
+						}
+						if(group == null) {
+							group = new h2d_TileGroup(s);
+							groups.push(group);
+						}
+						group.content.addTransform(slotX[k] + s.dy + s.height,slotY[k] - s.dx,1,1,Math.PI / 2,group.curColor,s);
+					}
+					var _g = 0;
+					while(_g < groups.length) {
+						var g = groups[_g];
+						++_g;
+						g.drawTo(texture[0]);
+						g.clear();
+					}
+				};
+			})(texture,p);
+			paint();
+			texture[0].realloc = paint;
+			var whole = h2d_Tile.fromTexture(texture[0]);
+			var _g2 = 0;
+			var _g3 = sources.length;
+			while(_g2 < _g3) {
+				var k = _g2++;
+				if(slotPage[k] == p[0]) {
+					var v = sources[k];
+					var s = v.source;
+					var key = v.sourceIndex;
+					var value = whole.sub(slotX[k],slotY[k],slotW[k],slotH[k],v.width - s.dy - s.height,s.dx);
+					page.h[key] = value;
+				}
+			}
+		}
+		return page;
+	}
 	,autotileTileAt: function(name,index,x,y) {
-		return this.autotilePlacement(name,this.getAutotileDef(name),index,x,y);
+		var placed = this.autotilePlacement(name,this.getAutotileDef(name),index,x,y);
+		if(placed == null || placed.rotation != 2) {
+			return placed;
+		}
+		var made = placed.piece;
+		if(made != null) {
+			return made;
+		}
+		var piece = { tile : this.turnedTile(name,placed), width : placed.width, height : placed.height};
+		placed.piece = piece;
+		return piece;
+	}
+	,autotileTurnAt: function(name,index,x,y) {
+		var placed = this.autotilePlacement(name,this.getAutotileDef(name),index,x,y);
+		if(placed == null || (placed.rotation & 1) == 0) {
+			return 0;
+		} else {
+			return placed.rotation;
+		}
+	}
+	,autotileTurnsAQuarter: function(name) {
+		var at = this.getAutotileDef(name);
+		var _g = 0;
+		var _g1 = this.getAutotileTiles(name,at.node,at.def);
+		while(_g < _g1.length) {
+			var variants = _g1[_g];
+			++_g;
+			if(variants != null) {
+				var _g2 = 0;
+				while(_g2 < variants.length) {
+					var v = variants[_g2];
+					++_g2;
+					if((v.rotation & 1) != 0) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 	,autotilePlacement: function(name,at,index,x,y) {
 		var tiles = this.getAutotileTiles(name,at.node,at.def);
@@ -62880,6 +63988,12 @@ bh_multianim_MultiAnimBuilder.prototype = {
 		}, autotileTile : function(autotileName,index,x,y) {
 			var r = routeOf(autotileName);
 			return r.builder.autotileTileAt(r.name,index,x,y);
+		}, autotileTurn : function(autotileName,index,x,y) {
+			var r = routeOf(autotileName);
+			return r.builder.autotileTurnAt(r.name,index,x,y);
+		}, autotileTurnsAQuarter : function(autotileName) {
+			var r = routeOf(autotileName);
+			return r.builder.autotileTurnsAQuarter(r.name);
 		}, autotileFormat : function(autotileName) {
 			var r = routeOf(autotileName);
 			return r.builder.autotileFormat(r.name);
@@ -63673,7 +64787,11 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				var r = _g1[_g];
 				++_g;
 				var _g2 = 0;
-				var _g3 = r.sides.concat([r.left,r.right,r.single,r.outerLeft,r.outerRight,r.innerLeft,r.innerRight,r.singleInnerLeft,r.singleInnerRight,r.singleInner]);
+				var tmp = r.lefts;
+				var tmp1 = r.rights;
+				var tmp2 = r.outerLefts;
+				var tmp3 = r.outerRights;
+				var _g3 = r.sides.concat([r.left,r.right,r.single,r.outerLeft,r.outerRight,r.innerLeft,r.innerRight,r.singleInnerLeft,r.singleInnerRight,r.singleInner]).concat(tmp != null ? tmp : []).concat(tmp1 != null ? tmp1 : []).concat(tmp2 != null ? tmp2 : []).concat(tmp3 != null ? tmp3 : []);
 				while(_g2 < _g3.length) {
 					var piece = _g3[_g2];
 					++_g2;
@@ -63744,7 +64862,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 							}
 							var rise = here - lowest;
 							var platform1 = [platformAt(cx,cy)];
-							if(platform1[0] != null && !Lambda.exists(ts.rises,(function(platform,toward) {
+							if(!Lambda.exists(ts.rises,(function(platform,toward) {
 								return function(r) {
 									if(r.toward == toward[0]) {
 										return r.platform == platform[0];
@@ -63783,7 +64901,7 @@ bh_multianim_MultiAnimBuilder.prototype = {
 						}
 						var rise = level(cx,cy) - level(nx,ny);
 						var platform2 = [platformAt(cx,cy)];
-						if(platform2[0] != null && !Lambda.exists(ts.rises,(function(platform,toward) {
+						if(!Lambda.exists(ts.rises,(function(platform,toward) {
 							return function(r) {
 								if(r.toward == toward[0]) {
 									return r.platform == platform[0];
@@ -63955,21 +65073,12 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				}
 				var turned = found.turned[k];
 				var tile = frame.tile;
-				var placed = tile;
-				if((turned & 3) != 0) {
-					placed = placed.clone();
-					var flipX = (turned & 1) != 0;
-					var flipY = (turned & 2) != 0;
-					if(flipX) {
-						placed.flipX();
-					}
-					if(flipY) {
-						placed.flipY();
-					}
-					placed.dx = flipX ? frame.width - tile.dx - tile.width : tile.dx;
-					placed.dy = flipY ? frame.height - tile.dy - tile.height : tile.dy;
+				var rotation = turned >> 2 & 3;
+				if((rotation & 1) != 0 && frame.width != frame.height) {
+					throw new bh_multianim_BuilderError("autotile \"" + name + "\": " + formatName + " index " + i + " turns source tile " + j + " a quarter (rot90, rot270), and its frame is " + frame.width + "x" + frame.height + ": a frame turned a quarter is square, to stand where it did",node,"autotile_turn");
 				}
-				variants.push({ tile : placed, rotation : turned >> 2 & 3, width : frame.width, height : frame.height});
+				var placed = bh_multianim_MultiAnimBuilder.mirroredInFrame(tile,(turned & 1) != 0,(turned & 2) != 0,frame.width,frame.height);
+				variants.push({ tile : placed, rotation : rotation, width : frame.width, height : frame.height, source : tile, sourceIndex : j, transform : turned});
 			}
 			tiles.push(missing ? null : variants);
 		}
@@ -65602,6 +66711,39 @@ bh_multianim_MultiAnimBuilder.prototype = {
 				}
 			}
 		}
+		if(node.scaleY != null) {
+			var rv = node.scaleY;
+			if(rv != null) {
+				var refs = [];
+				bh_multianim_MultiAnimBuilder.collectParamRefs(rv,refs);
+				var _g = 0;
+				var _g1 = _gthis.expandFinalAliases(refs);
+				while(_g < _g1.length) {
+					var r = _g1[_g];
+					++_g;
+					if(r == excludeVar) {
+						continue;
+					}
+					var _g2 = _gthis.indexedParams.h[r];
+					var tmp;
+					if(_g2 == null) {
+						tmp = false;
+					} else if(_g2._hx_index == 7) {
+						var _g3 = _g2.expr;
+						tmp = true;
+					} else {
+						tmp = false;
+					}
+					if(tmp == true) {
+						continue;
+					}
+					if(rebuildRefs != null && rebuildRefs.indexOf(r) >= 0) {
+						continue;
+					}
+					ctx.markParamUntracked(r,"param-dep repeat: child scale");
+				}
+			}
+		}
 		if(node.rotation != null) {
 			var rv = node.rotation;
 			if(rv != null) {
@@ -66384,8 +67526,9 @@ var bh_multianim_ConditionalValues = $hxEnums["bh.multianim.ConditionalValues"] 
 	,CoStringValue: ($_=function(s) { return {_hx_index:6,s:s,__enum__:"bh.multianim.ConditionalValues",toString:$estr}; },$_._hx_name="CoStringValue",$_.__params__ = ["s"],$_)
 	,CoNot: ($_=function(value) { return {_hx_index:7,value:value,__enum__:"bh.multianim.ConditionalValues",toString:$estr}; },$_._hx_name="CoNot",$_.__params__ = ["value"],$_)
 	,CoAnyOf: ($_=function(values) { return {_hx_index:8,values:values,__enum__:"bh.multianim.ConditionalValues",toString:$estr}; },$_._hx_name="CoAnyOf",$_.__params__ = ["values"],$_)
+	,CoTrue: ($_=function(expr) { return {_hx_index:9,expr:expr,__enum__:"bh.multianim.ConditionalValues",toString:$estr}; },$_._hx_name="CoTrue",$_.__params__ = ["expr"],$_)
 };
-bh_multianim_ConditionalValues.__constructs__ = [bh_multianim_ConditionalValues.CoEnums,bh_multianim_ConditionalValues.CoRange,bh_multianim_ConditionalValues.CoIndex,bh_multianim_ConditionalValues.CoValue,bh_multianim_ConditionalValues.CoFlag,bh_multianim_ConditionalValues.CoAny,bh_multianim_ConditionalValues.CoStringValue,bh_multianim_ConditionalValues.CoNot,bh_multianim_ConditionalValues.CoAnyOf];
+bh_multianim_ConditionalValues.__constructs__ = [bh_multianim_ConditionalValues.CoEnums,bh_multianim_ConditionalValues.CoRange,bh_multianim_ConditionalValues.CoIndex,bh_multianim_ConditionalValues.CoValue,bh_multianim_ConditionalValues.CoFlag,bh_multianim_ConditionalValues.CoAny,bh_multianim_ConditionalValues.CoStringValue,bh_multianim_ConditionalValues.CoNot,bh_multianim_ConditionalValues.CoAnyOf,bh_multianim_ConditionalValues.CoTrue];
 bh_multianim_ConditionalValues.__empty_constructs__ = [bh_multianim_ConditionalValues.CoAny];
 var bh_multianim_ReferenceableValue = $hxEnums["bh.multianim.ReferenceableValue"] = { __ename__:true,__constructs__:null
 	,RVElementOfArray: ($_=function(arrayRef,index) { return {_hx_index:0,arrayRef:arrayRef,index:index,__enum__:"bh.multianim.ReferenceableValue",toString:$estr}; },$_._hx_name="RVElementOfArray",$_.__params__ = ["arrayRef","index"],$_)
@@ -178238,6 +179381,7 @@ bh_multianim_MacroManimParser.defaultLayoutNodeName = "#defaultLayout";
 bh_multianim_MacroManimParser.defaultPathNodeName = "#defaultPaths";
 bh_multianim_MacroManimParser.defaultCurveNodeName = "#defaultCurves";
 bh_multianim_MacroManimParser.implicitRefs = ["ctx","grid","hex"];
+bh_multianim_MacroManimParser.conditionExpressionUses = "A condition that is an expression compares loop variables and numbers, with + - * / % div and parentheses, and is worked out once as each iteration is built: @($" + "b % 2 == 0), @($" + "c * 2 + 1 > 9)";
 bh_multianim_MacroManimParser.FORMAT_MAJOR = 1;
 bh_multianim_MacroManimParser.FORMAT_MINOR = 0;
 bh_multianim_MacroManimParser.COLLIDE_SIDES = ["top","right","bottom","left"];
